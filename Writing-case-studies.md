@@ -125,7 +125,7 @@ In the PR description, include:
 - Issue number you opened in step 1
 - Number of findings, recall achieved, false-positive rate, audit-chain tail hash
 - Any new playbook rules added, with rationale
-- Confirmation that all 17 existing tests still pass
+- Confirmation that all 20 existing tests still pass
 
 ---
 

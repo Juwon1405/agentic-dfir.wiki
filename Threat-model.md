@@ -100,7 +100,7 @@ The architecture does not prevent the agent from drawing a confident
 but wrong conclusion. Accuracy is a different concern from safety,
 addressed by:
 
-- The 17-test suite (`tests/`)
+- The 20-test suite (`tests/`)
 - `docs/accuracy-report.md` (measured against published ground truth)
 - `dart-corr` contradiction detection
 

@@ -10,7 +10,7 @@ Agentic-DART begins as an *agentic DFIR* assistant — that's the focus of the S
 
 ### Phase 1 (current) — Agentic DFIR
 
-Senior-analyst reasoning encoded as architecture across forensic artifacts. The 35 typed `dart-mcp` functions cover 11 of 12 MITRE ATT&CK enterprise tactics. Verified by the bundled test suite (17/17 passing on a fresh clone) and the bundled IP-KVM and PtH-timestomp case studies.
+Senior-analyst reasoning encoded as architecture across forensic artifacts. The 35 typed `dart-mcp` functions cover 11 of 12 MITRE ATT&CK enterprise tactics. Verified by the bundled test suite (20/20 passing on a fresh clone) and the bundled IP-KVM and PtH-timestomp case studies.
 
 ### Phase 2 — Agentic Detection Engineering
 
