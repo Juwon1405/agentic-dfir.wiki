@@ -1,16 +1,36 @@
-### Agentic-DART
+### 🎯 Agentic-DART Wiki
 
-- [**Home**](Home)
-- [Architecture deep dive](Architecture-deep-dive)
-- [Operator guide](Operator-guide)
-- [Threat model](Threat-model)
-- [Roadmap](Roadmap)
+**[🏠 Home](Home)**
 
 ---
 
-### Project links
+**Concepts**
+- [About the name](About-the-name)
+- [Architecture-first vs prompt-first](Architecture-first-vs-prompt-first)
+- [Threat model](Threat-model)
 
-- [Repository](https://github.com/Juwon1405/agentic-dart)
-- [Issues](https://github.com/Juwon1405/agentic-dart/issues)
-- [Project board](https://github.com/Juwon1405/agentic-dart/projects)
-- [Devpost submission](https://findevil.devpost.com/)
+**Components**
+- [dart-mcp](dart-mcp)
+- [dart-agent](dart-agent)
+- [dart-corr](dart-corr)
+- [dart-audit](dart-audit)
+- [dart-playbook](dart-playbook)
+
+**Operations**
+- [Running on SIFT](Running-on-SIFT)
+- [Running on macOS](Running-on-macOS)
+- [Live mode](Live-mode)
+- [Accuracy](Accuracy)
+
+**Cases**
+- [PtH + Timestomp](Case-PtH-Timestomp)
+- [IP-KVM](Case-IP-KVM)
+
+**Reference**
+- [FAQ](FAQ)
+- [Glossary](Glossary)
+- [Comparison](Comparison)
+
+---
+
+[**📦 Repo**](https://github.com/Juwon1405/agentic-dart) · [**🎯 Devpost**](https://findevil.devpost.com/)

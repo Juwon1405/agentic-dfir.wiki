@@ -1,59 +1,76 @@
-# Agentic-DART · Wiki
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Juwon1405/agentic-dart/main/agentic-dart-hero.png" alt="Agentic-DART" width="100%">
+</p>
 
-> Architecture-first autonomous DFIR agent. The wiki is for the
-> *long-form* material that doesn't fit in the README — operator
-> playbooks, the threat model, design decisions, and the roadmap
-> beyond the SANS FIND EVIL! 2026 submission window.
+# Welcome to the Agentic-DART Wiki
+
+> *An autonomous DFIR agent that thinks like a senior analyst.*
+> *Architecture-first, not prompt-first.*
+
+This wiki is the long-form companion to the [project README](https://github.com/Juwon1405/agentic-dart). The README is for landing — get a feel for the project in 30 seconds. The wiki is for engineers who want to understand the **why**, the **how**, and the parts that don't fit on a single page.
 
 ---
 
-## Where to start
+## 📖 Table of contents
 
-| If you want to… | Go here |
+### Concepts
+- **[About the name](About-the-name)** &mdash; what DART means and the four-phase scope expansion
+- **[Architecture-first vs prompt-first](Architecture-first-vs-prompt-first)** &mdash; the central design claim
+- **[Threat model](Threat-model)** &mdash; what Agentic-DART defends against, and what it does NOT
+
+### Core components
+- **[dart-mcp — the typed surface](dart-mcp)** &mdash; the 31 forensic functions, schema, bypass tests
+- **[dart-agent — the senior-analyst loop](dart-agent)** &mdash; iteration / hypothesis / confidence
+- **[dart-corr — cross-artifact correlation](dart-corr)** &mdash; DuckDB joins and `UNRESOLVED` flagging
+- **[dart-audit — SHA-256 chained log](dart-audit)** &mdash; tamper-evident audit trail
+- **[dart-playbook — sequencing rules](dart-playbook)** &mdash; YAML-driven analyst heuristics
+
+### Operations
+- **[Running on the SANS SIFT Workstation](Running-on-SIFT)** &mdash; install, mount, run
+- **[Running on macOS](Running-on-macOS)** &mdash; lightweight dev mode
+- **[Live mode (real Claude API + MCP stdio)](Live-mode)** &mdash; from Claude Code
+- **[Reproducible accuracy measurement](Accuracy)** &mdash; re-run every dataset
+
+### Case studies
+- **[PtH with timestomp pre-existence](Case-PtH-Timestomp)** &mdash; headline self-correction walkthrough
+- **[IP-KVM remote-hands insider](Case-IP-KVM)** &mdash; the bundled detection example
+- **[How to write a new case study](Writing-case-studies)**
+
+### Roadmap
+- **[Phase 2 — Detection engineering](Roadmap-Phase-2)** &mdash; Sigma synthesis, coverage-gap reasoning
+- **[Phase 3 — Agentic SOC](Roadmap-Phase-3)** &mdash; triage, enrichment, supervised orchestration
+- **[Phase 4 — Beyond DR](Roadmap-Phase-4)** &mdash; broader agentic security workflows
+
+### Reference
+- **[Glossary](Glossary)** &mdash; DFIR + ATT&CK + project-specific terminology
+- **[FAQ](FAQ)** &mdash; common questions from judges, contributors, and skeptics
+- **[Comparison with adjacent tools](Comparison)** &mdash; Velociraptor, KAPE, Plaso, Hayabusa
+
+---
+
+## ⚡ Quick links
+
+| What you need | Where to look |
 |---|---|
-| Understand **why** the architecture looks the way it does | [Architecture deep dive](Architecture-deep-dive) |
-| Run dart-agent on your own evidence | [Operator guide](Operator-guide) |
-| Understand what the read-only boundary actually defends against | [Threat model](Threat-model) |
-| See where the project is headed after the hackathon | [Roadmap](Roadmap) |
-| Read the source-of-truth for accuracy claims | [`docs/accuracy-report.md`](https://github.com/Juwon1405/agentic-dart/blob/main/docs/accuracy-report.md) |
-| Run the demo in 30 seconds | [README · Quick start](https://github.com/Juwon1405/agentic-dart#quick-start--prove-it-works-in-30-seconds) |
+| Try it in 30 seconds | [README → Quick start](https://github.com/Juwon1405/agentic-dart#quick-start--prove-it-works-in-30-seconds) |
+| Architecture diagram | [`dart-architecture.png`](https://github.com/Juwon1405/agentic-dart/blob/main/dart-architecture.png) |
+| Sample run screenshots | [`docs/screenshots/`](https://github.com/Juwon1405/agentic-dart/tree/main/docs/screenshots) |
+| Hackathon submission | [SANS FIND EVIL! 2026 — Devpost](https://findevil.devpost.com/) |
+| Full case-study walkthrough | [`docs/case-pth-timestomp.md`](https://github.com/Juwon1405/agentic-dart/blob/main/docs/case-pth-timestomp.md) |
+| Source code | [github.com/Juwon1405/agentic-dart](https://github.com/Juwon1405/agentic-dart) |
 
 ---
 
-## Project status at a glance
+## 🎯 Why this wiki exists
 
-| | |
-|---|---|
-| **MCP functions** | 31 typed, schema-validated, read-only |
-| **MITRE ATT&CK** | 11 / 12 enterprise tactics covered end-to-end |
-| **Tests** | 17 / 17 passing on a fresh clone |
-| **Audit** | SHA-256 chained, append-only, replayable |
-| **License** | MIT |
-| **Hackathon** | [SANS FIND EVIL! 2026](https://findevil.devpost.com/) — submission window through 2026-06-15 |
+The README has to be readable in two minutes. That means it can't go deep on:
+- the **threat model** (what attacks are in scope, what aren't)
+- the **decision log** (why the MCP surface is exactly 31 functions, not 28, not 35)
+- the **comparison** with other DFIR tools
+- the **per-component design notes** that engineers actually need to extend the project
 
----
-
-## What this wiki is **not**
-
-- Not a substitute for the README — start there for orientation
-- Not a substitute for the source — `dart_mcp/`, `dart_agent/`, `dart_corr/`,
-  `dart_audit/`, `dart_playbook/` are all small enough to read
-- Not a place where breaking-change announcements live —
-  see [`CHANGELOG.md`](https://github.com/Juwon1405/agentic-dart/blob/main/CHANGELOG.md)
+This wiki is where that long-form writing lives.
 
 ---
 
-## How to contribute to this wiki
-
-The wiki is a regular git repository:
-
-```bash
-git clone https://github.com/Juwon1405/agentic-dart.wiki.git
-```
-
-Edit any `.md` file, commit, push. PRs are accepted on the
-main repo for substantive changes; small typo fixes can land
-directly on the wiki.
-
-For contribution rules, see
-[`CONTRIBUTING.md`](https://github.com/Juwon1405/agentic-dart/blob/main/CONTRIBUTING.md).
+<sub>*Wiki maintained alongside the main repo. Same MIT license.*</sub>
