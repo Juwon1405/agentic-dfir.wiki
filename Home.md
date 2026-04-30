@@ -37,9 +37,9 @@ This wiki is the long-form companion to the [project README](https://github.com/
 - **[How to write a new case study](Writing-case-studies)**
 
 ### Roadmap
-- **[Phase 2 — Detection engineering](Roadmap-Phase-2)** &mdash; Sigma synthesis, coverage-gap reasoning
-- **[Phase 3 — Agentic SOC](Roadmap-Phase-3)** &mdash; triage, enrichment, supervised orchestration
-- **[Phase 4 — Beyond DR](Roadmap-Phase-4)** &mdash; broader agentic security workflows
+- **[Phase 2 — Detection engineering](Roadmap#phase-2--agentic-detection-engineering-q3-2026)** &mdash; Sigma synthesis, coverage-gap reasoning
+- **[Phase 3 — Agentic SOC](Roadmap#phase-3--agentic-soc-q1-2027)** &mdash; triage, enrichment, supervised orchestration
+- **[Phase 4 — Broader agentic security](Roadmap#phase-4--broader-agentic-security-2027-and-beyond)** &mdash; broader agentic security workflows
 
 ### Reference
 - **[Glossary](Glossary)** &mdash; DFIR + ATT&CK + project-specific terminology

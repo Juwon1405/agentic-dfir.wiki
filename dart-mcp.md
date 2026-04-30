@@ -100,7 +100,7 @@ Every call into `dart-mcp` is side-tapped into [dart-audit](dart-audit). There i
 
 ## Adding a function
 
-The contribution checklist for adding a new function is in [Contributing](Contributing). The short version:
+The contribution checklist for adding a new function is in [Contributing](https://github.com/Juwon1405/agentic-dart/blob/main/CONTRIBUTING.md). The short version:
 
 1. Read-only by construction (no write paths in the implementation)
 2. Use `_safe_resolve` for any path argument

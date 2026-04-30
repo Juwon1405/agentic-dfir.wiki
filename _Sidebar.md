@@ -1,36 +1,46 @@
-### 🎯 Agentic-DART Wiki
+### Agentic-DART
 
-**[🏠 Home](Home)**
+- [**Home**](Home)
 
----
-
-**Concepts**
+### Concepts
 - [About the name](About-the-name)
 - [Architecture-first vs prompt-first](Architecture-first-vs-prompt-first)
+- [Architecture deep dive](Architecture-deep-dive)
 - [Threat model](Threat-model)
+- [Glossary](Glossary)
 
-**Components**
-- [dart-mcp](dart-mcp)
-- [dart-agent](dart-agent)
-- [dart-corr](dart-corr)
-- [dart-audit](dart-audit)
-- [dart-playbook](dart-playbook)
+### The 5 packages
+- [dart-mcp](dart-mcp) — typed surface (35 functions)
+- [dart-agent](dart-agent) — senior-analyst loop
+- [dart-corr](dart-corr) — cross-artifact correlation
+- [dart-audit](dart-audit) — SHA-256 chained log
+- [dart-playbook](dart-playbook) — sequencing rules
 
-**Operations**
+### Reference
+- [**MCP function catalog**](MCP-function-catalog) &nbsp;<sub>(35 functions, full references)</sub>
+- [Comparison with adjacent tools](Comparison)
+- [FAQ](FAQ)
+
+### Running it
+- [Operator guide](Operator-guide) — distro-agnostic
 - [Running on SIFT](Running-on-SIFT)
 - [Running on macOS](Running-on-macOS)
 - [Live mode](Live-mode)
-- [Accuracy](Accuracy)
 
-**Cases**
-- [PtH + Timestomp](Case-PtH-Timestomp)
-- [IP-KVM](Case-IP-KVM)
+### Case studies
+- [Pass-the-Hash + Timestomp](Case-PtH-Timestomp) ⭐
+- [IP-KVM remote-hands insider](Case-IP-KVM)
+- [Writing case studies](Writing-case-studies)
 
-**Reference**
-- [FAQ](FAQ)
-- [Glossary](Glossary)
-- [Comparison](Comparison)
+### Project
+- [Accuracy report](Accuracy)
+- [Roadmap](Roadmap)
 
 ---
 
-[**📦 Repo**](https://github.com/Juwon1405/agentic-dart) · [**🎯 Devpost**](https://findevil.devpost.com/)
+### Project links
+
+- [Repository](https://github.com/Juwon1405/agentic-dart)
+- [Issues](https://github.com/Juwon1405/agentic-dart/issues)
+- [Project board](https://github.com/users/Juwon1405/projects/4)
+- [Devpost submission](https://findevil.devpost.com/)
