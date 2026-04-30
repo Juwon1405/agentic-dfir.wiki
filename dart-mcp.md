@@ -4,13 +4,13 @@
 
 ## What it is
 
-A custom MCP (Model Context Protocol) server, implemented in Python, that exposes **exactly 31 typed forensic functions** to the agent. It runs over stdio and speaks JSON-RPC 2.0.
+A custom MCP (Model Context Protocol) server, implemented in Python, that exposes **exactly 35 typed forensic functions** to the agent. It runs over stdio and speaks JSON-RPC 2.0.
 
 ## What it is NOT
 
 It is *not* a wrapper that translates LLM intent into shell commands. There is no `execute_shell`. There is no `query_evidence(sql)`. There is no escape hatch.
 
-## The 31 functions
+## The 35 functions
 
 Grouped by category:
 

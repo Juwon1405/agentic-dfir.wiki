@@ -19,7 +19,7 @@ This wiki is the long-form companion to the [project README](https://github.com/
 - **[Threat model](Threat-model)** &mdash; what Agentic-DART defends against, and what it does NOT
 
 ### Core components
-- **[dart-mcp — the typed surface](dart-mcp)** &mdash; the 31 forensic functions, schema, bypass tests
+- **[dart-mcp — the typed surface](dart-mcp)** &mdash; the 35 forensic functions, schema, bypass tests
 - **[dart-agent — the senior-analyst loop](dart-agent)** &mdash; iteration / hypothesis / confidence
 - **[dart-corr — cross-artifact correlation](dart-corr)** &mdash; DuckDB joins and `UNRESOLVED` flagging
 - **[dart-audit — SHA-256 chained log](dart-audit)** &mdash; tamper-evident audit trail
@@ -65,7 +65,7 @@ This wiki is the long-form companion to the [project README](https://github.com/
 
 The README has to be readable in two minutes. That means it can't go deep on:
 - the **threat model** (what attacks are in scope, what aren't)
-- the **decision log** (why the MCP surface is exactly 31 functions, not 28, not 35)
+- the **decision log** (why the MCP surface is exactly 35 functions, not 28, not 35)
 - the **comparison** with other DFIR tools
 - the **per-component design notes** that engineers actually need to extend the project
 

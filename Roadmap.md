@@ -18,7 +18,7 @@ public datasets.
 
 ### Done
 
-- 31 typed forensic functions across 11/12 MITRE ATT&CK enterprise
+- 35 typed forensic functions across 11 of 12 MITRE ATT&CK enterprise
   tactics
 - Read-only MCP boundary, asserted by 6-test bypass suite
 - SHA-256 chained audit log, replayable, tamper-evident

@@ -44,7 +44,7 @@ Verify the install:
 
 ```bash
 python3 -c "from dart_mcp import list_tools; print(len(list_tools()))"
-# Should print: 31
+# Should print: 35
 ```
 
 Run the test suite:

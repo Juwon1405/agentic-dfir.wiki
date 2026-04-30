@@ -70,7 +70,7 @@ matter how smart the loop is if the surface leaks.
 ┌────────────────────────────▼────────────────────────────────────┐
 │           ▼  READ-ONLY BOUNDARY (architectural)  ▼              │
 │                                                                 │
-│           dart-mcp      31 typed forensic functions             │
+│           dart-mcp      35 typed forensic functions             │
 │                         · schema-validated input                │
 │                         · cursor-paginated output               │
 │                         · no destructive verb exists            │
