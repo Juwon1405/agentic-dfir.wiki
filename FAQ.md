@@ -96,7 +96,7 @@ Yes. This is a personal/independent submission. The README's Author section make
 Yes, openly. The "Development approach" section of the README discloses Claude as a coding collaborator. Architectural decisions, threat coverage taxonomy, MITRE mapping, and final review are human-driven; implementation, sample-evidence generation, test scaffolding, and documentation drafting were AI-accelerated. Every commit is reviewed before it lands.
 
 ### What's the headline metric?
-17 / 17 tests passing on a fresh clone. 35 typed MCP functions. 11 / 12 MITRE ATT&CK enterprise tactics covered.
+20 / 20 tests passing on a fresh clone. 35 typed MCP functions. 11 / 12 MITRE ATT&CK enterprise tactics covered.
 
 ### What are you most proud of?
 The bypass tests. They make the architectural claim mechanical, not rhetorical.

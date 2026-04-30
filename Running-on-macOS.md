@@ -54,7 +54,7 @@ If this prints `chain verified` and `PASS — ToolNotFound`, you're good.
 
 ---
 
-## Step 3 — Run all 17 tests
+## Step 3 — Run all 20 tests
 
 ```bash
 export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src"
@@ -129,7 +129,7 @@ See the [MCP function catalog](MCP-function-catalog) for full references and exa
 
 ## Apple Silicon notes
 
-- All 17 tests pass on M1/M2/M3 (Python 3.11+).
+- All 20 tests pass on M1/M2/M3 (Python 3.11+).
 - DuckDB has native ARM64 wheels — no Rosetta needed.
 - If `pip install duckdb` falls back to building from source, upgrade pip: `pip install --upgrade pip`.
 
