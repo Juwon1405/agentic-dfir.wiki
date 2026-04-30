@@ -18,6 +18,11 @@ public datasets.
 
 ### Done
 
+- **v0.4 (2026-04-30):** Linux + macOS expansion — 4 new typed functions
+  (`parse_auditd_log`, `parse_systemd_journal`, `parse_bash_history`,
+  `parse_launchd_plist`). Surface grew 31 → 35. References documented
+  in the [MCP function catalog](MCP-function-catalog).
+
 - 35 typed forensic functions across 11 of 12 MITRE ATT&CK enterprise
   tactics
 - Read-only MCP boundary, asserted by 6-test bypass suite
