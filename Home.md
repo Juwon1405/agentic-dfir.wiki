@@ -38,6 +38,7 @@ This wiki is the long-form companion to the [project README](https://github.com/
 - **[How to write a new case study](Writing-case-studies)**
 
 ### Roadmap
+- **[Phase 1 — Agentic DFIR](Roadmap#phase-1--agentic-dfir-current-95-complete)** ⭐ &mdash; *current focus*. SANS FIND EVIL! 2026 submission — architecturally complete, empirically validated
 - **[Phase 2 — Detection engineering](Roadmap#phase-2--agentic-detection-engineering-q3-2026)** &mdash; Sigma synthesis, coverage-gap reasoning
 - **[Phase 3 — Agentic SOC](Roadmap#phase-3--agentic-soc-q1-2027)** &mdash; triage, enrichment, supervised orchestration
 - **[Phase 4 — Broader agentic security](Roadmap#phase-4--broader-agentic-security-2027-and-beyond)** &mdash; broader agentic security workflows
