@@ -77,8 +77,11 @@ Every run self-classifies its hunting maturity:
 - **industrialization_frameworks_v3** (15 NEW) — Palantir ADS, MaGMa, TaHiTI, SOC-CMM, MITRE 11 Strategies, [awesome-soc](https://github.com/cyb3rxp/awesome-soc) (cyb3rxp), [awesome-incident-response](https://github.com/meirwah/awesome-incident-response) (meirwah), [awesome-threat-detection](https://github.com/0x4D31/awesome-threat-detection) (0x4D31), [ThreatHunter-Playbook](https://github.com/OTRF/ThreatHunter-Playbook) (OTRF), Florian Roth Detection Engineering Cheat Sheet, *Crafting the InfoSec Playbook* (Bollinger et al.), [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team), [Sigma schema](https://github.com/SigmaHQ/sigma)
 - **primary_methodology** (6) — carried from v2
 - **case_studies_2025** (4) — carried from v2
-- **vendor_research** (9, +1: Roberto Rodriguez OTRF)
+- **vendor_research** (10, +2: Roberto Rodriguez OTRF, Zach Mathis Yamato Security Tokyo*)
+- **related_tools_for_inspiration** (2 NEW) — Hayabusa, EnableWindowsLogSettings (both [Yamato Security](https://github.com/YamatoSecurity), Tokyo) cited as third-party prior art*
 - **standards** (5) — carried from v2
+
+> *Yamato Security is an independent Tokyo-based DFIR group; Agentic-DART has no affiliation or partnership with them. Their tools are cited as external community references and field-calibration prior art only — no code or rules are imported.*
 
 ---
 
