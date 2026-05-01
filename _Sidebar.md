@@ -3,6 +3,7 @@
 - [**Home**](Home)
 
 ### Concepts
+- [**The Memex bet**](The-Memex-Bet) ⭐ &nbsp;<sub>Why this design</sub>
 - [About the name](About-the-name)
 - [Architecture-first vs prompt-first](Architecture-first-vs-prompt-first)
 - [Architecture deep dive](Architecture-deep-dive)
@@ -42,5 +43,4 @@
 
 - [Repository](https://github.com/Juwon1405/agentic-dart)
 - [Issues](https://github.com/Juwon1405/agentic-dart/issues)
-- [Project board](https://github.com/users/Juwon1405/projects/4)
 - [Devpost submission](https://findevil.devpost.com/)

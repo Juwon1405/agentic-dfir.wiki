@@ -14,6 +14,7 @@ This wiki is the long-form companion to the [project README](https://github.com/
 ## 📖 Table of contents
 
 ### Concepts
+- **[The Memex bet](The-Memex-Bet)** ⭐ &mdash; *the bet underneath this whole project — why DFIR reasoning belongs in architecture, not in prompts*
 - **[About the name](About-the-name)** &mdash; what DART means and the four-phase scope expansion
 - **[Architecture-first vs prompt-first](Architecture-first-vs-prompt-first)** &mdash; the central design claim
 - **[Threat model](Threat-model)** &mdash; what Agentic-DART defends against, and what it does NOT
