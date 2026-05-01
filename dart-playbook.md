@@ -1,6 +1,6 @@
-# dart-playbook · Senior-analyst sequencing rules in YAML
+# dart-playbook · Sequencing rules in YAML
 
-The agent's playbook. YAML files that encode "what should a senior analyst look at next, given the current state of the case?" — without writing imperative Python.
+The agent's playbook. A YAML file that encodes "what should a senior analyst look at next, given the current state of the case?" — without writing imperative Python.
 
 ---
 
@@ -8,148 +8,191 @@ The agent's playbook. YAML files that encode "what should a senior analyst look 
 
 The whole point of `architecture-first, not prompt-first` is that *operator-tunable* rules don't live in the model's prompt. They live in YAML the operator can read and edit.
 
-A Python playbook would couple the rules to the agent's release cycle. A YAML playbook is data: an analyst can fork the playbook, tune for their specific case class (web-app breach vs insider threat vs ransomware-recovery-denial), and commit it to their own runbook repo.
+A Python playbook would couple the rules to the agent's release cycle. A YAML playbook is data: an analyst can fork the playbook, tune for their specific case class (web-app breach vs insider threat vs ransomware), and commit it to their own runbook repo.
 
 ---
 
 ## Bundled playbooks
 
-### `senior-analyst-v1.yaml` — initial playbook
+| Playbook | Lines | Phases | Case classes | When to use |
+|---|---:|---:|---:|---|
+| `senior-analyst-v1.yaml` | 128 | 4 | 3 | Quick demos / simple insider-threat scenarios |
+| **`senior-analyst-v2.yaml`** ⭐ | 845 | 10 | 10 | **Default. All real cases in 2026.** |
 
-Compact (128 lines), 4 phases, targets insider-threat and DPRK IT-worker patterns. Retained as a reference shape for new contributors.
+**v2 is the default for any new case.** v1 is kept for backward compatibility and tutorials.
 
-### `senior-analyst-v2.yaml` ⭐ — comprehensive senior-analyst methodology
+---
 
-**845 lines, 10 phases, 7 contradiction triggers, 25 grounded references.** Recommended for any new case in 2026.
+## senior-analyst-v2 — methodology lineage
 
-#### Methodology lineage
+v2 synthesizes every authoritative source on modern DFIR practice into a single executable playbook. It is, in effect, an audit-chained encoding of how a senior analyst with 10+ years of frontline IR experience would approach a case.
 
-| Source | Cited for |
-|---|---|
-| **Mandiant M-Trends 2026** (500K hrs IR, 2025 data) | dwell time priors, attacker speed (22-sec handoff), recovery denial, vishing rise |
-| **Mandiant Targeted Attack Lifecycle** (8-phase model) | phase sequence, posture assumptions |
-| **Lockheed Cyber Kill Chain** (7 phases) | P5 kill-chain assembly |
-| **MITRE ATT&CK Enterprise v16** | technique IDs across all phases |
-| **David Bianco — Pyramid of Pain** (2013, SANS) | TTP-over-IOC priority targeting |
-| **David Bianco — Hunting Maturity Model** | hypothesis template, hunt methodology |
-| **Diamond Model** (Caltagirone, Pendergast, Betz 2013) | P7 attribution |
-| **F3EAD** (US military targeting cycle) | P9 finding emission |
-| **SANS PICERL** | preparedness phases |
+### Primary frameworks
 
-#### Field practice (named senior analysts)
+- **Mandiant M-Trends 2026** — 500K hours of 2025 IR engagements; informs the `posture` block (14-day dwell time, 22-second hand-off, 32%/11%/10% initial-access priors)
+- **Mandiant Targeted Attack Lifecycle** — 8-phase model from Initial Recon to Complete Mission
+- **SANS PICERL** — Preparation / Identification / Containment / Eradication / Recovery / Lessons learned
+- **Lockheed Martin Cyber Kill Chain** — Hutchins, Cloppert & Amin 2011, *Intelligence-Driven Computer Network Defense*
+- **David Bianco** — [Pyramid of Pain](https://www.sans.org/tools/the-pyramid-of-pain) (TTPs over IOCs) + [Hunting Maturity Model](https://www.sans.org/tools/hunting-maturity-model)
+- **Diamond Model of Intrusion Analysis** — Caltagirone, Pendergast, Betz 2013 (adversary / capability / infrastructure / victim)
+- **MITRE ATT&CK Enterprise v16** — 12 tactics, 200+ techniques, fully mapped
+- **F3EAD** — Find, Fix, Finish, Exploit, Analyze, Disseminate (originally U.S. military targeting; standard in modern DFIR)
+- **NIST SP 800-61 / 800-86 / 800-150**
 
-- **Sean Metcalf** ([adsecurity.org](https://adsecurity.org)) — Kerberoasting, AS-REP roasting, AD attack chain
-- **Sarah Edwards** ([mac4n6.com](https://www.mac4n6.com)) — KnowledgeC, macOS timeline methodology
+### Case studies grounded in frontline reports (2024–2026)
+
+- The DFIR Report — BlackSuit, Akira, Fog, Lynx, BlueSky, RansomHub, MEOWBACKCONN
+- CISA #StopRansomware — Akira AA24-109A (Nov 2025)
+- Verizon DBIR 2025/2026 — vulnerability exploitation +180%, third-party compromise 30% of breaches
+
+### Field practitioners cited per technique
+
+- **Sean Metcalf** — Active Directory attack detection, Kerberoasting/AS-REP roasting
+- **Sarah Edwards** — macOS forensic analysis, KnowledgeC, unified log
 - **Patrick Wardle** — *The Art of Mac Malware* persistence catalog
-- **Hal Pomeranz** — Linux auditd workflows, Linux IR talks
-- **Eric Zimmerman** ([ericzimmerman.github.io](https://ericzimmerman.github.io/)) — MFT field semantics, AmCache, Prefetch
-- **Andrew Case** (Volatility Foundation) — memory forensics
-- **Florian Roth** ([signature-base](https://github.com/Neo23x0/signature-base)) — Sigma rule corpus, webshell signatures
+- **Hal Pomeranz** — Linux IR workflows, auditd methodology
+- **Eric Zimmerman** — Windows artifact field semantics
+- **Andrew Case** — memory forensics, Volatility
+- **Florian Roth** — detection corpus, Sigma rules
 - **JPCERT/CC** — *Detecting Lateral Movement through Tracking Event Logs*
 
-#### Case-study grounding (2024–2026)
+---
 
-- **The DFIR Report** — BlackSuit, Akira, Fog, Lynx, BlueSky case-by-case TTPs
-- **CISA #StopRansomware AA24-109A** (Akira, Nov 2025)
-- **Verizon DBIR 2025 + 2026** — vulnerability-exploitation tripled, third-party 30%
+## The 10 phases
+
+```
+P0  Volatility & scope               memory, sockets, credential signals
+P1  Initial access vector triage     exploit (32%) / vishing (11%) / IAB (10%)
+P2  Timeline reconstruction          MFT + AmCache + Prefetch + auditd + journal
+P3  Anomaly surfacing                list anomalies WITHOUT explaining them
+P4  Hypothesis formation             falsifiable, MITRE-named, data-source-named
+P5  Kill-chain assembly              >=3 tactics, monotonic timestamps, audit_id
+P6  Contradiction handling           UNRESOLVED -> revise (architecturally enforced)
+P7  Attribution / Diamond Model      adversary / capability / infrastructure / victim
+P8  Recovery-denial check            identity / virtualization / backup
+P9  Finding emission                 audit_id citation enforced by serializer
+```
+
+Each phase has:
+
+- **`rationale`** — why this order. Cited to source.
+- **`pyramid_layer`** — where it sits in Bianco's Pyramid (foundation / middle / top / orientation / deliverable)
+- **`mcp_calls`** — which `dart-mcp` functions to invoke
+- **`anti_patterns`** — what naive analysts do wrong
+- **`senior_analyst_heuristic`** — what experienced analysts actually do
+- **`exit_criteria`** — when the phase is closed
 
 ---
 
-## v2 — the 10-phase sequence
-
-Each phase has rationale (WHY this order), MCP calls (HOW), anti-patterns (what naive analysts do wrong), and exit criteria.
-
-| # | Phase | Pyramid layer | Senior-analyst principle |
-|---|---|---|---|
-| **P0** | Scope and volatility | orientation | *"Order of volatility is not a suggestion; it's a one-way door."* (Zimmerman) |
-| **P1** | Initial access vector triage | bottom→middle | M-Trends priors: 32% exploit, 11% vishing, 10% IAB credentials, 5% phishing |
-| **P2** | Timeline reconstruction | foundation | *"MFT is god. Everything else is a witness."* (Zimmerman) |
-| **P3** | Anomaly surfacing | middle | *"An anomaly is a question, not an answer."* (Bianco) — surface, do not yet explain |
-| **P4** | Hypothesis formation | top | Bianco hunting hypothesis = behavior + data source + confirming indicator |
-| **P5** | Kill chain assembly | top | At least 3 MITRE tactics with audit_id citations and monotonic timestamps |
-| **P6** | Contradiction handling | top | *"Disagreement is data."* — refuse to smooth over, hunt the third explanation |
-| **P7** | Attribution and Diamond Model | top | All 4 corners filled, or no attribution claim — Bianco multi-vector requirement |
-| **P8** | Recovery denial check | top | M-Trends 2026 #1 ransomware trend — identity / virtualization / backup |
-| **P9** | Finding emission | deliverable | F3EAD: dual-audience output (SOC + executive), all findings cite audit_ids |
-
----
-
-## v2 — 10 case classes
-
-| Case class | Why included |
-|---|---|
-| `insider_threat_unauthorized_access` | DART's foundational case class |
-| `remote_hands_ip_kvm` | Out-of-band physical access path |
-| `living_off_the_land_execution` | LotL is now the default, not the exception |
-| `ransomware_response_recovery_denial` | M-Trends 2026 #1 trend |
-| `identity_centric_intrusion` | Kerberoasting / AS-REP / token theft |
-| `vishing_initial_access` | M-Trends 2026 #2 vector (11%) |
-| `exploit_initial_access` | M-Trends 2026 #1 vector (32%) |
-| `third_party_compromise` | DBIR 2025 — 30% of breaches |
-| `cloud_hybrid_lateral_movement` | On-prem ↔ Entra ID pivot |
-| `division_of_labour_handoff` | M-Trends 2026 — 22-sec hand-off |
-
----
-
-## v2 — 7 named contradiction triggers
-
-When two artifacts disagree, dart-corr flags `UNRESOLVED` and the agent must revise. v2 names the patterns:
-
-| Trigger ID | Pattern | MITRE pivot |
-|---|---|---|
-| `timestomp_predates_alert` | $SI < $FN by >1s, AND mismatch_ts < alert_ts | T1070.006 — persistence pre-existed |
-| `vpn_kvm_session_overlap_violation` | VPN logoff < IP-KVM session_end | T1078 — credentials used after legitimate user left |
-| `process_in_memory_no_evtx_creation` | Memory PID exists but no 4688 within ±60s | T1055 / T1070.001 — injection or log clear |
-| `admin_privilege_no_escalation_path` | 4672 admin token without preceding T1003/T1558/T1068 | T1558.001 — Golden Ticket |
-| `ssh_auth_success_no_keys_no_password_log` | SSH accept but no key-add and no password change in 7d | T1098.004 — authorized_keys modify |
-| `launchd_user_writable_runatload` | RunAtLoad=true in user-writable LaunchAgent path | T1543.004 |
-| `ransomware_without_recovery_denial_evidence` | Encryption seen but no shadow-copy delete or backup access | T1490 — pre-encryption recovery targeting hunt |
-
----
-
-## Anatomy of a v2 phase definition
+## Anatomy of `senior-analyst-v2.yaml`
 
 ```yaml
-- phase: P2_timeline_reconstruction
-  pyramid_layer: foundation
-  rationale: |
-    A timeline is the analyst's map. No hypothesis before the map
-    is dense enough to test. Senior analysts (Rob Lee SANS FOR508,
-    Hal Pomeranz) build timelines from $MFT + Prefetch + AmCache +
-    EVTX *before* committing to a kill-chain narrative.
-  mcp_calls:
-    - extract_mft_timeline
-    - get_amcache
-    - parse_prefetch
-    - parse_shimcache
-    - list_scheduled_tasks
-    - parse_unified_log
-    - parse_systemd_journal
-    - parse_auditd_log
-    - parse_bash_history
-  senior_analyst_heuristic: |
-    Build the timeline backwards from the alert in 60-second windows.
-    Then 5-min. Then 1-hour. Don't expand to days until the immediate
-    vicinity is exhausted (Sarah Edwards pattern).
-  anti_patterns:
-    - "Building a 30-day timeline first — drowns in noise"
-    - "Trusting timestamps without $SI vs $FN comparison (timestomp blind spot)"
-  exit_criteria:
-    - mft_timeline_complete: true
-    - timestomp_check_done: true
-    - prefetch_parent_chain_documented: true
+version: 2
+name: senior-analyst-v2
+methodology_lineage: [mandiant_targeted_attack_lifecycle, lockheed_kill_chain, ...]
+
+target_case_classes:
+  - insider_threat_unauthorized_access
+  - remote_hands_ip_kvm
+  - living_off_the_land_execution
+  - ransomware_response_recovery_denial      # M-Trends 2026 trend
+  - identity_centric_intrusion               # Kerberoasting / AS-REP / token theft
+  - vishing_initial_access                   # M-Trends 2026 #2 vector (11%)
+  - exploit_initial_access                   # M-Trends 2026 #1 vector (32%)
+  - third_party_compromise                   # DBIR 2025 - 30% of breaches
+  - cloud_hybrid_lateral_movement            # on-prem <-> Entra ID pivot
+  - division_of_labour_handoff               # M-Trends 2026 - 22-sec hand-off
+
+posture:
+  dwell_time_assumption_days: 14
+  initial_access_priors:
+    - vector: exploit_public_facing_app
+      probability: 0.32
+      mitre: T1190
+    - vector: vishing_or_voice_phishing
+      probability: 0.11
+      mitre: T1566.004
+    - vector: stolen_credentials_via_iab
+      probability: 0.10
+      mitre: T1078
+
+  attacker_speed_assumption:
+    initial_access_to_handoff_seconds: 22
+    handoff_to_lateral_movement_minutes: 10
+    lateral_to_domain_admin_hours: 6
+    domain_admin_to_ransomware_hours: 32
+
+sequence:
+  - phase: P0_scope_and_volatility
+    pyramid_layer: orientation
+    rationale: |
+      Memory and network state evaporate on reboot. Process tree,
+      open sockets, and loaded drivers must be captured before
+      anything else, even before reading disk artifacts.
+      Senior-analyst principle (Eric Zimmerman): "Order of volatility
+      is not a suggestion; it's a one-way door."
+    mcp_calls: [get_process_tree, detect_credential_access]
+    anti_patterns:
+      - "Pulling the disk image before snapshotting memory"
+      - "Rebooting 'to be safe' - destroys all volatile evidence"
+      - "Running antivirus scan as first action - may quarantine evidence"
+    exit_criteria:
+      process_tree_captured: true
+      credential_access_signals_logged: true
+  # ... (P1-P9, see file for full)
+
+next_call_decisions:
+  - when_state: "no MFT timeline yet"
+    call: extract_mft_timeline
+    confidence_gain: 0.20
+    rationale: "MFT is foundational - Eric Zimmerman: 'MFT is god'"
+  # ... 25 rules total
+
+contradiction_triggers:
+  - id: timestomp_predates_alert
+    rule: "If $SI < $FN AND mismatch_ts < alert_ts, persistence pre-existed"
+    severity: critical
+    mitre: T1070.006
+  # ... 7 triggers total
+
+stop_conditions:
+  - condition: confidence >= 0.92
+    action: emit_findings
+  - condition: hypothesis_revision_count >= 5
+    action: declare_complex_case_request_human
+    note: |
+      A case that has revised the hypothesis 5+ times is beyond what
+      automated reasoning should commit to. Hand off to a human
+      analyst with the audit chain attached.
 ```
+
+---
+
+## How the playbook gets executed
+
+The agent reads the playbook at startup. Each iteration, it:
+
+1. Determines the current phase based on what's been done
+2. Reads `next_call_decisions` to pick the next MCP call
+3. Invokes the call through `dart-mcp` (which is bounded by the architectural-first surface)
+4. Logs result to the audit chain (`dart-audit`)
+5. Runs `dart-corr` to surface contradictions
+6. If a contradiction matches a `contradiction_trigger`, the hypothesis is mandatorily revised
+7. Checks `stop_conditions` to decide whether to emit findings
+
+In **deterministic mode** the agent follows this YAML literally. In **live mode** Claude can deviate, but every call still goes through the typed `dart-mcp` surface, and the contradiction triggers + stop conditions still apply.
 
 ---
 
 ## Writing your own playbook
 
 1. Copy `senior-analyst-v2.yaml` to `<your-name>-v1.yaml`
-2. Edit `target_case_classes`, `next_call_decisions`, `contradiction_triggers`
-3. Add environment-specific anti-patterns
-4. Run with `--playbook <your-name>-v1.yaml`
+2. Update `target_case_classes` for your scope
+3. Tune `next_call_decisions` for your environment's priorities
+4. Add environment-specific `contradiction_triggers`
+5. Run with `--playbook <your-name>-v1.yaml`
 
-A playbook cannot loosen architectural guarantees. It can only choose *what* to call from the surface, never *expand* the surface. The 4-layer harness applies to every playbook.
+The agent will follow your sequencing while the architectural guarantees (read-only, audit-chained, contradiction-aware) are unchanged. **A playbook cannot loosen architectural guarantees.** It can only choose *what* to call from the surface, never *expand* the surface.
 
 ---
 
@@ -157,10 +200,23 @@ A playbook cannot loosen architectural guarantees. It can only choose *what* to 
 
 ```
 dart_playbook/
-├── README.md              # this overview
-├── senior-analyst-v1.yaml # initial playbook (128 lines, 4 phases)
-└── senior-analyst-v2.yaml # comprehensive (845 lines, 10 phases) ⭐
+├── README.md
+├── senior-analyst-v1.yaml      # 128 lines, 4 phases (legacy)
+└── senior-analyst-v2.yaml      # 845 lines, 10 phases (default)
 ```
+
+---
+
+## Six principles every senior analyst remembers
+
+(From `senior-analyst-v2.yaml::operator_notes`)
+
+1. **Phase order is strict.** Memory disappears. Volatility before disk, always.
+2. **Hypotheses are falsifiable.** "Something bad happened" is not a hypothesis. "T1003.001 LSASS dump via comsvcs.dll executed at 14:23:09 UTC" is.
+3. **Contradictions are gold.** When two artifacts disagree, that's the most valuable signal in the case. Smoothing it over is malpractice.
+4. **Recovery-denial check is mandatory** for any modern ransomware case (M-Trends 2026 #1 trend). Endpoint encryption is the diversion, not the impact.
+5. **Attribution is multi-vector.** Diamond Model with 4 corners or no attribution claim. Single-IOC attribution is what gets analysts fired.
+6. **Findings cite audit_ids.** Always. The serializer refuses anything else — that's not a guideline, that's architecture.
 
 ---
 
@@ -168,5 +224,5 @@ dart_playbook/
 
 - [dart-agent](dart-agent) — how the playbook gets executed
 - [Architecture deep dive](Architecture-deep-dive)
-- [Glossary](Glossary) — DFIR terms used in the playbook
+- [Case-PtH-Timestomp](Case-PtH-Timestomp) — worked example showing the v2 phases in action
 - [`dart_playbook/senior-analyst-v2.yaml`](https://github.com/Juwon1405/agentic-dart/blob/main/dart_playbook/senior-analyst-v2.yaml) — the actual file
