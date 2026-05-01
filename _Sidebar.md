@@ -35,8 +35,8 @@
 
 ### Project
 - [Accuracy report](Accuracy)
-- [Roadmap](Roadmap)
-  - [Phase 1 — Agentic DFIR](Roadmap#phase-1--agentic-dfir-current-95-complete) ⭐ &nbsp;<sub>current</sub>
+- [Roadmap](Roadmap) ⭐ &nbsp;<sub>Phase 1 ~95% complete</sub>
+  - [**Phase 1 — Agentic DFIR**](Phase-1) ⭐ &nbsp;<sub>dedicated page · SANS submission</sub>
   - [Phase 2 — Detection engineering](Roadmap#phase-2--agentic-detection-engineering-q3-2026)
   - [Phase 3 — Agentic SOC](Roadmap#phase-3--agentic-soc-q1-2027)
   - [Phase 4 — Broader agentic security](Roadmap#phase-4--broader-agentic-security-2027-and-beyond)

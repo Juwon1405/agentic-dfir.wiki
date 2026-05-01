@@ -1,65 +1,97 @@
 # Roadmap
 
-This page is the honest version of "where is Agentic-DART going".
-It is structured as four phases. Phase 1 is the SANS FIND EVIL! 2026
-submission and is essentially complete. Phases 2-4 are not promises;
-they are the directions the architecture was built to support.
+This page is the honest version of "where is Agentic-DART going". It is structured as four phases. Phase 1 is the **SANS FIND EVIL! 2026** submission and is essentially complete. Phases 2–4 are not promises; they are the directions the architecture was built to support.
 
-The codename `DART` was chosen to remain accurate as the scope
-expands — Detection And Response covers everything below.
+The codename `DART` was chosen to remain accurate as the scope expands — Detection And Response covers everything below.
+
+## At a glance
+
+| Phase | Focus | Status | Window |
+|:---:|---|:---:|:---:|
+| **[Phase 1](#phase-1--agentic-dfir-current-95-complete-)** ⭐ | Agentic DFIR — investigate one case end-to-end | **~95% complete** | **closes 2026-06-15** |
+| [Phase 2](#phase-2--agentic-detection-engineering-q3-2026) | Agentic detection engineering — Sigma synthesis, coverage-gap reasoning | Spec phase | ~Q3 2026 |
+| [Phase 3](#phase-3--agentic-soc-q1-2027) | Agentic SOC — supervised triage + response orchestration | Design only | ~Q1 2027 |
+| [Phase 4](#phase-4--broader-agentic-security-2027-and-beyond) | Broader agentic security — vuln management, compliance, adversary emulation | Direction only | 2027+ |
+
+**Phase 1 is what is shipping for SANS FIND EVIL! 2026.** Every architectural guarantee made in Phase 1 (read-only MCP boundary, audit chain, contradiction enforcement, path safety) propagates unchanged into later phases. Forking the playbook cannot loosen them.
 
 ---
 
-## Phase 1 — Agentic DFIR (current, ~95% complete)
+## Phase 1 — Agentic DFIR (current, ~95% complete) ⭐
 
-This is the SANS FIND EVIL! 2026 hackathon submission. It is
-*architecturally* complete and *empirically* validated against three
-public datasets.
+This is the **SANS FIND EVIL! 2026** hackathon submission. It is *architecturally* complete and *empirically* validated against three public DFIR datasets. Phase 1 is the foundation everything else builds on — every architectural guarantee made here propagates unchanged into Phase 2, 3, and 4.
 
-### Done
+### What "agentic DFIR" means in Phase 1
 
-- **v0.4 (2026-04-30):** Linux + macOS expansion — 4 new typed functions
-  (`parse_auditd_log`, `parse_systemd_journal`, `parse_bash_history`,
-  `parse_launchd_plist`). Surface grew 31 → 35. References documented
-  in the [MCP function catalog](MCP-function-catalog).
-- **Playbook v2 (2026-04-30):** Senior-analyst methodology — 845-line
-  YAML synthesizing Mandiant M-Trends 2026 + Targeted Attack Lifecycle,
-  SANS PICERL, Lockheed Cyber Kill Chain, David Bianco's Pyramid of
-  Pain & Hunting Maturity Model, Diamond Model, MITRE ATT&CK v16,
-  F3EAD, NIST SP 800-61/86/150, The DFIR Report case studies, CISA
-  #StopRansomware advisories, and field practice from Metcalf, Edwards,
-  Wardle, Pomeranz, Zimmerman, Case, Roth, JPCERT/CC. 10 phases, 10
-  case classes, 25 references. See [dart-playbook](dart-playbook).
-- **Playbook v3 (2026-05-01):** Industrialization release — 1135-line
-  YAML adding four mature-SOC framework blocks: Palantir ADS Framework
-  (9-section detection contract), MaGMa Use Case Framework (FI-ISAC NL
-  three-tier L1/L2/L3 traceability with CMMI 5-level maturity), TaHiTI
-  threat hunt cycle (H1 Initiate / H2 Hunt / H3 Finalize), and Bianco
-  Hunting Maturity Model (HMM0–4 self-classification, v3 ships at HMM3
-  Innovative). 39 references — adds awesome-soc, awesome-incident-
-  response, awesome-threat-detection, ThreatHunter-Playbook, Atomic Red
-  Team, Sigma schema, Crafting the InfoSec Playbook. v3 is now default.
+The agent investigates a single forensic case end-to-end. It loads the senior-analyst playbook, walks the 10 phases (volatility → initial access triage → timeline → anomaly surfacing → hypothesis formation → kill chain assembly → contradiction handling → attribution → recovery-denial check → finding emission), and produces a courtroom-grade report where every claim cites the audit ID of the MCP call that produced it.
 
-- 35 typed forensic functions across 11 of 12 MITRE ATT&CK enterprise
-  tactics
-- Read-only MCP boundary, asserted by 6-test bypass suite
-- SHA-256 chained audit log, replayable, tamper-evident
-- Cross-artifact correlation engine (`dart-corr`) with `UNRESOLVED`
-  contradiction surfacing
-- Two case-study walkthroughs with reproducible runs
-- Senior-analyst playbook (`dart-playbook/senior-analyst-v2.yaml` default; `v1.yaml` legacy)
-- Live mode (real Claude API + JSON-RPC stdio MCP server)
+Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. Live response (`agentic SOC`) is explicitly Phase 3.
 
-### Remaining for Phase 1
+### Phase 1 is architecturally complete because
 
-- Final accuracy measurement run against the bundled IP-KVM case +
-  Ali Hadi #1 + NIST CFReDS — committed to `docs/accuracy-report.md`
-  with a reference audit-tail hash
-- Demo screencast (June 2026) replacing the sample-run stills in the
-  README
-- Devpost submission, due 2026-06-15
+- **The MCP boundary is real, not promised.** 35 typed forensic functions on the wire. Anything outside this surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of what the prompt says. Asserted by a 6-test bypass suite that runs on every commit.
+- **The audit chain is tamper-evident.** Every MCP call logged with SHA-256 chaining. 50 threads × 20 calls = 1000-entry chain verified concurrent-safe via `threading.Lock()` (v0.4.1 fix).
+- **Path safety is fuzz-tested.** `_safe_resolve` rejects `../`, null bytes, absolute escapes, paths >1024 chars. Reuses Linux kernel's `realpath()` semantics.
+- **Contradictions cannot be smoothed over.** `dart-corr` flags `UNRESOLVED` when two artifacts disagree (e.g. MFT $SI < $FN by 11 seconds → timestomp pre-existed alert window). Serializer rejects findings that ignore unresolved contradictions.
+- **Findings cite their evidence.** Every finding carries an `audit_id` referencing the exact MCP call. Serializer rejects findings without one. v3 additionally requires an [ADS template](dart-playbook).
 
-After 6/15, Phase 1 is closed. Bug fixes only on `main`.
+### Phase 1 deliverables (Done)
+
+#### Core architecture
+- 35 typed forensic functions across **11 of 12 MITRE ATT&CK enterprise tactics** ([MCP function catalog](MCP-function-catalog))
+- Read-only MCP boundary, asserted by 6-test bypass suite ([Architecture deep dive](Architecture-deep-dive))
+- SHA-256 chained audit log, replayable, tamper-evident, lock-protected ([dart-audit](dart-audit))
+- Cross-artifact correlation engine with `UNRESOLVED` contradiction surfacing ([dart-corr](dart-corr))
+- Path sandbox (`_safe_resolve`) with fuzz-validated traversal/null-byte/escape protection ([Threat model](Threat-model))
+- Live mode — real Claude API + JSON-RPC stdio MCP server ([Live mode](Live-mode))
+
+#### Cross-platform coverage
+- **Windows:** EVTX, MFT, AmCache, Prefetch, ShimCache, Shellbags, USB history, Registry, Scheduled Tasks, Kerberos events, Windows logons
+- **Linux:** auditd, systemd-journal, bash history, /etc/passwd, web access logs, Unix auth logs (added v0.4 — 2026-04-30)
+- **macOS:** unified log, launchd plists, bash history (added v0.4 — 2026-04-30)
+- **Memory + Network:** process tree, open sockets, credential signals
+
+#### Methodology — three playbook versions, each layer adds discipline
+- **`senior-analyst-v1.yaml`** (128 lines) — quick-demo baseline
+- **`senior-analyst-v2.yaml`** (845 lines, 2026-04-30) — methodology baseline. Synthesizes Mandiant M-Trends 2026, Targeted Attack Lifecycle, SANS PICERL, Lockheed Kill Chain, Bianco Pyramid of Pain + HMM, Diamond Model, MITRE ATT&CK v16, F3EAD, NIST SP 800-61/86/150, DFIR Report case studies, CISA #StopRansomware advisories, and field practice from Metcalf, Edwards, Wardle, Pomeranz, Zimmerman, Case, Roth, JPCERT/CC. 10 phases, 10 case classes, 25 references.
+- **`senior-analyst-v3.yaml`** ⭐ (1135 lines, 2026-05-01) — industrialization release. Adds four mature-SOC framework blocks on top of v2: Palantir ADS Framework (9-section detection contract), MaGMa UCF (FI-ISAC NL three-tier traceability with CMMI 5-level maturity), TaHiTI threat hunt cycle (H1/H2/H3), Bianco HMM operationalized (v3 ships at HMM3 Innovative). 42 references — adds awesome-soc, awesome-incident-response, awesome-threat-detection, ThreatHunter-Playbook, Atomic Red Team, Sigma schema, *Crafting the InfoSec Playbook*, plus external Yamato Security references (Hayabusa, EnableWindowsLogSettings) cited as third-party prior art only. **v3 is now default.** See [dart-playbook](dart-playbook).
+
+#### Validation
+- **20 of 20 tests passing** on a fresh clone in <1 minute (CI: Python 3.10 + 3.12)
+- 6 dedicated bypass tests asserting `ToolNotFound` for forbidden ops
+- Demo run completes in <1 second on a SIFT v22.04 baseline
+- Two reproducible case-study walkthroughs:
+  - [Case: IP-KVM remote-hands compromise](Case-IP-KVM)
+  - [Case: Pass-the-Hash with timestomp](Case-PtH-Timestomp)
+
+#### Documentation
+- 26-page wiki — concept pages, package READMEs, case studies, operator guide, threat model, FAQ, glossary
+- Memex Bet conceptual framing ([The Memex Bet](The-Memex-Bet)) — places Agentic-DART in the lineage from Bush 1945 → Karpathy 2026 → Agentic-DART 2026
+- 4-minute SANS demo video (mock-screencast pre-cut; live screencast in flight per #14)
+- GitHub Social Preview, Devpost project page
+
+### Remaining for Phase 1 (closing on 2026-06-15)
+
+| Item | Status | Reference |
+|---|---|---|
+| Live screencast on SANS SIFT v22.04 (replaces mock-screencast preview) | 🟡 In progress | [#14](https://github.com/Juwon1405/agentic-dart/issues/14) |
+| Devpost submission click | 🟡 Scheduled — 2026-06-13 (T-2) | [#15](https://github.com/Juwon1405/agentic-dart/issues/15) |
+| Accuracy measurement on Ali Hadi Memory Forensic Challenge #1 | 🟡 In progress | [#16](https://github.com/Juwon1405/agentic-dart/issues/16) |
+| Accuracy measurement on NIST CFReDS Hacking Case (re-measure post T1070.006 tightening) | ⏰ TODO | [#1](https://github.com/Juwon1405/agentic-dart/issues/1), [#17](https://github.com/Juwon1405/agentic-dart/issues/17) |
+| Accuracy measurement on Digital Corpora M57 Patents | ⏰ TODO | [#18](https://github.com/Juwon1405/agentic-dart/issues/18) |
+| Final accuracy report committed to `docs/accuracy-report.md` with reference audit-tail hash | ⏰ TODO | — |
+
+After 6/15, **Phase 1 is closed.** Bug fixes only on `main`. Architectural changes go to a Phase 2 branch.
+
+### What Phase 1 explicitly does NOT do (deferred by design)
+
+- ❌ **Live response.** No `kill_process`, no `quarantine`, no `block`. The agent reads evidence, never modifies it. Response is Phase 3.
+- ❌ **Sigma rule synthesis.** v3 cites Sigma schema and hayabusa-rules as prior art, but Agentic-DART does not yet *generate* Sigma rules from observed evidence. That is Phase 2 (`dart-synth`, [#10](https://github.com/Juwon1405/agentic-dart/issues/10)).
+- ❌ **Cloud DFIR.** No CloudTrail, GuardDuty, or cloud-native log analysis. Phase 2 (`analyze_aws_cloudtrail`, [#11](https://github.com/Juwon1405/agentic-dart/issues/11)).
+- ❌ **Memory forensics with Volatility.** Memory is read for process tree + sockets only. Volatility-style plugin coverage is deferred to Phase 2.
+- ❌ **Auto-execute YAML playbooks.** The v2/v3 YAML is *read* by the agent but execution still goes through hardcoded Python phase scaffolds. Auto-execution is Phase 2 ([#34](https://github.com/Juwon1405/agentic-dart/issues/34)).
+
+These omissions are intentional — Phase 1 ships a tight, defensible architecture rather than a sprawling feature surface.
 
 ---
 

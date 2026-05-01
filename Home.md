@@ -38,10 +38,10 @@ This wiki is the long-form companion to the [project README](https://github.com/
 - **[How to write a new case study](Writing-case-studies)**
 
 ### Roadmap
-- **[Phase 1 — Agentic DFIR](Roadmap#phase-1--agentic-dfir-current-95-complete)** ⭐ &mdash; *current focus*. SANS FIND EVIL! 2026 submission — architecturally complete, empirically validated
-- **[Phase 2 — Detection engineering](Roadmap#phase-2--agentic-detection-engineering-q3-2026)** &mdash; Sigma synthesis, coverage-gap reasoning
-- **[Phase 3 — Agentic SOC](Roadmap#phase-3--agentic-soc-q1-2027)** &mdash; triage, enrichment, supervised orchestration
-- **[Phase 4 — Broader agentic security](Roadmap#phase-4--broader-agentic-security-2027-and-beyond)** &mdash; broader agentic security workflows
+- **[Phase 1 — Agentic DFIR](Phase-1)** ⭐ &mdash; **current focus, ~95% complete.** SANS FIND EVIL! 2026 submission — architecturally complete, empirically validated. Closes 2026-06-15.
+- **[Phase 2 — Detection engineering](Roadmap#phase-2--agentic-detection-engineering-q3-2026)** &mdash; ~Q3 2026. Sigma synthesis, coverage-gap reasoning, auto-execute YAML playbooks
+- **[Phase 3 — Agentic SOC](Roadmap#phase-3--agentic-soc-q1-2027)** &mdash; ~Q1 2027. Supervised triage, enrichment, response orchestration with human-in-the-loop
+- **[Phase 4 — Broader agentic security](Roadmap#phase-4--broader-agentic-security-2027-and-beyond)** &mdash; 2027+. Vuln management, compliance, adversary emulation
 
 ### Reference
 - **[Glossary](Glossary)** &mdash; DFIR + ATT&CK + project-specific terminology
