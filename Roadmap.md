@@ -30,6 +30,15 @@ public datasets.
   #StopRansomware advisories, and field practice from Metcalf, Edwards,
   Wardle, Pomeranz, Zimmerman, Case, Roth, JPCERT/CC. 10 phases, 10
   case classes, 25 references. See [dart-playbook](dart-playbook).
+- **Playbook v3 (2026-05-01):** Industrialization release — 1135-line
+  YAML adding four mature-SOC framework blocks: Palantir ADS Framework
+  (9-section detection contract), MaGMa Use Case Framework (FI-ISAC NL
+  three-tier L1/L2/L3 traceability with CMMI 5-level maturity), TaHiTI
+  threat hunt cycle (H1 Initiate / H2 Hunt / H3 Finalize), and Bianco
+  Hunting Maturity Model (HMM0–4 self-classification, v3 ships at HMM3
+  Innovative). 39 references — adds awesome-soc, awesome-incident-
+  response, awesome-threat-detection, ThreatHunter-Playbook, Atomic Red
+  Team, Sigma schema, Crafting the InfoSec Playbook. v3 is now default.
 
 - 35 typed forensic functions across 11 of 12 MITRE ATT&CK enterprise
   tactics

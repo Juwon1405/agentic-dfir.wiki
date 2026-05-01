@@ -16,10 +16,69 @@ A Python playbook would couple the rules to the agent's release cycle. A YAML pl
 
 | Playbook | Lines | Phases | Case classes | When to use |
 |---|---:|---:|---:|---|
-| `senior-analyst-v1.yaml` | 128 | 4 | 3 | Quick demos / simple insider-threat scenarios |
-| **`senior-analyst-v2.yaml`** ⭐ | 845 | 10 | 10 | **Default. All real cases in 2026.** |
+| `senior-analyst-v1.yaml` | 128 | 4 | 3 | Quick demos / simple scenarios |
+| `senior-analyst-v2.yaml` | 845 | 10 | 10 | Methodology baseline (Mandiant + Bianco + Diamond) |
+| **`senior-analyst-v3.yaml`** ⭐ | **1135** | **10** | **10 + UC IDs** | **Default. Industrialized — adds ADS + MaGMa + TaHiTI + HMM** |
 
 **v2 is the default for any new case.** v1 is kept for backward compatibility and tutorials.
+
+---
+
+## senior-analyst-v3 — industrialization release ⭐ (default)
+
+v3 is the **industrialization release**. v2 encoded a senior analyst's *reasoning*. v3 encodes a *mature SOC's operating model* around that reasoning.
+
+### Four new framework blocks layered on top of v2
+
+#### 1. Palantir ADS Framework
+[github.com/palantir/alerting-detection-strategy-framework](https://github.com/palantir/alerting-detection-strategy-framework)
+
+Every detection now has a 9-section documentation contract: **goal**, **categorization** (MITRE ATT&CK), **strategy abstract**, **technical context**, **blind spots & assumptions**, **false positives**, **validation** (Atomic Red Team test ID), **priority**, **response** (SOAR runbook ref).
+
+Lint modes: `permissive` → `warn` (v3 default) → `strict` (v3.1 target).
+
+#### 2. MaGMa Use Case Framework
+FI-ISAC NL · [Rob van Os (SOC-CMM author)](https://www.soc-cmm.com/) · [full paper](https://www.betaalvereniging.nl/wp-content/uploads/FI-ISAC-Use-Case-Framework-Full-Documentation.pdf)
+
+Three-tier traceability:
+- **L1 business drivers** (4 entries) — protect data integrity, detect ransomware before recovery denial, etc.
+- **L2 attack patterns** (8 entries, MITRE-mapped) — `AP-001` ransomware-recovery-denial through `AP-008` IP-KVM-physical-access
+- **L3 detection coverage** — MCP function mapping per L2 pattern
+
+**CMMI 5-level maturity self-classification** per case run:
+1. Initial (ad-hoc) → 2. Managed (documented) → 3. Defined (ADS-templated) → 4. Quantitatively Managed (FP/TP measured) → 5. Optimizing (TI feedback loop active)
+
+v3 ships at **L3 Defined**. L4 is a Phase 2 target.
+
+#### 3. TaHiTI Threat Hunt Cycle
+[Rob van Os et al.](https://www.first.org/events/colloquia/amsterdam2019/program)
+
+When the deterministic playbook plateaus (`confidence < 0.6 AND iterations >= 8`), the agent enters structured hunt mode:
+- **H1 Initiate** — document hypothesis, attach TI context (M-Trends, DFIR Report, CISA, Sigma)
+- **H2 Hunt** — execute targeted MCP calls, pivot through Pyramid of Pain
+- **H3 Finalize** — emit findings + new ADS, OR document negative result, OR hand off
+
+This is the missing piece between *automated investigation* and *automated hunting*.
+
+#### 4. Bianco Hunting Maturity Model — operationalized
+[David Bianco · sans.org](https://www.sans.org/tools/hunting-maturity-model)
+
+Every run self-classifies its hunting maturity:
+- **HMM0** Initial — no hunt
+- **HMM1** Minimal — TI-driven (IOC-based)
+- **HMM2** Procedural — published procedures (e.g. ThreatHunter-Playbook)
+- **HMM3** Innovative — analyst-formed hypotheses ⭐ **v3 default**
+- **HMM4** Leading — automated hypothesis generation (Phase 2 target)
+
+### Reference corpus
+
+39 published references organized into 5 categories. v3 adds **14 new** vs v2:
+
+- **industrialization_frameworks_v3** (15 NEW) — Palantir ADS, MaGMa, TaHiTI, SOC-CMM, MITRE 11 Strategies, [awesome-soc](https://github.com/cyb3rxp/awesome-soc) (cyb3rxp), [awesome-incident-response](https://github.com/meirwah/awesome-incident-response) (meirwah), [awesome-threat-detection](https://github.com/0x4D31/awesome-threat-detection) (0x4D31), [ThreatHunter-Playbook](https://github.com/OTRF/ThreatHunter-Playbook) (OTRF), Florian Roth Detection Engineering Cheat Sheet, *Crafting the InfoSec Playbook* (Bollinger et al.), [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team), [Sigma schema](https://github.com/SigmaHQ/sigma)
+- **primary_methodology** (6) — carried from v2
+- **case_studies_2025** (4) — carried from v2
+- **vendor_research** (9, +1: Roberto Rodriguez OTRF)
+- **standards** (5) — carried from v2
 
 ---
 
