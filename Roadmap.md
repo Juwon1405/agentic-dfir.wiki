@@ -22,6 +22,14 @@ public datasets.
   (`parse_auditd_log`, `parse_systemd_journal`, `parse_bash_history`,
   `parse_launchd_plist`). Surface grew 31 → 35. References documented
   in the [MCP function catalog](MCP-function-catalog).
+- **Playbook v2 (2026-04-30):** Senior-analyst methodology — 845-line
+  YAML synthesizing Mandiant M-Trends 2026 + Targeted Attack Lifecycle,
+  SANS PICERL, Lockheed Cyber Kill Chain, David Bianco's Pyramid of
+  Pain & Hunting Maturity Model, Diamond Model, MITRE ATT&CK v16,
+  F3EAD, NIST SP 800-61/86/150, The DFIR Report case studies, CISA
+  #StopRansomware advisories, and field practice from Metcalf, Edwards,
+  Wardle, Pomeranz, Zimmerman, Case, Roth, JPCERT/CC. 10 phases, 10
+  case classes, 25 references. See [dart-playbook](dart-playbook).
 
 - 35 typed forensic functions across 11 of 12 MITRE ATT&CK enterprise
   tactics
@@ -30,7 +38,7 @@ public datasets.
 - Cross-artifact correlation engine (`dart-corr`) with `UNRESOLVED`
   contradiction surfacing
 - Two case-study walkthroughs with reproducible runs
-- Senior-analyst playbook (`dart-playbook/senior-analyst-v1.yaml`)
+- Senior-analyst playbook (`dart-playbook/senior-analyst-v2.yaml` default; `v1.yaml` legacy)
 - Live mode (real Claude API + JSON-RPC stdio MCP server)
 
 ### Remaining for Phase 1
