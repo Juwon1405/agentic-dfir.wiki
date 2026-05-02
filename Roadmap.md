@@ -29,7 +29,7 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 
 ### Phase 1 is architecturally complete because
 
-- **The MCP boundary is real, not promised.** 35 typed forensic functions on the wire. Anything outside this surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of what the prompt says. Asserted by a 6-test bypass suite that runs on every commit.
+- **The MCP boundary is real, not promised.** 60 typed forensic functions on the wire (35 native + 25 SIFT adapters). Anything outside this surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of what the prompt says. Asserted by a 6-test bypass suite that runs on every commit.
 - **The audit chain is tamper-evident.** Every MCP call logged with SHA-256 chaining. 50 threads × 20 calls = 1000-entry chain verified concurrent-safe via `threading.Lock()` (v0.4.1 fix).
 - **Path safety is fuzz-tested.** `_safe_resolve` rejects `../`, null bytes, absolute escapes, paths >1024 chars. Reuses Linux kernel's `realpath()` semantics.
 - **Contradictions cannot be smoothed over.** `dart-corr` flags `UNRESOLVED` when two artifacts disagree (e.g. MFT $SI < $FN by 11 seconds → timestomp pre-existed alert window). Serializer rejects findings that ignore unresolved contradictions.
@@ -38,7 +38,7 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 ### Phase 1 deliverables (Done)
 
 #### Core architecture
-- 35 typed forensic functions across **11 of 12 MITRE ATT&CK enterprise tactics** ([MCP function catalog](MCP-function-catalog))
+- 60 typed forensic functions (35 native + 25 SIFT adapters) across **11 of 12 MITRE ATT&CK enterprise tactics** ([MCP function catalog](MCP-function-catalog))
 - Read-only MCP boundary, asserted by 6-test bypass suite ([Architecture deep dive](Architecture-deep-dive))
 - SHA-256 chained audit log, replayable, tamper-evident, lock-protected ([dart-audit](dart-audit))
 - Cross-artifact correlation engine with `UNRESOLVED` contradiction surfacing ([dart-corr](dart-corr))
@@ -57,7 +57,7 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 - **`senior-analyst-v3.yaml`** ⭐ (1135 lines, 2026-05-01) — industrialization release. Adds four mature-SOC framework blocks on top of v2: Palantir ADS Framework (9-section detection contract), MaGMa UCF (FI-ISAC NL three-tier traceability with CMMI 5-level maturity), TaHiTI threat hunt cycle (H1/H2/H3), Bianco HMM operationalized (v3 ships at HMM3 Innovative). 42 references — adds awesome-soc, awesome-incident-response, awesome-threat-detection, ThreatHunter-Playbook, Atomic Red Team, Sigma schema, *Crafting the InfoSec Playbook*, plus external Yamato Security references (Hayabusa, EnableWindowsLogSettings) cited as third-party prior art only. **v3 is now default.** See [dart-playbook](dart-playbook).
 
 #### Validation
-- **20 of 20 tests passing** on a fresh clone in <1 minute (CI: Python 3.10 + 3.12)
+- **22 of 22 tests passing** on a fresh clone in <1 minute (CI: Python 3.10 + 3.12)
 - 6 dedicated bypass tests asserting `ToolNotFound` for forbidden ops
 - Demo run completes in <1 second on a SIFT v22.04 baseline
 - Two reproducible case-study walkthroughs:

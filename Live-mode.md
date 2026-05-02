@@ -72,7 +72,7 @@ The agent:
 ## What Claude can and cannot do in live mode
 
 **Can:**
-- Choose any of the 35 functions on the surface
+- Choose any of the typed MCP functions on the surface (60 total — 35 native + 25 SIFT adapters)
 - Pass any schema-valid arguments
 - Reason about the output and pick the next call
 
@@ -96,7 +96,7 @@ python3 tests/test_live_mcp.py
 
 The four assertions:
 1. Initialize handshake completes
-2. `tools/list` advertises exactly 35 functions
+2. `tools/list` advertises the full typed MCP surface (60 functions = 35 native + 25 SIFT adapters)
 3. Calling a non-registered function returns `ToolNotFound` over the wire
 4. The full loop produces a chain-verified audit log
 

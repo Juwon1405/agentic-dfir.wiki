@@ -16,7 +16,7 @@ For the full roadmap context (Phases 2 / 3 / 4 too), see [Roadmap](Roadmap).
 
 ### The architectural guarantees (cannot be loosened by any future Phase)
 
-- **35 typed forensic functions** on the MCP wire. Anything outside the surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of prompt content. Asserted by 6-test bypass suite.
+- **60 typed forensic functions on the MCP wire (35 native + 25 SIFT Workstation adapters)**. Anything outside the surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of prompt content. Asserted by 6-test bypass suite.
 - **SHA-256 chained audit log.** Every MCP call hashed and chained. Tamper breaks the chain. 50 threads × 20 calls = 1000-entry audit chain verified concurrent-safe (v0.4.1 fix).
 - **Path sandbox.** `_safe_resolve` rejects `../`, null bytes, absolute escapes, paths >1024 chars.
 - **Contradiction enforcement.** `dart-corr` flags `UNRESOLVED` between artifacts. Serializer rejects findings that ignore unresolved contradictions.
@@ -47,7 +47,7 @@ See [dart-playbook](dart-playbook) for the deep dive.
 
 ### Empirical validation
 
-- **20 of 20 tests passing** on a fresh clone (Python 3.10 + 3.12 CI matrix)
+- **22 of 22 tests passing** on a fresh clone (Python 3.10 + 3.12 CI matrix)
 - 6 dedicated bypass tests asserting `ToolNotFound`
 - Demo run completes in **<1 second** on SIFT v22.04
 - Two reproducible case-study walkthroughs:
@@ -99,7 +99,8 @@ These are intentional omissions, deferred by design — Phase 1 ships a tight, d
 |---|---|---|
 | 2026-04-28 | v0.3 | Initial 31-function MCP surface, 17 tests passing |
 | 2026-04-29 | v0.3.1 | dart-corr correlation engine GA |
-| 2026-04-30 | **v0.4** | Linux + macOS expansion → 35 functions, 20 tests passing |
+| 2026-04-30 | **v0.4** | Linux + macOS expansion → 35 native functions, 20 tests passing |
+| 2026-05-02 | **v0.5** | SIFT Workstation tool adapter layer → 60 functions (35 native + 25 SIFT), 22 tests passing |
 | 2026-04-30 | **Playbook v2** | 845-line methodology release |
 | 2026-04-30 | v0.4.1 | Audit chain race condition fix (`threading.Lock()`) |
 | 2026-05-01 | **Playbook v3** ⭐ | Industrialization release — Palantir ADS + MaGMa + TaHiTI + HMM |

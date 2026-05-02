@@ -20,7 +20,7 @@ This wiki is the long-form companion to the [project README](https://github.com/
 - **[Threat model](Threat-model)** &mdash; what Agentic-DART defends against, and what it does NOT
 
 ### Core components
-- **[dart-mcp — the typed surface](dart-mcp)** &mdash; the 35 forensic functions, schema, bypass tests
+- **[dart-mcp — the typed surface](dart-mcp)** &mdash; the 60 forensic functions (35 native + 25 SIFT adapters), schema, bypass tests
 - **[SIFT adapter layer](SIFT-adapter-layer)** ⭐ NEW &mdash; *25 typed wrappers around Volatility 3, MFTECmd, EvtxECmd, PECmd, RECmd, AmcacheParser, YARA, Plaso — Custom MCP Server pattern alignment for FIND EVIL!*
 - **[dart-agent — the senior-analyst loop](dart-agent)** &mdash; iteration / hypothesis / confidence
 - **[dart-corr — cross-artifact correlation](dart-corr)** &mdash; DuckDB joins and `UNRESOLVED` flagging
@@ -68,7 +68,7 @@ This wiki is the long-form companion to the [project README](https://github.com/
 
 The README has to be readable in two minutes. That means it can't go deep on:
 - the **threat model** (what attacks are in scope, what aren't)
-- the **decision log** (why the MCP surface is exactly 35 functions, not 28, not 35)
+- the **decision log** (why the MCP surface is the fixed shape it is, and how it expands additively without weakening the boundary)
 - the **comparison** with other DFIR tools
 - the **per-component design notes** that engineers actually need to extend the project
 

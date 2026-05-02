@@ -11,14 +11,14 @@
 - [Glossary](Glossary)
 
 ### The 5 packages
-- [dart-mcp](dart-mcp) — typed surface (35 functions)
+- [dart-mcp](dart-mcp) — typed surface (60 functions: 35 native + 25 SIFT)
 - [dart-agent](dart-agent) — senior-analyst loop
 - [dart-corr](dart-corr) — cross-artifact correlation
 - [dart-audit](dart-audit) — SHA-256 chained log
 - [dart-playbook](dart-playbook) — senior-analyst sequencing rules (v2: 10 phases, 25 sources)
 
 ### Reference
-- [**MCP function catalog**](MCP-function-catalog) &nbsp;<sub>(35 functions, full references)</sub>
+- [**MCP function catalog**](MCP-function-catalog) &nbsp;<sub>(60 functions, 35 native + 25 SIFT)</sub>
 - [Comparison with adjacent tools](Comparison)
 - [FAQ](FAQ)
 

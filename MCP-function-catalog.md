@@ -1,4 +1,4 @@
-# MCP function catalog · 35 typed forensic functions
+# MCP function catalog · 60 typed forensic functions (35 native + 25 SIFT Workstation adapters)
 
 The full surface that the agent can call. Every function is **read-only**, schema-validated, and grounded in a published reference. Anything not in this catalog cannot be called by the agent — that's the architectural guarantee.
 
