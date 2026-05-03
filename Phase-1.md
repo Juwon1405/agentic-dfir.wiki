@@ -41,7 +41,7 @@ These five guarantees are the load-bearing architecture for **all four phases**.
 |---|:---:|---|
 | `senior-analyst-v1.yaml` | 128 | Quick-demo baseline |
 | `senior-analyst-v2.yaml` | 845 | Methodology baseline (Mandiant + Bianco + Diamond + 25 references) |
-| **`senior-analyst-v3.yaml`** ⭐ | **1135** | **Default. Industrialization release** — adds Palantir ADS + MaGMa UCF + TaHiTI hunt cycle + Bianco HMM. 42 references. |
+| **`senior-analyst-v3.yaml`** ⭐ | **1182** | **Default. Industrialization release** — adds Palantir ADS + MaGMa UCF + TaHiTI hunt cycle + Bianco HMM. 42 references. |
 
 See [dart-playbook](dart-playbook) for the deep dive.
 
@@ -103,7 +103,7 @@ These are intentional omissions, deferred by design — Phase 1 ships a tight, d
 | 2026-05-02 | **v0.5** | SIFT Workstation tool adapter layer → 60 functions (35 native + 25 SIFT), 22 tests passing |
 | 2026-04-30 | **Playbook v2** | 845-line methodology release |
 | 2026-05-01 | **Playbook v3** ⭐ | Industrialization release — Palantir ADS + MaGMa + TaHiTI + HMM |
-| 2026-05-01 | Playbook v3.1 | Yamato Security external references added (no code import) |
+| 2026-05-01 | Playbook v3 patch | Yamato Security external references added to v3 (no separate v3.1 file; refs merged into senior-analyst-v3.yaml) |
 | 2026-04-30 | v0.4.1 | Audit chain race condition fix (`threading.Lock()`) |
 | 2026-05-03 | v0.5.1 | Evergreen visuals + full-surface QA pass (counts removed from PNG identity) |
 | 2026-05-03 | **v0.5.2** | Defensive runtime guards + 3 regression tests → 31 tests passing. `dart_audit` JSON `default=str` consistency, `dart_agent._report()` early-exit guard, `correlate_timeline` SQL-injection hardening |

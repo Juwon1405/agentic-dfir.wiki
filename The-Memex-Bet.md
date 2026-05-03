@@ -53,7 +53,7 @@ We took Karpathy's framing and asked: *what if the durable, compounding artifact
 | Karpathy's LLM Wiki | Agentic-DART |
 |---|---|
 | Raw sources (immutable) | Forensic evidence (read-only mount) |
-| Wiki (LLM-maintained markdown) | [Playbook v2](dart-playbook) (845-line YAML methodology) |
+| Wiki (LLM-maintained markdown) | [Playbook v3](dart-playbook) (1182-line YAML methodology — default; v2 retained as baseline) |
 | Schema (CLAUDE.md / AGENTS.md) | [MCP surface](dart-mcp) (60 typed functions: 35 native + 25 SIFT adapters) + [audit chain](dart-audit) |
 | LLM does maintenance | Agent runs every case, audit-traced |
 | Every claim cites a source | Every finding cites an `audit_id` |

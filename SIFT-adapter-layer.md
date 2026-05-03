@@ -172,7 +172,7 @@ python3 tests/test_mcp_surface.py
 
 - The 35 native pure-Python forensic functions are **untouched**. They remain the fresh-clone demo path.
 - The NEGATIVE surface (`execute_shell`, `write_file`, `mount`, `umount`, `eval`, etc.) is **unchanged**. No destructive primitive was added.
-- dart_corr contradiction triggers, dart_audit hash chain, and the senior-analyst playbook v3.1 all work identically — they consume tool outputs by structure, not by which layer produced them.
+- dart_corr contradiction triggers, dart_audit hash chain, and the senior-analyst playbook v3 all work identically — they consume tool outputs by structure, not by which layer produced them.
 - MITRE ATT&CK coverage is **enhanced** at the same 11/12 enterprise tactics (the new adapters add depth to existing tactics, not breadth across new ones).
 
 ---

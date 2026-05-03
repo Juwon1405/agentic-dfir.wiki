@@ -18,7 +18,7 @@ A Python playbook would couple the rules to the agent's release cycle. A YAML pl
 |---|---:|---:|---:|---|
 | `senior-analyst-v1.yaml` | 133 | 4 | 3 | Quick demos / simple scenarios |
 | `senior-analyst-v2.yaml` | 845 | 10 | 10 | Methodology baseline (Mandiant + Bianco + Diamond) |
-| **`senior-analyst-v3.yaml`** ⭐ | **1135** | **10** | **10 + UC IDs** | **Default. Industrialized — adds ADS + MaGMa + TaHiTI + HMM** |
+| **`senior-analyst-v3.yaml`** ⭐ | **1182** | **10** | **10 + UC IDs** | **Default. Industrialized — adds ADS + MaGMa + TaHiTI + HMM** |
 
 **v2 is the default for any new case.** v1 is kept for backward compatibility and tutorials.
 
@@ -26,49 +26,53 @@ A Python playbook would couple the rules to the agent's release cycle. A YAML pl
 
 ## senior-analyst-v3 — industrialization release ⭐ (default)
 
-v3 is the **industrialization release**. v2 encoded a senior analyst's *reasoning*. v3 encodes a *mature SOC's operating model* around that reasoning.
+v3 is the **industrialization release**. v2 encoded a senior analyst's *reasoning*. v3 encodes a *mature SOC's operating model* around that reasoning **as YAML data** so it's inspectable, forkable, and citable.
+
+> **Honest framing.** The four framework blocks below ship in v3 as **structured YAML data**. They define the contract a mature-SOC implementation should satisfy. The **runtime activation** of these contracts in `dart_agent` and `dart_corr` is intentionally a post-SANS work item (tracked in [issue #44](https://github.com/Juwon1405/agentic-dart/issues/44)) — activating any of them at runtime would shift the baseline measured by `scripts/measure_accuracy.py` mid-window. v2's runtime path (10-phase sequence + next_call_decisions + contradiction_triggers + stop_conditions) is what the agent actually executes today, and it remains intact in v3.
 
 ### Four new framework blocks layered on top of v2
 
 #### 1. Palantir ADS Framework
 [github.com/palantir/alerting-detection-strategy-framework](https://github.com/palantir/alerting-detection-strategy-framework)
 
-Every detection now has a 9-section documentation contract: **goal**, **categorization** (MITRE ATT&CK), **strategy abstract**, **technical context**, **blind spots & assumptions**, **false positives**, **validation** (Atomic Red Team test ID), **priority**, **response** (SOAR runbook ref).
+Encoded as `ads_template` in the v3 YAML. Defines a 9-section documentation contract for every detection: **goal**, **categorization** (MITRE ATT&CK), **strategy abstract**, **technical context**, **blind spots & assumptions**, **false positives**, **validation** (Atomic Red Team test ID), **priority**, **response** (SOAR runbook ref).
 
-Lint modes: `permissive` → `warn` (v3 default) → `strict` (v3.1 target).
+Lint modes documented: `permissive` → `warn` → `strict`. The lint pass that enforces the contract on each finding is post-SANS.
 
 #### 2. MaGMa Use Case Framework
 FI-ISAC NL · [Rob van Os (SOC-CMM author)](https://www.soc-cmm.com/) · [full paper](https://www.betaalvereniging.nl/wp-content/uploads/FI-ISAC-Use-Case-Framework-Full-Documentation.pdf)
 
-Three-tier traceability:
+Encoded as `magma_ucf` in the v3 YAML. Three-tier traceability:
 - **L1 business drivers** (4 entries) — protect data integrity, detect ransomware before recovery denial, etc.
 - **L2 attack patterns** (8 entries, MITRE-mapped) — `AP-001` ransomware-recovery-denial through `AP-008` IP-KVM-physical-access
 - **L3 detection coverage** — MCP function mapping per L2 pattern
 
-**CMMI 5-level maturity self-classification** per case run:
+**CMMI 5-level maturity scale** documented:
 1. Initial (ad-hoc) → 2. Managed (documented) → 3. Defined (ADS-templated) → 4. Quantitatively Managed (FP/TP measured) → 5. Optimizing (TI feedback loop active)
 
-v3 ships at **L3 Defined**. L4 is a Phase 2 target.
+v3 yaml self-declares **L3 Defined** as the current state. Per-run runtime CMMI scoring is post-SANS work.
 
 #### 3. TaHiTI Threat Hunt Cycle
 [Rob van Os et al.](https://www.first.org/events/colloquia/amsterdam2019/program)
 
-When the deterministic playbook plateaus (`confidence < 0.6 AND iterations >= 8`), the agent enters structured hunt mode:
+Encoded as `hunt_cycle` in the v3 YAML, with the designed trigger condition `confidence < 0.6 AND iterations >= 8` and three phases:
 - **H1 Initiate** — document hypothesis, attach TI context (M-Trends, DFIR Report, CISA, Sigma)
 - **H2 Hunt** — execute targeted MCP calls, pivot through Pyramid of Pain
 - **H3 Finalize** — emit findings + new ADS, OR document negative result, OR hand off
 
-This is the missing piece between *automated investigation* and *automated hunting*.
+Runtime entry into hunt mode from the agent loop on plateau detection is post-SANS work — the data scaffold is what defines what a TaHiTI-aware run *would* look like.
 
-#### 4. Bianco Hunting Maturity Model — operationalized
+#### 4. Bianco Hunting Maturity Model
 [David Bianco · sans.org](https://www.sans.org/tools/hunting-maturity-model)
 
-Every run self-classifies its hunting maturity:
+Encoded as `hunting_maturity_model` in the v3 YAML. Five levels documented with what each implies:
 - **HMM0** Initial — no hunt
 - **HMM1** Minimal — TI-driven (IOC-based)
 - **HMM2** Procedural — published procedures (e.g. ThreatHunter-Playbook)
-- **HMM3** Innovative — analyst-formed hypotheses ⭐ **v3 default**
+- **HMM3** Innovative — analyst-formed hypotheses ⭐ **v3 yaml self-declares**
 - **HMM4** Leading — automated hypothesis generation (Phase 2 target)
+
+Per-run runtime self-classification by the agent is post-SANS work. The v3 yaml's `agentic_dart_self_classification: HMM3_innovative` declares the framework's intended target level.
 
 ### Reference corpus
 
@@ -146,45 +150,68 @@ Each phase has:
 
 ---
 
-## Anatomy of `senior-analyst-v2.yaml`
+## Anatomy of `senior-analyst-v3.yaml`
+
+`senior-analyst-v3.yaml` is the canonical and default playbook. Below is its top-level shape — the v2 carry-over keys (target_case_classes, posture, sequence, next_call_decisions, contradiction_triggers, stop_conditions) are unchanged from v2, and four new top-level keys are added for the v3 industrialization frameworks. v2 remains in the repo for reproducibility of pre-industrialization runs.
 
 ```yaml
-version: 2
-name: senior-analyst-v2
-methodology_lineage: [mandiant_targeted_attack_lifecycle, lockheed_kill_chain, ...]
+version: 3
+name: senior-analyst-v3
+created: 2026-05-01
+supersedes: senior-analyst-v2
 
-target_case_classes:
-  - insider_threat_unauthorized_access
-  - remote_hands_ip_kvm
-  - living_off_the_land_execution
-  - ransomware_response_recovery_denial      # M-Trends 2026 trend
-  - identity_centric_intrusion               # Kerberoasting / AS-REP / token theft
-  - vishing_initial_access                   # M-Trends 2026 #2 vector (11%)
-  - exploit_initial_access                   # M-Trends 2026 #1 vector (32%)
-  - third_party_compromise                   # DBIR 2025 - 30% of breaches
-  - cloud_hybrid_lateral_movement            # on-prem <-> Entra ID pivot
-  - division_of_labour_handoff               # M-Trends 2026 - 22-sec hand-off
+methodology_lineage:               # 13 cumulative citations (v2 + v3)
+  - mandiant_targeted_attack_lifecycle
+  - lockheed_kill_chain
+  - mitre_attack_v16
+  - bianco_pyramid_of_pain
+  - diamond_model
+  - f3ead
+  # v3 additions:
+  - palantir_ads_framework
+  - magma_ucf
+  - tahiti_threat_hunting
+  - bianco_hunting_maturity_model
+  # ... (full list in file)
 
-posture:
+# === v3 industrialization additions (4 framework blocks) ===
+
+ads_template:                      # Palantir 9-section detection contract
+  required_sections: [Goal, Categorization, Strategy_Abstract,
+                      Technical_Context, Blind_Spots_Assumptions,
+                      False_Positives, Validation, Priority, Response]
+  lint_modes: [permissive, warn, strict]
+  current_default: warn
+
+magma_ucf:                         # FI-ISAC NL three-tier UCF
+  l1_business_drivers: [...]
+  l2_attack_patterns: [...]
+  l3_detection_coverage: [...]
+  uc_id_format: "UC-DART-NNNN"
+  cmmi_levels: 5
+
+hunt_cycle:                        # TaHiTI H1 / H2 / H3
+  trigger: "any phase exits with confidence < 0.6 after iterations >= 8"
+  phases: [H1_initiate, H2_hunt, H3_finalize]
+
+hunting_maturity_model:            # Bianco HMM 0-4, operationalized
+  levels: [HMM0_initial, HMM1_minimal, HMM2_procedural,
+           HMM3_innovative, HMM4_leading]
+  agentic_dart_self_classification: HMM3_innovative
+
+# === v2 carry-over (unchanged) ===
+
+target_case_classes: [...]         # 10 case classes (insider, remote-hands,
+                                   #   LotL, ransomware, identity, vishing,
+                                   #   exploit, third-party, cloud-hybrid,
+                                   #   division-of-labour)
+
+posture:                           # M-Trends priors
   dwell_time_assumption_days: 14
-  initial_access_priors:
-    - vector: exploit_public_facing_app
-      probability: 0.32
-      mitre: T1190
-    - vector: vishing_or_voice_phishing
-      probability: 0.11
-      mitre: T1566.004
-    - vector: stolen_credentials_via_iab
-      probability: 0.10
-      mitre: T1078
+  initial_access_priors: [...]
+  attacker_speed_assumption: {...}
 
-  attacker_speed_assumption:
-    initial_access_to_handoff_seconds: 22
-    handoff_to_lateral_movement_minutes: 10
-    lateral_to_domain_admin_hours: 6
-    domain_admin_to_ransomware_hours: 32
-
-sequence:
+sequence:                          # 10 phases, P0-P9 (unchanged from v2)
   - phase: P0_scope_and_volatility
     pyramid_layer: orientation
     rationale: |
@@ -203,21 +230,21 @@ sequence:
       credential_access_signals_logged: true
   # ... (P1-P9, see file for full)
 
-next_call_decisions:
+next_call_decisions:               # 24 state -> tool routing rules
   - when_state: "no MFT timeline yet"
     call: extract_mft_timeline
     confidence_gain: 0.20
     rationale: "MFT is foundational - Eric Zimmerman: 'MFT is god'"
-  # ... 25 rules total
+  # ...
 
-contradiction_triggers:
+contradiction_triggers:            # 7 architectural contradictions
   - id: timestomp_predates_alert
     rule: "If $SI < $FN AND mismatch_ts < alert_ts, persistence pre-existed"
     severity: critical
     mitre: T1070.006
-  # ... 7 triggers total
+  # ...
 
-stop_conditions:
+stop_conditions:                   # 6 termination conditions
   - condition: confidence >= 0.92
     action: emit_findings
   - condition: hypothesis_revision_count >= 5
@@ -226,6 +253,10 @@ stop_conditions:
       A case that has revised the hypothesis 5+ times is beyond what
       automated reasoning should commit to. Hand off to a human
       analyst with the audit chain attached.
+
+references: {...}                  # 6 categorized reference groups
+operator_notes: |                  # Senior-analyst principles
+  ...
 ```
 
 ---
@@ -248,11 +279,12 @@ In **deterministic mode** the agent follows this YAML literally. In **live mode*
 
 ## Writing your own playbook
 
-1. Copy `senior-analyst-v2.yaml` to `<your-name>-v1.yaml`
+1. Copy `senior-analyst-v3.yaml` to `<your-name>-v1.yaml`
 2. Update `target_case_classes` for your scope
 3. Tune `next_call_decisions` for your environment's priorities
 4. Add environment-specific `contradiction_triggers`
-5. Run with `--playbook <your-name>-v1.yaml`
+5. Optionally adjust `ads_template`, `magma_ucf`, and `hunt_cycle` for your SOC's maturity profile
+6. Run with `--playbook <your-name>-v1.yaml`
 
 The agent will follow your sequencing while the architectural guarantees (read-only, audit-chained, contradiction-aware) are unchanged. **A playbook cannot loosen architectural guarantees.** It can only choose *what* to call from the surface, never *expand* the surface.
 
@@ -264,14 +296,15 @@ The agent will follow your sequencing while the architectural guarantees (read-o
 dart_playbook/
 ├── README.md
 ├── senior-analyst-v1.yaml      # 133 lines, 4 phases (legacy; v0.5.2 fixed memory-fn refs)
-└── senior-analyst-v2.yaml      # 845 lines, 10 phases (default)
+├── senior-analyst-v2.yaml      # 845 lines, 10 phases (methodology baseline; retained for reproducibility)
+└── senior-analyst-v3.yaml      # 1182 lines, 10 phases + 4 framework blocks (DEFAULT)
 ```
 
 ---
 
 ## Six principles every senior analyst remembers
 
-(From `senior-analyst-v2.yaml::operator_notes`)
+(From `senior-analyst-v3.yaml::operator_notes`, inherited unchanged from v2)
 
 1. **Phase order is strict.** Memory disappears. Volatility before disk, always.
 2. **Hypotheses are falsifiable.** "Something bad happened" is not a hypothesis. "T1003.001 LSASS dump via comsvcs.dll executed at 14:23:09 UTC" is.
@@ -286,5 +319,6 @@ dart_playbook/
 
 - [dart-agent](dart-agent) — how the playbook gets executed
 - [Architecture deep dive](Architecture-deep-dive)
-- [Case-PtH-Timestomp](Case-PtH-Timestomp) — worked example showing the v2 phases in action
-- [`dart_playbook/senior-analyst-v2.yaml`](https://github.com/Juwon1405/agentic-dart/blob/main/dart_playbook/senior-analyst-v2.yaml) — the actual file
+- [Case-PtH-Timestomp](Case-PtH-Timestomp) — worked example showing the 10 phases in action
+- [`dart_playbook/senior-analyst-v3.yaml`](https://github.com/Juwon1405/agentic-dart/blob/main/dart_playbook/senior-analyst-v3.yaml) — the actual file (default)
+- [`dart_playbook/senior-analyst-v2.yaml`](https://github.com/Juwon1405/agentic-dart/blob/main/dart_playbook/senior-analyst-v2.yaml) — methodology baseline (retained)

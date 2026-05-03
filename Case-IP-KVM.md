@@ -2,7 +2,7 @@
 
 The second bundled case study. Demonstrates `dart-agent` solving a physical-access insider-threat scenario where an authorized user with legitimate credentials uses an out-of-band IP-KVM channel to access systems outside their normal pattern.
 
-This is the *original* case the senior-analyst playbook (`senior-analyst-v1.yaml`) was tuned for.
+This is the *original* case the senior-analyst playbook (`senior-analyst-v1.yaml`) was tuned for. The `next_call_decisions` rule shown below was first encoded in v1; it is carried forward unchanged in v2 and v3 (current default).
 
 ---
 

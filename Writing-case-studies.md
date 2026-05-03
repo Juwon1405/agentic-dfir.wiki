@@ -102,7 +102,7 @@ Compare the agent's output to `ground-truth.json`:
 
 If the agent doesn't reach the right MITRE chain in 25 iterations, the playbook needs a hint. Either:
 
-- Add a `next_call_decisions` entry for your case class to `senior-analyst-v1.yaml`, or
+- Add a `next_call_decisions` entry for your case class to `senior-analyst-v3.yaml` (default), or
 - Write a case-specific `playbook.yaml` that lives in your case directory
 
 Prefer the first if your case class generalizes (insider threat, ransomware, web breach). Use the second only if the heuristics are truly case-unique.

@@ -19,7 +19,7 @@ A breach is suspected on a small Windows network with two hosts:
 - **DESKTOP-7K2L** &nbsp; (192.168.10.42) &nbsp; — analyst workstation
 - **FILE-SRV-01** &nbsp; (192.168.10.10) &nbsp; — file server holding HR data
 
-The IR analyst hands the case folder to `dart-agent` and walks away. The agent has no prompt about *where* to look or *what* to find — only the senior-analyst playbook (`dart_playbook/senior-analyst-v1.yaml`) and the read-only MCP surface (`dart-mcp`, 60 typed functions: 35 native + 25 SIFT adapters).
+The IR analyst hands the case folder to `dart-agent` and walks away. The agent has no prompt about *where* to look or *what* to find — only the senior-analyst playbook (`dart_playbook/senior-analyst-v1.yaml` at the time of this case; `senior-analyst-v3.yaml` is now default and follows the same 10-phase methodology) and the read-only MCP surface (`dart-mcp`, 60 typed functions: 35 native + 25 SIFT adapters).
 
 ---
 
