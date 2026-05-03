@@ -15,7 +15,7 @@
 - [dart-agent](dart-agent) — senior-analyst loop
 - [dart-corr](dart-corr) — cross-artifact correlation
 - [dart-audit](dart-audit) — SHA-256 chained log
-- [dart-playbook](dart-playbook) — senior-analyst sequencing rules (v2: 10 phases, 25 sources)
+- [dart-playbook](dart-playbook) — senior-analyst sequencing rules (v3 default: 10 phases, 42 references)
 
 ### Reference
 - [**MCP function catalog**](MCP-function-catalog) &nbsp;<sub>(60 functions, 35 native + 25 SIFT)</sub>

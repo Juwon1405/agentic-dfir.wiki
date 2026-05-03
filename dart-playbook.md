@@ -20,7 +20,7 @@ A Python playbook would couple the rules to the agent's release cycle. A YAML pl
 | `senior-analyst-v2.yaml` | 845 | 10 | 10 | Methodology baseline (Mandiant + Bianco + Diamond) |
 | **`senior-analyst-v3.yaml`** ⭐ | **1182** | **10** | **10 + UC IDs** | **Default. Industrialized — adds ADS + MaGMa + TaHiTI + HMM** |
 
-**v2 is the default for any new case.** v1 is kept for backward compatibility and tutorials.
+**v3 is the default for any new case.** v2 is retained as the methodology baseline (no v3 industrialization scaffolds) so pre-industrialization runs remain reproducible. v1 is kept for backward compatibility and tutorials.
 
 ---
 
@@ -76,22 +76,24 @@ Per-run runtime self-classification by the agent is post-SANS work. The v3 yaml'
 
 ### Reference corpus
 
-39 published references organized into 5 categories. v3 adds **14 new** vs v2:
+42 published references organized into **6 categories**. v3 adds **+17 net items vs v2's 25** (15 industrialization frameworks + 2 inspiration tools + 2 new vendor research entries; v2's `primary_methodology` consolidated 8 → 6):
 
-- **industrialization_frameworks_v3** (15 NEW) — Palantir ADS, MaGMa, TaHiTI, SOC-CMM, MITRE 11 Strategies, [awesome-soc](https://github.com/cyb3rxp/awesome-soc) (cyb3rxp), [awesome-incident-response](https://github.com/meirwah/awesome-incident-response) (meirwah), [awesome-threat-detection](https://github.com/0x4D31/awesome-threat-detection) (0x4D31), [ThreatHunter-Playbook](https://github.com/OTRF/ThreatHunter-Playbook) (OTRF), Florian Roth Detection Engineering Cheat Sheet, *Crafting the InfoSec Playbook* (Bollinger et al.), [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team), [Sigma schema](https://github.com/SigmaHQ/sigma)
-- **primary_methodology** (6) — carried from v2
-- **case_studies_2025** (4) — carried from v2
-- **vendor_research** (10, +2: Roberto Rodriguez OTRF, Zach Mathis Yamato Security Tokyo*)
-- **related_tools_for_inspiration** (2 NEW) — Hayabusa, EnableWindowsLogSettings (both [Yamato Security](https://github.com/YamatoSecurity), Tokyo) cited as third-party prior art*
-- **standards** (5) — carried from v2
+- **industrialization_frameworks_v3** (15, NEW in v3) — Palantir ADS, MaGMa, TaHiTI, SOC-CMM, MITRE 11 Strategies, [awesome-soc](https://github.com/cyb3rxp/awesome-soc) (cyb3rxp), [awesome-incident-response](https://github.com/meirwah/awesome-incident-response) (meirwah), [awesome-threat-detection](https://github.com/0x4D31/awesome-threat-detection) (0x4D31), [ThreatHunter-Playbook](https://github.com/OTRF/ThreatHunter-Playbook) (OTRF), Florian Roth Detection Engineering Cheat Sheet, *Crafting the InfoSec Playbook* (Bollinger et al.), [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team), [Sigma schema](https://github.com/SigmaHQ/sigma)
+- **related_tools_for_inspiration** (2, NEW in v3) — Hayabusa, EnableWindowsLogSettings (both [Yamato Security](https://github.com/YamatoSecurity), Tokyo) cited as third-party prior art*
+- **primary_methodology** (6, consolidated from v2's 8) — Mandiant Targeted Attack Lifecycle, Lockheed Kill Chain, MITRE ATT&CK v16, Bianco Pyramid of Pain, Diamond Model, F3EAD
+- **case_studies_2025** (4, carried from v2) — DFIR Report walkthroughs, M-Trends, CISA #StopRansomware advisories
+- **vendor_research** (10, +2 vs v2: Roberto Rodriguez OTRF, Zach Mathis Yamato Security Tokyo*)
+- **standards** (5, carried from v2) — NIST SP 800-61/86/150, ISO 27035, ENISA IH
 
 > *Yamato Security is an independent Tokyo-based DFIR group; Agentic-DART has no affiliation or partnership with them. Their tools are cited as external community references and field-calibration prior art only — no code or rules are imported.*
 
 ---
 
-## senior-analyst-v2 — methodology lineage
+## Methodology lineage (inherited from v2, still authoritative in v3)
 
-v2 synthesizes every authoritative source on modern DFIR practice into a single executable playbook. It is, in effect, an audit-chained encoding of how a senior analyst with 10+ years of frontline IR experience would approach a case.
+This section documents the **methodological foundation** that v2 first encoded and that v3 inherits unchanged. v3's industrialization scaffolds (above) sit *on top of* this lineage; the runtime path that the agent actually executes today is still the one encoded here. Operators forking v3 should read this section to understand *why* each phase, decision rule, and contradiction trigger is shaped the way it is.
+
+v2 (released 2026-04-30, 845 lines) synthesizes every authoritative source on modern DFIR practice into a single executable playbook. It is, in effect, an audit-chained encoding of how a senior analyst with 10+ years of frontline IR experience would approach a case.
 
 ### Primary frameworks
 
