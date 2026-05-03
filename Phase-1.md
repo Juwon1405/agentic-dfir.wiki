@@ -47,7 +47,7 @@ See [dart-playbook](dart-playbook) for the deep dive.
 
 ### Empirical validation
 
-- **22 of 22 tests passing** on a fresh clone (Python 3.10 + 3.12 CI matrix)
+- **31 of 31 tests passing** on a fresh clone (Python 3.10 + 3.12 CI matrix)
 - 6 dedicated bypass tests asserting `ToolNotFound`
 - Demo run completes in **<1 second** on SIFT v22.04
 - Two reproducible case-study walkthroughs:
@@ -102,9 +102,11 @@ These are intentional omissions, deferred by design — Phase 1 ships a tight, d
 | 2026-04-30 | **v0.4** | Linux + macOS expansion → 35 native functions, 20 tests passing |
 | 2026-05-02 | **v0.5** | SIFT Workstation tool adapter layer → 60 functions (35 native + 25 SIFT), 22 tests passing |
 | 2026-04-30 | **Playbook v2** | 845-line methodology release |
-| 2026-04-30 | v0.4.1 | Audit chain race condition fix (`threading.Lock()`) |
 | 2026-05-01 | **Playbook v3** ⭐ | Industrialization release — Palantir ADS + MaGMa + TaHiTI + HMM |
 | 2026-05-01 | Playbook v3.1 | Yamato Security external references added (no code import) |
+| 2026-04-30 | v0.4.1 | Audit chain race condition fix (`threading.Lock()`) |
+| 2026-05-03 | v0.5.1 | Evergreen visuals + full-surface QA pass (counts removed from PNG identity) |
+| 2026-05-03 | **v0.5.2** | Defensive runtime guards + 3 regression tests → 31 tests passing. `dart_audit` JSON `default=str` consistency, `dart_agent._report()` early-exit guard, `correlate_timeline` SQL-injection hardening |
 
 ---
 

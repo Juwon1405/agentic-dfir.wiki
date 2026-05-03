@@ -16,7 +16,7 @@ A Python playbook would couple the rules to the agent's release cycle. A YAML pl
 
 | Playbook | Lines | Phases | Case classes | When to use |
 |---|---:|---:|---:|---|
-| `senior-analyst-v1.yaml` | 128 | 4 | 3 | Quick demos / simple scenarios |
+| `senior-analyst-v1.yaml` | 133 | 4 | 3 | Quick demos / simple scenarios |
 | `senior-analyst-v2.yaml` | 845 | 10 | 10 | Methodology baseline (Mandiant + Bianco + Diamond) |
 | **`senior-analyst-v3.yaml`** ⭐ | **1135** | **10** | **10 + UC IDs** | **Default. Industrialized — adds ADS + MaGMa + TaHiTI + HMM** |
 
@@ -263,7 +263,7 @@ The agent will follow your sequencing while the architectural guarantees (read-o
 ```
 dart_playbook/
 ├── README.md
-├── senior-analyst-v1.yaml      # 128 lines, 4 phases (legacy)
+├── senior-analyst-v1.yaml      # 133 lines, 4 phases (legacy; v0.5.2 fixed memory-fn refs)
 └── senior-analyst-v2.yaml      # 845 lines, 10 phases (default)
 ```
 

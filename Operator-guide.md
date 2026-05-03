@@ -52,7 +52,7 @@ Run the test suite:
 ```bash
 export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src"
 for t in tests/test_*.py; do python3 "$t"; done
-# All 22 tests should print 'OK'
+# All 31 tests should print 'OK'
 ```
 
 ---

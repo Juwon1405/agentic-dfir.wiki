@@ -57,7 +57,7 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 - **`senior-analyst-v3.yaml`** ⭐ (1135 lines, 2026-05-01) — industrialization release. Adds four mature-SOC framework blocks on top of v2: Palantir ADS Framework (9-section detection contract), MaGMa UCF (FI-ISAC NL three-tier traceability with CMMI 5-level maturity), TaHiTI threat hunt cycle (H1/H2/H3), Bianco HMM operationalized (v3 ships at HMM3 Innovative). 42 references — adds awesome-soc, awesome-incident-response, awesome-threat-detection, ThreatHunter-Playbook, Atomic Red Team, Sigma schema, *Crafting the InfoSec Playbook*, plus external Yamato Security references (Hayabusa, EnableWindowsLogSettings) cited as third-party prior art only. **v3 is now default.** See [dart-playbook](dart-playbook).
 
 #### Validation
-- **22 of 22 tests passing** on a fresh clone in <1 minute (CI: Python 3.10 + 3.12)
+- **31 of 31 tests passing** on a fresh clone in <1 minute (CI: Python 3.10 + 3.12)
 - 6 dedicated bypass tests asserting `ToolNotFound` for forbidden ops
 - Demo run completes in <1 second on a SIFT v22.04 baseline
 - Two reproducible case-study walkthroughs:
