@@ -6,7 +6,7 @@ The wrapper loop that orchestrates the agent's reasoning. `dart-agent` is the on
 
 ## What it owns
 
-- The senior-analyst loop (`run_loop()` in `dart_agent/src/dart_agent/__init__.py`)
+- The senior-analyst loop (`DeterministicAnalyst.run()` in `dart_agent/src/dart_agent/__init__.py`)
 - Two execution modes: `deterministic` and `live`
 - Hypothesis state machine (`v1` → `v2` → ... with confidence scoring)
 - The serializer that refuses to emit a finding without `audit_id` citation
@@ -84,14 +84,15 @@ See [Live-mode](Live-mode) for the wire-level details.
 
 ```
 dart_agent/src/dart_agent/
-├── __init__.py        # public entry point
+├── __init__.py        # public entry point + DeterministicAnalyst class
+│                      # (loop, hypothesis state machine, finding serializer
+│                      #  all live here — the agent is small enough to keep
+│                      #  its control flow in a single file)
 ├── __main__.py        # CLI (argparse)
-├── loop.py            # run_loop() — the iteration engine
-├── decision.py        # deterministic policy
-├── live.py            # live-mode (MCP stdio + Claude API)
-├── hypothesis.py      # state machine
-└── serializer.py      # finding emission with audit_id citation enforcement
+└── live.py            # live-mode (MCP stdio + Claude API)
 ```
+
+The `DeterministicAnalyst` class in `__init__.py` is the senior-analyst loop. Its `run()` method walks four phases (`_phase_timeline` → `_phase_hypothesis` → `_phase_validate_usb` → `_phase_finalize`) and emits a `report()` dict at the end. The `live.py` module is a thin alternative entry point that wires `DeterministicAnalyst` over MCP stdio + Claude API instead of direct Python imports.
 
 ---
 

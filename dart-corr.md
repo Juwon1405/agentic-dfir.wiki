@@ -48,7 +48,7 @@ def correlate(events_a, events_b, time_window_sec=15):
     return contradictions
 ```
 
-The agent's playbook *requires* it to handle `UNRESOLVED` before emitting findings. Skipping is not an option — the serializer (`dart_agent/serializer.py`) refuses.
+The agent's playbook *requires* it to handle `UNRESOLVED` before emitting findings. Skipping is not an option — the finding emitter inside `DeterministicAnalyst` (in `dart_agent/__init__.py`) refuses to write a finding while a relevant `UNRESOLVED` contradiction is open.
 
 ---
 

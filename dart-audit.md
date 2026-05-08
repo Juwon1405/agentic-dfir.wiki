@@ -25,10 +25,10 @@ logger = AuditLogger("audit/CASE-001.jsonl", run_id="run-abc")
 logger.log(
     tool_name="get_amcache",
     inputs={"hive_path": "examples/sample-evidence/AmCache.hve"},
-    outputs={"items": [...]},
+    output={"items": [...]},
     iteration=1,
-    cpu_ms=42,
-    bytes_read=1024,
+    token_count_in=15,
+    token_count_out=500,
     finding_ids=[],   # optional, used when this call directly produced a finding
 )
 ```
@@ -37,7 +37,7 @@ Each `log()` call writes one JSON line to the file. The line contains:
 
 | Field | Type | Purpose |
 |---|---|---|
-| `audit_id` | UUID4 | Random per-entry ID. Used by findings for citation. |
+| `audit_id` | 8-char hex (4-byte `secrets.token_hex(4)`) | Random per-entry ID. Used by findings for citation. |
 | `prev_hash` | hex-SHA-256 | Hash of the previous entry. First entry uses `0000...0000`. |
 | `entry_hash` | hex-SHA-256 | Hash of *this* entry, including `prev_hash`. |
 | `iteration` | int | Loop iteration counter. |
@@ -46,9 +46,9 @@ Each `log()` call writes one JSON line to the file. The line contains:
 | `output_digest` | hex-SHA-256 | Hash of the output (full output not stored — too big). |
 | `finding_ids` | list[str] | Findings this call produced (empty if none). |
 | `ts` | ISO-8601 | Wall-clock timestamp. |
-| `cpu_ms`, `bytes_read` | int | Resource accounting. |
+| `token_count_in`, `token_count_out` | int | LLM token accounting (deterministic mode uses synthetic counts). |
 
-Output is referenced by digest only; the actual output JSON is in `output/<run_id>/<audit_id>.json`. This keeps the chain file small enough to read and verify.
+Output is referenced by SHA-256 digest only (the `output_digest` field) — the actual output JSON is *not* persisted to disk in deterministic mode. This keeps the chain file small enough to read and verify in one pass. To re-derive the output, replay the same `tool_name` + `inputs` against the same evidence; the digest will match if the evidence and the function are deterministic. (Live mode preserves outputs on a per-iteration basis under the `--out` directory; the deterministic demo run does not.)
 
 ---
 

@@ -22,10 +22,11 @@ For every claim the agent makes, it must cite the `audit_id` of the MCP call tha
 ```bash
 git clone https://github.com/Juwon1405/agentic-dart.git
 cd agentic-dart
-bash scripts/run-accuracy-suite.sh
+export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src"
+python3 scripts/measure_accuracy.py
 ```
 
-The suite re-runs every dataset, regenerates every metric, and compares the audit-chain tail hash against the committed reference hash in `docs/accuracy-report.md`. If anything drifts, CI fails.
+The script re-runs the bundled find-evil-ref-01 case, regenerates the metrics in `docs/accuracy-report.md`, and verifies the audit-chain integrity against the committed reference. If the agent's findings drift from the ground truth (`F-001`, `F-013` for the bundled case), CI fails.
 
 ---
 

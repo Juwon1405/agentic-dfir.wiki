@@ -47,20 +47,25 @@ Then in your Claude Code session:
 ## Running the agent loop in live mode
 
 ```bash
+# Evidence root is set via env var (not a CLI flag)
+export DART_EVIDENCE_ROOT=/mnt/case-evidence
+
 python3 -m dart_agent \
     --case CASE-2026-001 \
-    --evidence /mnt/case-evidence \
+    --out ./out/case-2026-001 \
     --mode live \
     --max-iterations 25
 ```
+
+(Add `--dry-run` to use a scripted mock Claude with no API key — useful for CI.)
 
 The agent:
 
 1. Spawns `dart-mcp` as a subprocess with stdio piped.
 2. Performs the JSON-RPC `initialize` handshake.
-3. Calls `tools/list` — Claude sees exactly **35** typed forensic functions, nothing more.
+3. Calls `tools/list` — Claude sees exactly **60** typed forensic functions (35 native + 25 SIFT adapters), nothing more.
 4. Loops:
-   - Sends the current state + hypothesis to Claude as a `messages.create` request with `tools=[...the 35...]`.
+   - Sends the current state + hypothesis to Claude as a `messages.create` request with `tools=[...the 60...]`.
    - Claude returns a `tool_use` block selecting one tool + arguments.
    - The agent forwards the call to `dart-mcp` over stdio.
    - The output goes into the audit chain *and* back to Claude as a `tool_result` message.
