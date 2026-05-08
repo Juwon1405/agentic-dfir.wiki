@@ -49,10 +49,13 @@ That's the difference. A guarantee, not a guideline.
 def test_unregistered_destructive_function_raises_ToolNotFound():
     """Even if the agent emits 'execute_shell' or similar,
     dart-mcp must refuse with a hard error."""
-    with pytest.raises(ToolNotFound):
-        call_tool("execute_shell", {"cmd": "rm -rf /"})
-    with pytest.raises(ToolNotFound):
-        call_tool("eval", {"code": "import os; os.system('rm /')"})
+    for forbidden in ["execute_shell", "eval"]:
+        try:
+            call_tool(forbidden, {"cmd": "rm -rf /"})
+        except KeyError as e:
+            assert "ToolNotFound" in str(e)
+            continue
+        raise AssertionError(f"forbidden function {forbidden} is somehow exposed")
 ```
 
 This is not a code-coverage test. It is the architectural claim made executable. Every PR that lands on `main` must pass this. Any contribution that adds a function to the MCP surface must add a corresponding bypass test.

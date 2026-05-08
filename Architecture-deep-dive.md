@@ -44,8 +44,13 @@ is the most important test in the repo:
 
 ```python
 def test_unregistered_destructive_function_raises_ToolNotFound():
-    with pytest.raises(ToolNotFound):
+    """Calling anything not in the registry must fail hard."""
+    try:
         call_tool("execute_shell", {"cmd": "rm -rf /"})
+    except KeyError as e:
+        assert "ToolNotFound" in str(e)
+    else:
+        raise AssertionError("forbidden function is somehow exposed")
 ```
 
 If that test ever fails — meaning *something* on the MCP surface lets
