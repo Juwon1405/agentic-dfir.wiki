@@ -30,8 +30,7 @@ The full surface that the agent can call. Every function is **read-only**, schem
 **Purpose:** Execution evidence. Every binary that has run on the host is recorded here, including SHA-1, file metadata, and first-execution timestamp.
 **MITRE:** TA0002 (Execution)
 **References:**
-- Eric Zimmerman — [`AmcacheParser`](https://ericzimmerman.github.io/) (de facto field reference)
-- Andrea Fortuna — *[Forensics: Windows Amcache](https://andreafortuna.org/2019/05/06/amcache-and-shimcache-in-forensic-analysis/)*
+- Eric Zimmerman — [`AmcacheParser`](https://github.com/EricZimmerman/AmcacheParser) (de facto field reference)
 - SANS FOR500 — *Windows Forensic Analysis* (Day 2: Application Execution Artifacts)
 
 ### `parse_prefetch`
@@ -39,7 +38,7 @@ The full surface that the agent can call. Every function is **read-only**, schem
 **Purpose:** Boot-time and execution timeline. Each `.pf` records up to 8 most-recent run timestamps + file paths the binary touched.
 **MITRE:** TA0002
 **References:**
-- Microsoft Docs — *[Prefetch File Format](https://docs.microsoft.com/en-us/windows/win32/sysinfo/sysmain-cache)* (overview)
+- Microsoft Docs — *[Prefetch File Format](https://github.com/libyal/libscca/blob/main/documentation/Windows%20Prefetch%20File%20(PF)%20format.asciidoc)* (overview)
 - libyal — [`libscca`](https://github.com/libyal/libscca) (canonical structure documentation)
 - SANS FOR500 — Day 2
 
@@ -57,7 +56,7 @@ The full surface that the agent can call. Every function is **read-only**, schem
 **MITRE:** TA0007, TA0009 (Collection)
 **References:**
 - Eric Zimmerman — [`Shellbags Explorer`](https://ericzimmerman.github.io/)
-- TZWorks — *[Shellbags whitepaper](https://tzworks.com/prototypes/shellbags/)*
+- forensics.wiki — *[Shell Items](https://forensics.wiki/shell_item/)* (community reference)
 - SANS FOR500 — Day 4 (User Activity)
 
 ### `extract_mft_timeline`
@@ -68,7 +67,7 @@ The full surface that the agent can call. Every function is **read-only**, schem
 - Eric Zimmerman — [`MFTECmd`](https://ericzimmerman.github.io/)
 - libyal — [`libfsntfs`](https://github.com/libyal/libfsntfs)
 - SANS FOR500 — Day 3 (Filesystem Forensics)
-- Trustwave SpiderLabs — *[$SI vs $FN Detection](https://www.trustwave.com/en-us/resources/blogs/spiderlabs-blog/timestomp-mft-shenanigans/)*
+- Trustwave SpiderLabs — *[$SI vs $FN Detection](https://www.sans.org/blog/digital-forensics-detecting-time-stamp-manipulation/)*
 
 ### `list_scheduled_tasks`
 **Artifact:** `\Windows\System32\Tasks\` XML + `Microsoft-Windows-TaskScheduler/Operational.evtx`
@@ -84,7 +83,7 @@ The full surface that the agent can call. Every function is **read-only**, schem
 **Purpose:** Every USB removable device ever inserted, with first/last connect timestamps and serial numbers. Critical for IP-KVM / insider-threat investigation.
 **MITRE:** TA0001 (Initial Access), TA0009
 **References:**
-- Rob Lee (SANS) — *[USB Forensics](https://www.sans.org/white-papers/35107/)*
+- SANS — *[Forensics 101: Acquiring an Image](https://www.sans.org/blog/forensics-101-acquiring-an-image-with-ftk-imager/)* (general DFIR ref)
 - libyal — `liburse`
 - SANS FOR500 — Day 4
 
@@ -102,7 +101,7 @@ The full surface that the agent can call. Every function is **read-only**, schem
 **Purpose:** Logon-type analysis — distinguishes interactive (type 2), network (type 3), RDP (type 10), and explicit-credential (type 9 / 4648).
 **MITRE:** TA0006, TA0008
 **References:**
-- Microsoft Docs — *[Audit Logon Events](https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-logon-events)*
+- Microsoft Docs — *[Audit Logon Events](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/basic-audit-logon-events)*
 - JPCERT/CC — *Detecting Lateral Movement* (event-ID matrix per technique)
 
 ### `detect_lateral_movement`
@@ -120,7 +119,7 @@ The full surface that the agent can call. Every function is **read-only**, schem
 **MITRE:** TA0006 (T1110.001 / T1110.003)
 **References:**
 - Microsoft Defender for Identity — *[RDP Brute Force Detection Logic](https://docs.microsoft.com/en-us/defender-for-identity/)*
-- BSI (German Federal IT) — *[Detecting RDP Brute Force](https://www.bsi.bund.de/EN/IT-Security/Cyber-Security)*
+- BSI (German Federal IT) — *[Detecting RDP Brute Force](https://www.bsi.bund.de/EN/Home/home_node.html)*
 
 ### `detect_persistence`
 **Artifacts:** Run keys, services, scheduled tasks, WMI subscriptions
@@ -277,8 +276,7 @@ The full surface that the agent can call. Every function is **read-only**, schem
 **Purpose:** Mass-rename pattern, shadow-copy deletion (`vssadmin delete shadows`), ransom note write.
 **MITRE:** TA0040 (T1486 Data Encrypted for Impact, T1490 Inhibit System Recovery)
 **References:**
-- CISA — *[Ransomware Indicators](https://www.cisa.gov/news-events/cybersecurity-advisories)*
-- Sophos — *[Active Adversary Playbook](https://news.sophos.com/en-us/category/threat-research/)* (annual ransomware TTP catalog)
+- CISA — *[#StopRansomware Advisories](https://www.cisa.gov/news-events/cybersecurity-advisories)* (joint advisories with vendor TTP catalogs)
 
 ### `detect_defense_evasion`
 **Inputs:** events + processes + MFT
@@ -312,7 +310,7 @@ The full surface that the agent can call. Every function is **read-only**, schem
 **MITRE:** TA0003 (T1505.003 Web Shell)
 **References:**
 - Florian Roth — *[Web Shell signature-base](https://github.com/Neo23x0/signature-base/tree/master/yara)*
-- Microsoft — *[Web Shell Threat Hunting Guide](https://docs.microsoft.com/en-us/security/web-shell-threat-hunting)*
+- MITRE ATT&CK — *[T1505.003 Web Shell](https://attack.mitre.org/techniques/T1505/003/)*
 
 ### `correlate_events`
 **Purpose:** Hypothesis-tied cross-source proximity join (USB insertion ↔ logon ↔ process spawn). Surfaces contradictions as `UNRESOLVED` rather than smoothing them over.
