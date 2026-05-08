@@ -66,9 +66,9 @@ con.execute("CREATE TABLE auth AS SELECT * FROM read_csv('auth.csv')")
 con.execute("CREATE TABLE mft  AS SELECT * FROM read_csv('mft.csv')")
 con.execute("""
     SELECT a.user, a.ts, m.path, m.timestomp
-    FROM auth a
-    ASOF JOIN mft m ON a.ts BETWEEN m.ts - INTERVAL 15 SECOND AND m.ts + INTERVAL 15 SECOND
-    WHERE m.timestomp = TRUE
+    FROM auth a, mft m
+    WHERE a.ts BETWEEN m.ts - INTERVAL 15 SECOND AND m.ts + INTERVAL 15 SECOND
+      AND m.timestomp = TRUE
 """).fetchall()
 ```
 
