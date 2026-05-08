@@ -15,53 +15,53 @@ It is *not* a wrapper that translates LLM intent into shell commands. There is n
 Grouped by category:
 
 ### Windows execution & traces (4)
-- `get_amcache(path)` — AmCache.hve enumeration
-- `parse_prefetch(target)` — Prefetch artifact parser
-- `parse_shimcache(host)` — Application Compatibility cache
-- `get_process_tree(host)` — process tree from snapshot
+- `get_amcache(hive_path)` — AmCache.hve enumeration
+- `parse_prefetch(prefetch_path)` — Prefetch artifact parser
+- `parse_shimcache(system_hive)` — Application Compatibility cache
+- `get_process_tree(process_csv)` — process tree from snapshot
 
 ### Windows user activity (3)
-- `analyze_usb_history(host, time_window)`
-- `parse_shellbags(host)` — shellbags reader
-- `extract_mft_timeline(host, start, end)` — MFT $SI vs $FN
+- `analyze_usb_history(system_hive, setupapi_log)`
+- `parse_shellbags(ntuser_hive)` — shellbags reader
+- `extract_mft_timeline(mft_path, start, end)` — MFT $SI vs $FN
 
 ### Windows system state (3)
-- `list_scheduled_tasks(host)`
-- `detect_persistence(host)` — registry/service/scheduled-task aggregation
-- `analyze_event_logs(host, event_ids, time_window)`
+- `list_scheduled_tasks()`
+- `detect_persistence()` — registry/service/scheduled-task aggregation
+- `analyze_event_logs(events_json)`
 
 ### macOS (3)
-- `parse_unified_log(host, subsystem, time_window)`
-- `parse_knowledgec(host)` — KnowledgeC.db reader
-- `parse_fsevents(host)` — FSEvents CSV reader
+- `parse_unified_log(unifiedlog_json)`
+- `parse_knowledgec(knowledgec_db)` — KnowledgeC.db reader
+- `parse_fsevents(fsevents_csv)` — FSEvents CSV reader
 
 ### Browser & exfiltration (4)
-- `parse_browser_history(host, browser)`
-- `analyze_downloads(host)` — MOTW handling
-- `correlate_download_to_execution(host)`
-- `detect_exfiltration(host, time_window)`
+- `parse_browser_history(history_db)`
+- `analyze_downloads(downloads_source)` — MOTW handling
+- `correlate_download_to_execution(downloads, executions)`
+- `detect_exfiltration()`
 
 ### Authentication & lateral movement (5)
-- `analyze_windows_logons(host)`
-- `detect_lateral_movement(host)` — PsExec, WMIExec
-- `analyze_kerberos_events(host)` — Kerberoasting / AS-REP roasting
-- `analyze_unix_auth(host, time_window)`
-- `detect_privilege_escalation(host)`
+- `analyze_windows_logons(security_events_json)`
+- `detect_lateral_movement()` — PsExec, WMIExec
+- `analyze_kerberos_events(security_events_json)` — Kerberoasting / AS-REP roasting
+- `analyze_unix_auth(auth_log_path)`
+- `detect_privilege_escalation()`
 
 ### Web/WAS + RDP brute (3)
-- `analyze_web_access_log(path, rules)` — 16 attack patterns
-- `detect_webshell(path)` — 3 high-confidence indicators, 0 FP target
-- `detect_brute_force_rdp(host)` — credential stuffing vs spray vs single-account
+- `analyze_web_access_log(access_log)` — 16 attack patterns
+- `detect_webshell(webroot)` — 3 high-confidence indicators, 0 FP target
+- `detect_brute_force_rdp(security_events_json)` — credential stuffing vs spray vs single-account
 
 ### MITRE gap fillers (4)
-- `detect_credential_access(host)` — T1003 (Mimikatz, SAM, NTDS, comsvcs.dll LOLBin)
-- `detect_ransomware_behavior(host)` — T1486/T1489/T1490
-- `detect_defense_evasion(host)` — T1070 (event log clearing, timestomp, MFT $SI vs $FN)
-- `detect_discovery(host)` — T1033/T1057/T1082/T1016/T1018/T1049/T1069/T1087/T1482
+- `detect_credential_access()` — T1003 (Mimikatz, SAM, NTDS, comsvcs.dll LOLBin)
+- `detect_ransomware_behavior()` — T1486/T1489/T1490
+- `detect_defense_evasion()` — T1070 (event log clearing, timestomp, MFT $SI vs $FN)
+- `detect_discovery()` — T1033/T1057/T1082/T1016/T1018/T1049/T1069/T1087/T1482
 
 ### Cross-artifact (2)
 - `correlate_events(hypothesis_id)` — delegate to dart-corr
-- `correlate_timeline(start, end, sources)` — DuckDB join
+- `correlate_timeline(events)` — DuckDB join
 
 ## The schema
 

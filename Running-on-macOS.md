@@ -105,8 +105,10 @@ This skips the OS-level read-only enforcement. The Layer 1 (MCP surface) and Lay
 ## Step 5 — Run against your case
 
 ```bash
-python3 -m dart_agent --case YOUR-CASE-ID --evidence "$DART_EVIDENCE_ROOT"
+python3 -m dart_agent --case YOUR-CASE-ID --out ./out/your-case
 ```
+
+(Evidence root is read from `$DART_EVIDENCE_ROOT` set in Step 4 — it is an env var, not a CLI flag.)
 
 Outputs land in `reports/`, `audit/`, `dart-corr/` under the current dir.
 

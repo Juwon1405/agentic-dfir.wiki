@@ -33,7 +33,9 @@ When two artifacts disagree on a fact, `dart-corr` flags it.
 A naïve LLM agent might pick whichever claim supports its current hypothesis. `dart-corr` raises `UNRESOLVED` and forces the agent to revise — there must be a third explanation that reconciles both, or the hypothesis is wrong.
 
 ```python
-# dart_corr/__init__.py — simplified
+# Illustrative — real implementation lives in dart_mcp/__init__.py
+# (correlate_events, correlate_timeline). dart_corr is currently a docs-only
+# scaffold; see "Files" below.
 def correlate(events_a, events_b, time_window_sec=15):
     contradictions = []
     for a in events_a:

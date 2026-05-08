@@ -82,7 +82,7 @@ git clone https://github.com/Juwon1405/agentic-dart.git
 cd agentic-dart
 export DART_EVIDENCE_ROOT="$PWD/examples/case-studies/case-01-ipkvm-insider"
 export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src"
-python3 -m dart_agent --case ipkvm-01 --max-iterations 25
+python3 -m dart_agent --case ipkvm-01 --out ./out/ipkvm-01 --max-iterations 25
 ```
 
 After the run completes:

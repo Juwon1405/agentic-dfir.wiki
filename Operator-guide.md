@@ -103,8 +103,11 @@ architectural guarantee does not hold for this run.
 ### Deterministic mode (no API key)
 
 ```bash
+# Evidence root is set via env var (not a CLI flag)
+export DART_EVIDENCE_ROOT=/mnt/case-evidence
+
 python3 -m dart_agent --case CASE-2026-001 \
-                     --evidence /mnt/case-evidence \
+                     --out ./out/case-2026-001 \
                      --max-iterations 25
 ```
 

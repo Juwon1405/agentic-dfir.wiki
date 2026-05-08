@@ -88,7 +88,7 @@ The contradiction is mechanical: the timestomp happened **before** the credentia
 A single follow-up call tells us why:
 
 ```
-list_scheduled_tasks(host="FILE-SRV-01")
+list_scheduled_tasks()
   → rogue task: \Microsoft\Windows\System\WindowsUpdate
     created: 2024-10-29 03:14:17 UTC  (5 days earlier)
 ```

@@ -22,7 +22,7 @@ SANS FIND EVIL! 2026 explicitly asks for autonomous DFIR systems on the SIFT Wor
 ## Technical
 
 ### Is the MCP surface really fixed in size?
-Yes. `tests/test_mcp_surface.py` asserts the exact positive set. If a 36th appears or one of the 35 disappears, the test fails on the next CI run.
+Yes. `tests/test_mcp_surface.py` asserts the exact positive set. If a 61st appears or any of the 60 (35 native + 25 SIFT adapters) disappears, the test fails on the next CI run.
 
 ### Does Agentic-DART work without the Claude API?
 Yes. The deterministic demo path (`bash examples/demo-run.sh`) runs end-to-end with no API key. Live mode (real Claude API + MCP stdio) is available but optional. See [Live mode](Live-mode).

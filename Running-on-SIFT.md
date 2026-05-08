@@ -99,7 +99,7 @@ sudo mkdir -p /mnt/case-evidence
 sudo mount -o ro,loop /path/to/case.dd /mnt/case-evidence
 
 export DART_EVIDENCE_ROOT=/mnt/case-evidence
-python3 -m dart_agent --case YOUR-CASE-ID --max-iterations 25
+python3 -m dart_agent --case YOUR-CASE-ID --out ./out/your-case --max-iterations 25
 ```
 
 Or for an extracted directory:

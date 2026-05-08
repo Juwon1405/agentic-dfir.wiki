@@ -89,7 +89,7 @@ Each finding **must** be supported by an artifact in your `evidence/` directory.
 
 ```bash
 export DART_EVIDENCE_ROOT="$PWD/examples/case-studies/case-NN-<name>/evidence"
-python3 -m dart_agent --case <case-id> --max-iterations 25
+python3 -m dart_agent --case <case-id> --out ./out/<case-id> --max-iterations 25
 ```
 
 Compare the agent's output to `ground-truth.json`:
