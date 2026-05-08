@@ -20,11 +20,11 @@ Append-only JSONL where each entry's `entry_hash` includes the previous entry's 
 
 ### Audit ID
 
-UUID4 randomly generated per audit-chain entry. Findings cite their supporting `audit_id`s. The serializer refuses to emit findings without them.
+8-character hex string (4-byte `secrets.token_hex(4)`) randomly generated per audit-chain entry. Findings cite their supporting `audit_id`s. The finding emitter in `DeterministicAnalyst` refuses to emit findings without them.
 
 ### Bypass test
 
-`tests/test_mcp_bypass.py`. Asserts that destructive function names (`execute_shell`, `eval`, `rm`, etc.) are not registered on the surface. The most important test in the repo — if it fails, the architectural guarantee is broken.
+`tests/test_mcp_bypass.py`. Asserts that destructive function names (`execute_shell`, `write_file`, `mount`, `umount`, `eval`, `exec_python`, `network_egress`, `delete_file`, `system`, `spawn_process`, `kill_process` — full list in the test) are not registered on the surface, and that the negative set never overlaps the positive set. The most important test in the repo — if it fails, the architectural guarantee is broken.
 
 ### Case class
 

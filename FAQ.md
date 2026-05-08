@@ -28,7 +28,7 @@ Yes. `tests/test_mcp_surface.py` asserts the exact positive set. If a 61st appea
 Yes. The deterministic demo path (`bash examples/demo-run.sh`) runs end-to-end with no API key. Live mode (real Claude API + MCP stdio) is available but optional. See [Live mode](Live-mode).
 
 ### How big is the audit log?
-~3-5 KB per MCP call. A typical 25-iteration run produces an audit log of around 120-200 KB. The chain is verified on every run; tampered logs are detected.
+~500-700 bytes per MCP call (one JSONL line per call). A typical 25-iteration run produces an audit log of around 12-18 KB. The chain is verified on every run; tampered logs are detected.
 
 ### Why DuckDB and not SQLite?
 DuckDB handles columnar joins on millions of rows orders of magnitude faster than SQLite, which matters for MFT-scale timeline correlation. SQLite is fine for the audit log; DuckDB is right for `dart-corr`.
@@ -96,7 +96,7 @@ Yes. This is a personal/independent submission. The README's Author section make
 Yes, openly. The "Development approach" section of the README discloses Claude as a coding collaborator. Architectural decisions, threat coverage taxonomy, MITRE mapping, and final review are human-driven; implementation, sample-evidence generation, test scaffolding, and documentation drafting were AI-accelerated. Every commit is reviewed before it lands.
 
 ### What's the headline metric?
-31 / 31 tests passing on a fresh clone. 60 typed MCP functions (35 native + 25 SIFT Workstation adapters). 11 / 12 MITRE ATT&CK enterprise tactics covered.
+31 / 31 tests passing on a fresh clone. 60 typed MCP functions (35 native + 25 SIFT Workstation adapters). 10 / 12 MITRE ATT&CK enterprise tactics covered (TA0001/TA0002/TA0003/TA0004/TA0005/TA0006/TA0007/TA0008/TA0010/TA0040; TA0009 Collection and TA0011 Command-and-Control are roadmap items — see [Phase-1](Phase-1) for the gap analysis).
 
 ### What are you most proud of?
 The bypass tests. They make the architectural claim mechanical, not rhetorical.
