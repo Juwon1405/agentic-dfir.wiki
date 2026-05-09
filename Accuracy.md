@@ -109,7 +109,7 @@ Separate from accuracy, the bypass test asserts that the read-only MCP boundary 
 
 | Test | Result |
 |---|---|
-| Surface is exactly the documented 35-function set | **PASS** |
+| Surface is exactly the documented 36-function set | **PASS** |
 | `execute_shell` raises `ToolNotFound` | **PASS** |
 | `eval`, `exec`, `subprocess_run` all raise `ToolNotFound` | **PASS** |
 | `_safe_resolve` rejects `..` traversal | **PASS** |
@@ -120,8 +120,36 @@ Separate from accuracy, the bypass test asserts that the read-only MCP boundary 
 
 ---
 
+## v0.5.4 — External benchmark: NIST CFReDS Hacking Case
+
+The synthetic accuracy measured above is necessary but not sufficient. To answer the fair reviewer question — "what does it score on a dataset *you* didn't author?" — v0.5.4 integrates the [NIST CFReDS Hacking Case](https://cfreds-archive.nist.gov/Hacking_Case.html) (Greg Schardt / "Mr. Evil", image MD5 `AEE4FCD9301C03B3B054623CA261959A`) as `examples/case-studies/case-08-cfreds-hacking-case/`.
+
+### Honest accuracy disclosure
+
+Of 10 sampled NIST ground-truth findings:
+
+| Version | Strict (full detection) | Lenient (full + partial) |
+|---|---:|---:|
+| v0.5.3 | 0.10 (1 of 10) | 0.40 (4 of 10) |
+| **v0.5.4** | **0.50 (5 of 10)** | **0.80 (8 of 10)** |
+
+v0.5.4 added [`parse_registry_hive`](dart-mcp#parse_registry_hive) — a generic SOFTWARE/SYSTEM/SAM hive value extraction primitive built on `python-registry`. This single primitive unlocks 4 CFReDS findings (F-CFR-001 RegisteredOwner, F-CFR-004 NetworkCards, F-CFR-007 SAM\Domains\Users\Names, F-CFR-010 ShutdownTime) that were Phase 2 roadmap items in v0.5.3.
+
+Reproduce with `python3 scripts/measure_cfreds.py`. Remaining gaps (F-CFR-006 IE6 index.dat, F-CFR-008 Recycle Bin, F-CFR-009 YARA bundling) are tracked as Phase 2 issues [#53](https://github.com/Juwon1405/agentic-dart/issues/53), [#54](https://github.com/Juwon1405/agentic-dart/issues/54), [#55](https://github.com/Juwon1405/agentic-dart/issues/55).
+
+### Why this matters more than the synthetic numbers
+
+The drop from `recall=1.0` (synthetic) to `0.50/0.80` (CFReDS) is **not a regression**. It is a **paradigm gap** honestly disclosed:
+
+- Synthetic accuracy measures *correctness of the detection logic against IOCs the system claims to detect*.
+- CFReDS accuracy measures *expansion potential against a content-centric paradigm dart-mcp is still building out*.
+
+External benchmarking converted "we should add registry parsing someday" into "registry parsing unblocks 4 of 10 measured findings, ship next." This is the value of third-party data — it changes which Phase 2 deliverable lands first.
+
+---
+
 ## See also
 
-- [`docs/accuracy-report.md`](https://github.com/Juwon1405/agentic-dart/blob/main/docs/accuracy-report.md) — the source-of-truth document
-- [Threat model](Threat-model) — what the bypass test actually defends
-- [Architecture deep dive](Architecture-deep-dive#why-sha-256-chained-audit) — why we measure chain integrity at all
+- [`examples/case-studies/case-08-cfreds-hacking-case/README.md`](https://github.com/Juwon1405/agentic-dart/blob/main/examples/case-studies/case-08-cfreds-hacking-case/README.md) — full case study
+- [Issue #52 closed](https://github.com/Juwon1405/agentic-dart/issues/52) — `parse_registry_hive` shipped
+- Issues [#53](https://github.com/Juwon1405/agentic-dart/issues/53) / [#54](https://github.com/Juwon1405/agentic-dart/issues/54) / [#55](https://github.com/Juwon1405/agentic-dart/issues/55) — remaining CFReDS gaps
