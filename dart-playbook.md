@@ -18,7 +18,7 @@ A Python playbook would couple the rules to the agent's release cycle. A YAML pl
 |---|---:|---:|---:|---|
 | `senior-analyst-v1.yaml` | 133 | 4 | 3 | Quick demos / simple scenarios |
 | `senior-analyst-v2.yaml` | 845 | 10 | 10 | Methodology baseline (Mandiant + Bianco + Diamond) |
-| **`senior-analyst-v3.yaml`** ⭐ | **1182** | **10** | **10 + UC IDs** | **Default. Industrialized — adds ADS + MaGMa + TaHiTI + HMM** |
+| **`senior-analyst-v3.yaml`** ⭐ | **Default** | **10** | **10 + UC IDs** | **Default. Industrialized — adds ADS + MaGMa + TaHiTI + HMM** |
 
 **v3 is the default for any new case.** v2 is retained as the methodology baseline (no v3 industrialization scaffolds) so pre-industrialization runs remain reproducible. v1 is kept for backward compatibility and tutorials.
 
@@ -299,7 +299,7 @@ dart_playbook/
 ├── README.md
 ├── senior-analyst-v1.yaml      # 133 lines, 4 phases (legacy; v0.5.2 fixed memory-fn refs)
 ├── senior-analyst-v2.yaml      # 845 lines, 10 phases (methodology baseline; retained for reproducibility)
-└── senior-analyst-v3.yaml      # 1182 lines, 10 phases + 4 framework blocks (DEFAULT)
+└── senior-analyst-v3.yaml      # Default playbook — ten-phase methodology + 4 framework blocks (DEFAULT)
 ```
 
 ---

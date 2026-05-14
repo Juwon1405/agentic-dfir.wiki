@@ -75,7 +75,7 @@ matter how smart the loop is if the surface leaks.
 ┌────────────────────────────▼────────────────────────────────────┐
 │           ▼  READ-ONLY BOUNDARY (architectural)  ▼              │
 │                                                                 │
-│           dart-mcp     67 typed forensic functions (42 native + 25 SIFT)             │
+│           dart-mcp     the typed forensic function surface (native + SIFT adapters)             │
 │                         · schema-validated input                │
 │                         · cursor-paginated output               │
 │                         · no destructive verb exists            │

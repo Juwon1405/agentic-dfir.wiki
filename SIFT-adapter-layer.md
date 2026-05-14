@@ -1,6 +1,6 @@
 # SIFT Workstation tool adapter layer
 
-The **SIFT adapter layer** (`dart_mcp/sift_adapters/`) brings agentic-dart into explicit alignment with the SANS FIND EVIL! 2026 hackathon's **Pattern 2 — Custom MCP Server** architectural pattern. It wraps the canonical SIFT Workstation DFIR toolchain in 25 typed read-only MCP adapters that share the same architectural guarantees as the 42 native pure-Python functions.
+The **SIFT adapter layer** (`dart_mcp/sift_adapters/`) brings agentic-dart into explicit alignment with the SANS FIND EVIL! 2026 hackathon's **Pattern 2 — Custom MCP Server** architectural pattern. It wraps the canonical SIFT Workstation DFIR toolchain in typed read-only MCP adapters that share the same architectural guarantees as the native pure-Python functions.
 
 This page is the reference for what's exposed, how each adapter resolves its binary, and the design contract every adapter must satisfy.
 
@@ -153,7 +153,7 @@ Each adapter is registered via `@tool(name, description, schema)`. The schema is
 ```bash
 # Tool count
 python3 -c "from dart_mcp import list_tools; print(len(list_tools()))"
-# → 60 (42 native + 25 SIFT)
+# → the full typed MCP surface (native + SIFT adapters)
 
 # Run the SIFT-adapter test suite
 python3 tests/test_sift_adapters.py
@@ -170,15 +170,15 @@ python3 tests/test_mcp_surface.py
 
 ## What this does NOT change
 
-- The 42 native pure-Python forensic functions are **untouched**. They remain the fresh-clone demo path.
+- The the native pure-Python forensic functions are **untouched**. They remain the fresh-clone demo path.
 - The NEGATIVE surface (`execute_shell`, `write_file`, `mount`, `umount`, `eval`, etc.) is **unchanged**. No destructive primitive was added.
 - dart_corr contradiction triggers, dart_audit hash chain, and the senior-analyst playbook v3 all work identically — they consume tool outputs by structure, not by which layer produced them.
-- MITRE ATT&CK coverage is **enhanced** at the same 10/12 enterprise tactics (the new adapters add depth to existing tactics, not breadth across new ones).
+- MITRE ATT&CK coverage is **enhanced** at the same broad enterprise tactic coverage (the new adapters add depth to existing tactics, not breadth across new ones).
 
 ---
 
 ## See also
 
 - [Architecture deep dive](Architecture-deep-dive) — the read-only MCP boundary in detail
-- [MCP function catalog](MCP-function-catalog) — full list of all 67 tools with schemas
+- [MCP function catalog](MCP-function-catalog) — full list of MCP tools with schemas
 - [FAQ — Why didn't you just wrap SIFT from the start?](FAQ) — strategic rationale for adding the layer in v0.5

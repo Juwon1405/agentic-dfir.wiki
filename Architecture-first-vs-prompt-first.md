@@ -31,7 +31,7 @@ Prompt-first safety is **convention**. Any sufficiently motivated agent — or a
 
 An architecture-first agent looks like this:
 
-- The MCP surface is exactly 67 typed functions, by name (42 native + 25 SIFT Workstation adapters). They are read-only by construction.
+- The MCP surface is exactly the typed MCP surface, by name. They are read-only by construction.
 - `execute_shell`, `write_file`, `mount`, `eval`, `exec`, `spawn`, `system`, `os.system`, `subprocess.run` — none of them exist on the surface.
 - Trying to call any of them produces `ToolNotFound`. Verified by an explicit bypass test (`tests/test_mcp_bypass.py`).
 - The evidence directory is mounted **read-only at the OS level**. Even if a function in `dart-mcp` had a bug, the mount would refuse the write.

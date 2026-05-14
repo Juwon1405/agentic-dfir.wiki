@@ -16,7 +16,7 @@ For the full roadmap context (Phases 2 / 3 / 4 too), see [Roadmap](Roadmap).
 
 ### The architectural guarantees (cannot be loosened by any future Phase)
 
-- **67 typed forensic functions on the MCP wire (42 native + 25 SIFT Workstation adapters)**. Anything outside the surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of prompt content. Asserted by 7-test bypass suite.
+- **the typed forensic function surface on the MCP wire (native pure-Python + SIFT adapters)**. Anything outside the surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of prompt content. Asserted by 7-test bypass suite.
 - **SHA-256 chained audit log.** Every MCP call hashed and chained. Tamper breaks the chain. 50 threads × 20 calls = 1000-entry audit chain verified concurrent-safe (v0.4.1 fix).
 - **Path sandbox.** `_safe_resolve` rejects `../`, null bytes, absolute escapes, paths >1024 chars.
 - **Contradiction enforcement.** `dart-corr` flags `UNRESOLVED` between artifacts. Serializer rejects findings that ignore unresolved contradictions.
@@ -33,7 +33,7 @@ These five guarantees are the load-bearing architecture for **all four phases**.
 | **macOS** *(v0.4 — 2026-04-30)* | unified log, launchd plists, bash history |
 | **Memory + Network** | process tree, open sockets, credential signals |
 
-10 of 12 MITRE ATT&CK enterprise tactics covered. The 12th — Command and Control — is partial (process-side only; full PCAP-based C2 deferred to Phase 2).
+broad MITRE ATT&CK enterprise tactic coverage covered. The 12th — Command and Control — is partial (process-side only; full PCAP-based C2 deferred to Phase 2).
 
 ### Methodology — three playbook versions
 

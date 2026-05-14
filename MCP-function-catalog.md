@@ -1,6 +1,6 @@
-# MCP function catalog · 42 typed native forensic functions
+# MCP function catalog · native forensic functions
 
-> **Note on scope.** This page documents the **42 native pure-Python forensic functions** that ship with the dart_mcp package. Agentic-DART v0.5 adds a second layer — **25 SIFT Workstation tool adapters** (Volatility 3, MFTECmd, EvtxECmd, PECmd, RECmd, AmcacheParser, YARA, Plaso) — bringing the total MCP surface to **67 tools**. The SIFT adapters are documented in detail on [[SIFT-adapter-layer]]; this page covers the native layer only.
+> **Note on scope.** This page documents the **native pure-Python forensic functions** that ship with the dart_mcp package. Agentic-DART v0.5 adds a second layer — **25 SIFT Workstation tool adapters** (Volatility 3, MFTECmd, EvtxECmd, PECmd, RECmd, AmcacheParser, YARA, Plaso) — bringing the typed MCP surface to a single read-only boundary covering both layers. The SIFT adapters are documented in detail on [[SIFT-adapter-layer]]; this page covers the native layer only.
 
 The full surface that the agent can call. Every function is **read-only**, schema-validated, and grounded in a published reference. Anything not in this catalog cannot be called by the agent — that's the architectural guarantee.
 
