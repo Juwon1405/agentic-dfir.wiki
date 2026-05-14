@@ -29,7 +29,7 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 
 ### Phase 1 is architecturally complete because
 
-- **The MCP boundary is real, not promised.** 60 typed forensic functions on the wire (35 native + 25 SIFT adapters). Anything outside this surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of what the prompt says. Asserted by a 7-test bypass suite that runs on every commit.
+- **The MCP boundary is real, not promised.** 67 typed forensic functions on the wire (42 native + 25 SIFT adapters). Anything outside this surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of what the prompt says. Asserted by a 7-test bypass suite that runs on every commit.
 - **The audit chain is tamper-evident.** Every MCP call logged with SHA-256 chaining. 50 threads × 20 calls = 1000-entry chain verified concurrent-safe via `threading.Lock()` (v0.4.1 fix).
 - **Path safety is fuzz-tested.** `_safe_resolve` rejects `../`, null bytes, absolute escapes, paths >1024 chars. Reuses Linux kernel's `realpath()` semantics.
 - **Contradictions cannot be smoothed over.** `dart-corr` flags `UNRESOLVED` when two artifacts disagree (e.g. MFT $SI < $FN by 11 seconds → timestomp pre-existed alert window). Serializer rejects findings that ignore unresolved contradictions.
@@ -38,7 +38,7 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 ### Phase 1 deliverables (Done)
 
 #### Core architecture
-- 60 typed forensic functions (35 native + 25 SIFT adapters) across **11 of 12 MITRE ATT&CK enterprise tactics** ([MCP function catalog](MCP-function-catalog))
+- 67 typed forensic functions (42 native + 25 SIFT adapters) across **10 of 12 MITRE ATT&CK enterprise tactics** ([MCP function catalog](MCP-function-catalog))
 - Read-only MCP boundary, asserted by 7-test bypass suite ([Architecture deep dive](Architecture-deep-dive))
 - SHA-256 chained audit log, replayable, tamper-evident, lock-protected ([dart-audit](dart-audit))
 - Cross-artifact correlation engine with `UNRESOLVED` contradiction surfacing ([dart-corr](dart-corr))

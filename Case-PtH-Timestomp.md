@@ -19,7 +19,7 @@ A breach is suspected on a small Windows network with two hosts:
 - **DESKTOP-7K2L** &nbsp; (192.168.10.42) &nbsp; — analyst workstation
 - **FILE-SRV-01** &nbsp; (192.168.10.10) &nbsp; — file server holding HR data
 
-The IR analyst hands the case folder to `dart-agent` and walks away. The agent has no prompt about *where* to look or *what* to find — only the senior-analyst playbook (`dart_playbook/senior-analyst-v1.yaml` at the time of this case; `senior-analyst-v3.yaml` is now default and follows the same 10-phase methodology) and the read-only MCP surface (`dart-mcp`, 60 typed functions: 35 native + 25 SIFT adapters).
+The IR analyst hands the case folder to `dart-agent` and walks away. The agent has no prompt about *where* to look or *what* to find — only the senior-analyst playbook (`dart_playbook/senior-analyst-v1.yaml` at the time of this case; `senior-analyst-v3.yaml` is now default and follows the same 10-phase methodology) and the read-only MCP surface (`dart-mcp`, 67 typed functions: 42 native + 25 SIFT adapters).
 
 ---
 
@@ -27,7 +27,7 @@ The IR analyst hands the case folder to `dart-agent` and walks away. The agent h
 
 ![dart-agent startup and first hypothesis](https://github.com/Juwon1405/agentic-dart/raw/main/docs/screenshots/dart-run-01-init.png)
 
-The agent loads the senior-analyst playbook, spawns `dart-mcp` over stdio, verifies the read-only mount, and opens the SHA-256 audit chain. Tool surface is enumerated to **60 typed forensic functions (35 native + 25 SIFT adapters)** — anything outside that list (e.g. `execute_shell`, `write_file`, `mount`) is not callable by construction.
+The agent loads the senior-analyst playbook, spawns `dart-mcp` over stdio, verifies the read-only mount, and opens the SHA-256 audit chain. Tool surface is enumerated to **67 typed forensic functions (42 native + 25 SIFT adapters)** — anything outside that list (e.g. `execute_shell`, `write_file`, `mount`) is not callable by construction.
 
 **hypothesis_v1** is generated from the case metadata alone:
 

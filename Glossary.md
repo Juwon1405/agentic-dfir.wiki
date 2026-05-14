@@ -52,7 +52,7 @@ Cross-artifact correlation. DuckDB-backed. Surfaces contradictions as `UNRESOLVE
 
 ### dart-mcp
 
-The typed MCP server. 60 forensic functions (35 native + 25 SIFT Workstation adapters), schema-validated, read-only. The "surface" — anything not here is not callable.
+The typed MCP server. 67 forensic functions (42 native + 25 SIFT Workstation adapters), schema-validated, read-only. The "surface" — anything not here is not callable.
 
 ### dart-playbook
 
@@ -112,7 +112,7 @@ Open YAML-based signature format for security event log detection. Vendor-agnost
 
 ### Surface
 
-The set of function names callable on the MCP wire. For Agentic-DART v0.5: 60 (35 native + 25 SIFT Workstation adapters). Asserted as the test `test_mcp_surface.py::test_registered_tools_are_exact_set`.
+The set of function names callable on the MCP wire. As of v0.6.0: 67 (42 native + 25 SIFT Workstation adapters). Asserted as the test `test_mcp_surface.py::test_registered_tools_are_exact_set`.
 
 ### `_safe_resolve`
 

@@ -54,13 +54,13 @@ We took Karpathy's framing and asked: *what if the durable, compounding artifact
 |---|---|
 | Raw sources (immutable) | Forensic evidence (read-only mount) |
 | Wiki (LLM-maintained markdown) | [Playbook v3](dart-playbook) (1182-line YAML methodology — default; v2 retained as baseline) |
-| Schema (CLAUDE.md / AGENTS.md) | [MCP surface](dart-mcp) (60 typed functions: 35 native + 25 SIFT adapters) + [audit chain](dart-audit) |
+| Schema (CLAUDE.md / AGENTS.md) | [MCP surface](dart-mcp) (67 typed functions: 42 native + 25 SIFT adapters) + [audit chain](dart-audit) |
 | LLM does maintenance | Agent runs every case, audit-traced |
 | Every claim cites a source | Every finding cites an `audit_id` |
 | Contradictions flagged | `dart-corr` — `UNRESOLVED` blocks emission |
 | Wiki compounds over time | Each case adds to the playbook's case classes |
 
-The architectural-first principle goes one step further than Karpathy's pattern: in DFIR, *we cannot trust the maintainer*. An LLM acting as a wiki editor in a research vault has limited blast radius. An LLM acting as a forensic analyst with shell access has unlimited blast radius. So we removed the shell. The 60 functions (35 native + 25 SIFT Workstation adapters) are not a guideline — they are the entire universe the agent inhabits.
+The architectural-first principle goes one step further than Karpathy's pattern: in DFIR, *we cannot trust the maintainer*. An LLM acting as a wiki editor in a research vault has limited blast radius. An LLM acting as a forensic analyst with shell access has unlimited blast radius. So we removed the shell. The 67 functions (42 native + 25 SIFT Workstation adapters) are not a guideline — they are the entire universe the agent inhabits.
 
 ---
 

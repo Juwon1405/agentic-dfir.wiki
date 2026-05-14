@@ -63,7 +63,7 @@ The agent:
 
 1. Spawns `dart-mcp` as a subprocess with stdio piped.
 2. Performs the JSON-RPC `initialize` handshake.
-3. Calls `tools/list` — Claude sees exactly **60** typed forensic functions (35 native + 25 SIFT adapters), nothing more.
+3. Calls `tools/list` — Claude sees exactly **60** typed forensic functions (42 native + 25 SIFT adapters), nothing more.
 4. Loops:
    - Sends the current state + hypothesis to Claude as a `messages.create` request with `tools=[...the 60...]`.
    - Claude returns a `tool_use` block selecting one tool + arguments.
@@ -77,7 +77,7 @@ The agent:
 ## What Claude can and cannot do in live mode
 
 **Can:**
-- Choose any of the typed MCP functions on the surface (60 total — 35 native + 25 SIFT adapters)
+- Choose any of the typed MCP functions on the surface (67 total — 42 native + 25 SIFT adapters)
 - Pass any schema-valid arguments
 - Reason about the output and pick the next call
 
@@ -101,7 +101,7 @@ python3 tests/test_live_mcp.py
 
 The four assertions:
 1. Initialize handshake completes
-2. `tools/list` advertises the full typed MCP surface (60 functions = 35 native + 25 SIFT adapters)
+2. `tools/list` advertises the full typed MCP surface (67 functions = 42 native + 25 SIFT adapters)
 3. Calling a non-registered function returns `ToolNotFound` over the wire
 4. The full loop produces a chain-verified audit log
 
