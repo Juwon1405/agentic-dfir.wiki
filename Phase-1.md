@@ -33,7 +33,7 @@ These five guarantees are the load-bearing architecture for **all four phases**.
 | **macOS** *(v0.4 — 2026-04-30)* | unified log, launchd plists, bash history |
 | **Memory + Network** | process tree, open sockets, credential signals |
 
-broad MITRE ATT&CK enterprise tactic coverage covered. The 12th — Command and Control — is partial (process-side only; full PCAP-based C2 deferred to Phase 2).
+broad MITRE ATT&CK enterprise tactic coverage — `detect_dns_tunneling` (added in v0.6.1) entered TA0011 (Command and Control) via Iodine/dnscat2 signatures plus Shannon-entropy and per-domain volume heuristics. TA0009 Collection remains the one tactic explicitly deferred to Phase 2 (live memory capture is collector-side, not analysis-side).
 
 ### Methodology — three playbook versions
 
