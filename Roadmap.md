@@ -57,7 +57,7 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 - **`senior-analyst-v3.yaml`** ⭐ (2026-05-01) — industrialization release. Adds four mature-SOC framework blocks **as YAML data scaffolds** on top of v2's runtime path: Palantir ADS Framework (9-section detection contract), MaGMa UCF (FI-ISAC NL three-tier traceability with CMMI 5-level maturity), TaHiTI threat hunt cycle (H1/H2/H3 with designed trigger), Bianco HMM (v3 yaml self-declares HMM3 Innovative). extensive reference list — adds awesome-soc, awesome-incident-response, awesome-threat-detection, ThreatHunter-Playbook, Atomic Red Team, Sigma schema, *Crafting the InfoSec Playbook*, plus external Yamato Security references (Hayabusa, EnableWindowsLogSettings) cited as third-party prior art only. **v3 is the default playbook.** Runtime activation of the four scaffolds in `dart_agent` / `dart_corr` is a post-SANS work item ([issue #44](https://github.com/Juwon1405/agentic-dart/issues/44)). See [dart-playbook](dart-playbook).
 
 #### Validation
-- **31 of 31 tests passing** on a fresh clone in <1 minute (CI: Python 3.10 + 3.12)
+- **75 of 75 tests passing** on a fresh clone in <1 minute (CI: Python 3.10 + 3.12)
 - 6 dedicated bypass tests asserting `ToolNotFound` for forbidden ops
 - Demo run completes in <1 second on a SIFT v22.04 baseline
 - Two reproducible case-study walkthroughs:

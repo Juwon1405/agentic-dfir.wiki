@@ -61,7 +61,7 @@ The headline accuracy run for the hackathon submission. Both variants score:
 | Recall | **1.000** (2/2 ground-truth findings F-001, F-013) | **1.000** (same) |
 | False positive rate | **0.000** | **0.000** |
 | Hallucination count | **0** | **0** |
-| Evidence integrity | preserved (49 files, all SHA-256 pre/post match) | preserved (49 files) |
+| Evidence integrity | preserved (50 files, all SHA-256 pre/post match) | preserved (50 files) |
 | Iterations to verdict | 5 | 5 |
 | Total MCP calls | 14 |
 | Audit-chain verified | yes (SHA-256 chain unbroken) |

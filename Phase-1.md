@@ -47,7 +47,7 @@ See [dart-playbook](dart-playbook) for the deep dive.
 
 ### Empirical validation
 
-- **31 of 31 tests passing** on a fresh clone (Python 3.10 + 3.12 CI matrix)
+- **75 of 75 tests passing** on a fresh clone (Python 3.10 + 3.12 CI matrix)
 - 6 dedicated bypass tests asserting `ToolNotFound`
 - Demo run completes in **<1 second** on SIFT v22.04
 - Two reproducible case-study walkthroughs:
