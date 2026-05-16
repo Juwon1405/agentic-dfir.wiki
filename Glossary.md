@@ -112,7 +112,7 @@ Open YAML-based signature format for security event log detection. Vendor-agnost
 
 ### Surface
 
-The set of function names callable on the MCP wire. As of v0.6.0: the typed MCP surface (native + SIFT adapters). Asserted as the test `test_mcp_surface.py::test_registered_tools_are_exact_set`.
+The set of function names callable on the MCP wire. As of v0.7.1: **72** native MCP tools + SIFT adapter layer. Asserted as the test `test_mcp_surface.py::test_registered_tools_are_exact_set`.
 
 ### `_safe_resolve`
 

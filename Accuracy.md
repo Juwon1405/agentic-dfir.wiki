@@ -61,7 +61,7 @@ The headline accuracy run for the hackathon submission. Both variants score:
 | Recall | **1.000** (2/2 ground-truth findings F-001, F-013) | **1.000** (same) |
 | False positive rate | **0.000** | **0.000** |
 | Hallucination count | **0** | **0** |
-| Evidence integrity | preserved (61 files, all SHA-256 pre/post match) | preserved |
+| Evidence integrity | preserved (49 files, all SHA-256 pre/post match) | preserved (49 files) |
 | Iterations to verdict | 5 | 5 |
 | Total MCP calls | 14 |
 | Audit-chain verified | yes (SHA-256 chain unbroken) |
@@ -117,6 +117,35 @@ Separate from accuracy, the bypass test asserts that the read-only MCP boundary 
 | `_safe_resolve` rejects null-byte truncation attacks | **PASS** |
 
 1000-attempt random-fuzz against destructive function names: **1000/1000 blocked** (Architecture-first guarantee verified). See [Architecture deep dive](Architecture-deep-dive).
+
+---
+
+## v0.7.0 — case-11 supply-chain + ADCS ESC8 (newest Layer-1)
+
+case-11 covers the SolarWinds-era attack class: a trojanized signed vendor binary entering as a routine update, then escalating via ADCS template misconfig (ESC8 — PetitPotam coercion → NTLM relay → certificate for `DC01$` → PKINIT TGT → S4U2self DA impersonation → DCSync of KRBTGT → AdminSDHolder ACL persistence → Golden Ticket).
+
+| Aspect | Value |
+|---|---|
+| Layer | 1 (synthetic, production-noise-injected) |
+| Findings | 12 |
+| Functions exercised | 7 (get_process_tree, analyze_windows_logons, analyze_kerberos_events, detect_lateral_movement, detect_credential_access, detect_defense_evasion, detect_exfiltration) |
+| Provenance | RFC1918/RFC5737/RFC2606 synthetic; chain composed from public references (CISA AA20-352A, SpecterOps "Certified Pre-Owned", CVE-2021-36942) — zero cross-reference to real environment |
+| Differentiation from case-05 | case-05 = stolen credential brute force + Kerberoasting; case-11 = supply-chain entry + ESC8 + PKINIT |
+| Byte-stable expected output | yes — locked in case README "How to invoke" section |
+
+Reproduce with the bash block in [examples/case-studies/case-11-supplychain-ad-zeroday/README.md](https://github.com/Juwon1405/agentic-dart/blob/main/examples/case-studies/case-11-supplychain-ad-zeroday/README.md).
+
+---
+
+## v0.7.0 — case library at a glance
+
+| Layer | Cases | Findings | Notes |
+|:---:|---|---:|---|
+| 1 | case-01 to case-07 + case-11 | **69** | Synthetic, production-noise-injected. `examples/sample-evidence-realistic/` |
+| 2 | case-08 to case-10 | **30** | External: NIST CFReDS, Ali Hadi Challenge 1, Digital Corpora M57 |
+| **Total** | **11 cases** | **99 findings** | |
+
+After v0.7.1 ground-truth function-name reconciliation, **32 of 36 expected MCP functions are implemented (89% coverage)**. The remaining 4 are Phase 2 (`parse_recycle_bin_metadata`, `parse_ie_history`, `parse_outlook_dbx`, `parse_usn_journal`).
 
 ---
 

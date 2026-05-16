@@ -34,8 +34,11 @@ This wiki is the long-form companion to the [project README](https://github.com/
 - **[Reproducible accuracy measurement](Accuracy)** &mdash; re-run every dataset
 
 ### Case studies
+The repository ships **11 cases / 99 ground-truth findings** across two layers (8 Layer-1 synthetic, 3 Layer-2 external benchmarks). See the [`examples/case-studies/`](https://github.com/Juwon1405/agentic-dart/tree/main/examples/case-studies) directory for the full library; recommended judge walkthroughs:
+
 - **[PtH with timestomp pre-existence](Case-PtH-Timestomp)** &mdash; headline self-correction walkthrough
 - **[IP-KVM remote-hands insider](Case-IP-KVM)** &mdash; the bundled detection example
+- **[case-11 supply-chain → ADCS ESC8 → DCSync → Golden Ticket](https://github.com/Juwon1405/agentic-dart/blob/main/examples/case-studies/case-11-supplychain-ad-zeroday/README.md)** ⭐ NEW (v0.7.0) &mdash; 12 findings reproduced deterministically by 7 MCP functions on bundled evidence; byte-stable expected output locked in the case README
 - **[How to write a new case study](Writing-case-studies)**
 
 ### Roadmap

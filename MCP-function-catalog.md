@@ -182,6 +182,27 @@ The full surface that the agent can call. Every function is **read-only**, schem
 - Patrick Wardle — *The Art of Mac Malware* vol. 1 (persistence corpus)
 - Objective-See — *[KnockKnock](https://objective-see.com/products/knockknock.html)* (open-source persistence enumerator)
 
+### `parse_macos_quarantine` 🆕 (v0.6.1)
+**Artifact:** `com.apple.LaunchServices.QuarantineEventsV2` SQLite at `~/Library/Preferences/`
+**Purpose:** Download provenance — links a file on disk to the URL, agent app, and timestamp that introduced it. The Gatekeeper attribute trail.
+**MITRE:** T1204 (User Execution download chain attribution)
+**References:**
+- Sarah Edwards — *macOS QuarantineV2 schema reverse engineering* (`mac4n6.com`)
+- Apple — *LaunchServices Quarantine attribute documentation*
+
+---
+
+## Cross-platform (network)
+
+### `detect_dns_tunneling` 🆕 (v0.6.1)
+**Artifact:** DNS query log (NXDOMAIN-heavy, TXT-heavy, or `*.tld` queries)
+**Purpose:** TA0011 (C2) entry point. Iodine/dnscat2 signature detection + Shannon entropy per subdomain + per-domain query volume heuristics.
+**MITRE:** T1071.004 (Application Layer Protocol — DNS), T1568.002 (Dynamic Resolution — DGA), T1572 (Protocol Tunneling)
+**References:**
+- Pal Asbjørn Andersen et al. — *Iodine* protocol whitepaper
+- iagox86 — *dnscat2* design notes
+- SANS — *DNS exfiltration detection with high-entropy subdomains*
+
 ---
 
 ## Linux
@@ -213,6 +234,34 @@ The full surface that the agent can call. Every function is **read-only**, schem
 - `pam(8)`, `sshd_config(5)` man pages
 - SANS FOR577
 - Hal Pomeranz — *Linux IR* talks (auth log forensics chapter)
+
+### `parse_linux_cron_jobs` 🆕 (v0.6.1)
+**Artifact:** `/etc/crontab`, `/etc/cron.d/*`, `/etc/cron.{hourly,daily,weekly,monthly}/*`, `/var/spool/cron/*`, `/etc/anacrontab`
+**Purpose:** Scheduled-task persistence enumeration with attacker-pattern flagging — curl/wget-pipe-shell, base64 decode, eval, raw-IP URLs, darknet TLDs, netcat listeners, bash `/dev/tcp` redirects, `/tmp/*.sh`, `@reboot` triggers.
+**MITRE:** T1053.003 (Cron), T1059.004 (Unix Shell), T1546 (Event Triggered Execution)
+**Schema:** `evidence_root` (default `/`), `flagged_only` (default false), pagination via `cursor` + `limit`.
+**References:**
+- `crontab(5)`, `anacrontab(5)` man pages
+- Red Hat — *RHEL Security Guide ch. 7*
+- SANS FOR577
+
+### `parse_linux_text_log` 🆕 (v0.7.1)
+**Artifact:** Apache/nginx combined access log, syslog (RFC3164), `/var/log/messages`, `/var/log/secure`, auditd dispatcher text mode
+**Purpose:** Auto-detects log format from line shape, parses structured records, applies 10 suspicious-content patterns plus a scanner-user-agent meta-rule.
+**MITRE:** T1003.008 (`/etc/shadow` read), T1190 (path traversal + SQLi), T1505.003 (webshell patterns), T1105 (remote download to shell), T1071.001 (netcat), T1046 (scanner invocation), T1222.002 (dangerous chmod), T1059.004 (reverse-shell oneliners), T1213.002 (database credential use), T1595.002 (scanner UA observed)
+**References:**
+- Apache `mod_log_config` — combined log format
+- RFC 3164 — *The BSD syslog Protocol*
+- auditd dispatcher text-mode output (`/etc/audisp/audispd.conf`)
+
+### `parse_linux_shell_history` 🆕 (v0.7.1)
+**Artifact:** bash/zsh history files (with HISTTIMEFORMAT epoch comment lines if enabled)
+**Purpose:** Per-command attacker-pattern detection — sensitive file reads, world-writable execs, netcat listeners, reverse-shell oneliners, SSH key persistence, history clearing, cron mutation, base64 obfuscation, database credential use, scanner invocation.
+**MITRE:** T1059.004 (Unix Shell), T1003.008 (Credentials from Files), T1098.004 (SSH Authorized Keys), T1070.003 (Clear Command History), T1053.003 (Cron), T1027 (Obfuscated Files), T1046 (Network Service Discovery), T1071.001 (Application Layer Protocol)
+**References:**
+- `bash(1)` — HISTTIMEFORMAT semantics
+- MITRE ATT&CK — T1070.003, T1098.004, T1059.004
+- Hal Pomeranz — *Linux IR* (history forensics)
 
 ---
 

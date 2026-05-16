@@ -107,6 +107,11 @@ These are intentional omissions, deferred by design — Phase 1 ships a tight, d
 | 2026-04-30 | v0.4.1 | Audit chain race condition fix (`threading.Lock()`) |
 | 2026-05-03 | v0.5.1 | Evergreen visuals + full-surface QA pass (counts removed from PNG identity) |
 | 2026-05-03 | **v0.5.2** | Defensive runtime guards + 3 regression tests → 31 tests passing. `dart_audit` JSON `default=str` consistency, `dart_agent._report()` early-exit guard, `correlate_timeline` SQL-injection hardening |
+| 2026-05-08 | **v0.5.4** | First external benchmark — NIST CFReDS Hacking Case integrated as case-08. `parse_registry_hive` shipped, recall 0.10/0.40 → 0.50/0.80 (strict/lenient) on 10 sampled findings |
+| 2026-05-10 | **v0.6.0** | Supply-chain IOC sweep functions (litellm PyPI 2026-03, npm typosquat, preinstall hook abuse, credential file access) + agentic-dart-collector-adapter |
+| 2026-05-14 | **v0.6.1** | macOS QuarantineV2 (T1204 download provenance) + Linux cron enumeration with attacker-pattern flagging (T1053.003) + DNS tunneling detection (T1071.004/T1568.002/T1572) — opens TA0011 Command and Control |
+| 2026-05-16 | **v0.7.0** ⭐ | **case-11 supply-chain → ADCS ESC8 → DCSync → Golden Ticket** (12 findings) + every sample-evidence-realistic file enriched to native forensic-tool dump fidelity (EvtxECmd / Zeek conn.log / MFTECmd / PECmd / SBECmd / RECmd / Hindsight / systemd-journald / auditd / FSEventsParser / log show). 11 cases / 99 findings total |
+| 2026-05-16 | **v0.7.1** | Linux DFIR triplet (`parse_linux_text_log` + `parse_linux_shell_history`; `parse_linux_cron_jobs` already in v0.6.1). case-09 ground-truth function-name reconciliation. 72 native MCP functions, 75 tests passing, 32 of 36 expected functions implemented (89% coverage) |
 
 ---
 
