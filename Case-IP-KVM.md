@@ -46,7 +46,7 @@ The challenge for the agent: the contractor's actions look legitimate at every i
 
 6. Hypothesis revised. Calls `get_process_tree` for the 22:14-22:47 window. Surfaces credential dumps and unauthorized data access.
 
-7. Final report cites all 12 ground-truth findings with audit_ids.
+7. Final report cites all 5 ground-truth findings with audit_ids.
 
 ---
 
@@ -62,10 +62,10 @@ The challenge for the agent: the contractor's actions look legitimate at every i
 ## Measured accuracy
 
 ```
-Recall:                 1.000   (12 / 12 ground-truth findings)
+Recall:                 1.000   (5 / 5 ground-truth findings)
 False positive rate:    0.000   (0 unsupported claims)
 Hallucination count:    0
-Evidence integrity:     preserved (8 files, all SHA-256 unchanged)
+Evidence integrity:     preserved (7 evidence paths, all SHA-256 unchanged)
 Iterations to verdict:  5
 Total MCP calls:        14
 Audit chain verified:   yes
