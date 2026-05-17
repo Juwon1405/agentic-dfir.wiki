@@ -80,12 +80,29 @@ The agent doesn't write SQL. `dart-corr` exposes `correlate_events` and `correla
 
 ```
 dart_corr/
-├── README.md                  # implementation status
-├── correlation-rules.yaml     # rule pack (operator-tunable)
-└── (joins live in dart_mcp/_v04_expansion.py + dart_mcp/__init__.py)
+└── README.md                  # implementation status + design contract
+
+Implementation today (v0.7.1):
+  dart_mcp/src/dart_mcp/__init__.py
+    ├── correlate_events                 (line 657)
+    ├── correlate_timeline               (line 694)
+    └── correlate_download_to_execution  (line 1409)
+  dart_mcp/src/dart_mcp/_v04_expansion.py
+    └── supporting helpers
 ```
 
-> **Implementation note:** `dart_corr` is currently a thin scaffold. The actual correlation logic lives inside `dart_mcp/__init__.py` (functions `correlate_events`, `correlate_timeline`, `correlate_download_to_execution`). Phase 2 will move it into a proper package; the API surface is already stable.
+> **Implementation note (v0.7.1):** `dart_corr/` is currently a docs-only
+> scaffold — it contains only `README.md` (the design contract). The actual
+> correlation logic lives inside `dart_mcp/__init__.py`: three @register'd
+> MCP functions (`correlate_events`, `correlate_timeline`,
+> `correlate_download_to_execution`) plus a DuckDB engine helper in
+> `dart_mcp/_v04_expansion.py`. They are reachable on the MCP wire today,
+> verified by `tests/test_mcp_surface.py` and exercised in case-04 (download
+> → execution) and the PtH-Timestomp wiki walkthrough. The mid-2026
+> milestone is to extract this code into a standalone `dart_corr` package
+> with its own rule pack (`correlation-rules.yaml`) and event-driven state
+> machine; the MCP-facing API will stay the same so case studies and the
+> agent loop do not break.
 
 ---
 
