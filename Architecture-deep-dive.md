@@ -98,7 +98,7 @@ Each package owns exactly one responsibility:
 | `dart_audit` | Append-only, chained log of every tool call | Reading evidence directly |
 | `dart_mcp` | The set of tools the agent can call | Side-effects outside the evidence tree |
 | `dart_agent` | The reasoning loop | Calling tools that aren't on the MCP surface |
-| `dart_corr`<br><sub>*scaffold (v0.7.1) — implementation lives in `dart_mcp`*</sub> | Cross-artifact correlation, contradiction detection | Making claims (only surfaces them) |
+| `dart_corr` | Cross-artifact correlation, contradiction detection | Making claims (only surfaces them) |
 | `dart_playbook` | Sequencing rules, analyst heuristics | Imperative code |
 
 ---

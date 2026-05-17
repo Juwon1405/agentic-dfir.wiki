@@ -23,7 +23,7 @@ This wiki is the long-form companion to the [project README](https://github.com/
 - **[dart-mcp — the typed surface](dart-mcp)** &mdash; the the typed forensic function surface, schema, bypass tests
 - **[SIFT adapter layer](SIFT-adapter-layer)** ⭐ NEW &mdash; *25 typed wrappers around Volatility 3, MFTECmd, EvtxECmd, PECmd, RECmd, AmcacheParser, YARA, Plaso — Custom MCP Server pattern alignment for FIND EVIL!*
 - **[dart-agent — the senior-analyst loop](dart-agent)** &mdash; iteration / hypothesis / confidence
-- **[dart-corr — cross-artifact correlation](dart-corr)** &mdash; DuckDB joins and `UNRESOLVED` flagging *(implementation currently inside `dart_mcp`; standalone package is a mid-2026 target — see the page)*
+- **[dart-corr — cross-artifact correlation](dart-corr)** &mdash; DuckDB joins and `UNRESOLVED` flagging
 - **[dart-audit — SHA-256 chained log](dart-audit)** &mdash; tamper-evident audit trail
 - **[dart-playbook — sequencing rules](dart-playbook)** &mdash; YAML-driven analyst heuristics
 

@@ -80,29 +80,26 @@ The agent doesn't write SQL. `dart-corr` exposes `correlate_events` and `correla
 
 ```
 dart_corr/
-└── README.md                  # implementation status + design contract
-
-Implementation today (v0.7.1):
-  dart_mcp/src/dart_mcp/__init__.py
-    ├── correlate_events                 (line 657)
-    ├── correlate_timeline               (line 694)
-    └── correlate_download_to_execution  (line 1409)
-  dart_mcp/src/dart_mcp/_v04_expansion.py
-    └── supporting helpers
+├── README.md                  # design contract + usage
+├── pyproject.toml             # package metadata (duckdb + PyYAML)
+├── correlation-rules.yaml     # operator-tunable rule pack (9 default rules)
+├── src/dart_corr/
+│   └── __init__.py            # the engine — three public correlate_* functions
+└── tests/
+    └── test_dart_corr.py      # 14 unit tests, run independently of dart_mcp
 ```
 
-> **Implementation note (v0.7.1):** `dart_corr/` is currently a docs-only
-> scaffold — it contains only `README.md` (the design contract). The actual
-> correlation logic lives inside `dart_mcp/__init__.py`: three @register'd
-> MCP functions (`correlate_events`, `correlate_timeline`,
-> `correlate_download_to_execution`) plus a DuckDB engine helper in
-> `dart_mcp/_v04_expansion.py`. They are reachable on the MCP wire today,
-> verified by `tests/test_mcp_surface.py` and exercised in case-04 (download
-> → execution) and the PtH-Timestomp wiki walkthrough. The mid-2026
-> milestone is to extract this code into a standalone `dart_corr` package
-> with its own rule pack (`correlation-rules.yaml`) and event-driven state
-> machine; the MCP-facing API will stay the same so case studies and the
-> agent loop do not break.
+> **Implementation note (v0.7.1):** As of v0.7.1, `dart_corr` is a real
+> standalone package — not a docs-only scaffold. The three public
+> functions (`correlate_events`, `correlate_timeline`,
+> `correlate_download_to_execution`) plus `load_rules()` live in
+> `dart_corr/src/dart_corr/__init__.py` and have 14 dedicated tests
+> in `dart_corr/tests/test_dart_corr.py` (all passing). The MCP wire
+> surface is unchanged: `dart_mcp.correlate_events` and friends are
+> thin wrappers that delegate to `dart_corr`, with `correlate_timeline`
+> additionally enforcing a SQL-injection allow-list at the boundary
+> before calling the engine. Both call paths produce identical
+> output.
 
 ---
 
