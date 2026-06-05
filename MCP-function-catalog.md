@@ -13,13 +13,13 @@ The full surface that the agent can call. Every function is **read-only**, schem
 | Platform | Functions | Section |
 |---|:---:|---|
 | Windows (12) + Windows AD (1) | 13 | [Windows](#windows) |
-| macOS | 4 | [macOS](#macos) |
-| Linux | 3 | [Linux](#linux) |
-| Linux + macOS | 1 | [Linux--macos-shared](#linux--macos-shared) |
-| Cross-platform | 14 | [Cross-platform](#cross-platform) |
-| **Native total** | **35** | |
+| macOS | 5 | [macOS](#macos) |
+| Linux | 6 | [Linux](#linux) |
+| Linux + macOS | 2 | [Linux--macos-shared](#linux--macos-shared) |
+| Cross-platform | 21 | [Cross-platform](#cross-platform) |
+| **Native total** | **47** | |
 | SIFT Workstation adapters | 25 | see [[SIFT-adapter-layer]] |
-| **Grand total MCP surface** | **60** | |
+| **Grand total MCP surface** | **72** | |
 
 ---
 
@@ -400,3 +400,47 @@ The forbidden set is asserted as a test (`tests/test_mcp_bypass.py::test_destruc
 - Functions that hit a missing artifact return `{"error": "file_not_found", "hint": "..."}` instead of raising — this lets the agent revise its hypothesis rather than crash.
 
 For extending the surface, see [`CONTRIBUTING.md`](https://github.com/Juwon1405/agentic-dart/blob/main/CONTRIBUTING.md). New functions must be (1) typed (Pydantic / JSON schema), (2) read-only (`_safe_resolve` for any path arg), (3) covered by a bypass test, and (4) referenced to a published source.
+
+---
+
+## Additional native functions (v0.6.1–v0.7.1)
+
+Added after the original catalog above. All are in the live registry
+(`test_mcp_surface.py::test_registered_tools_are_exact_set` asserts the exact
+set), bringing the native total to **47**.
+
+### `parse_registry_hive`  (Windows)
+Read-only registry hive value extraction. Opens a hive (SOFTWARE, SYSTEM, SAM,
+NTUSER.DAT, etc.) via the python-registry parser and extracts a single value or
+all values under a key. Never writes; path canonicalized via `_safe_resolve`.
+
+### `grep_shell_history_for_c2`  (Linux + macOS)
+Searches shell history (`.zsh_history`, `.bash_history`, `.python_history`) for
+known C2 domains and supply-chain post-install reconnaissance / exfiltration
+commands. **ATT&CK:** T1071, T1059.
+
+### `detect_credential_file_access`  (Cross-platform)
+Reports atime/mtime/ctime for credential files (SSH / AWS / GCP / Azure /
+kubeconfig) under a user home directory — sudden access right after a suspicious
+package install is a strong supply-chain exfiltration signal. **ATT&CK:** T1552.
+
+### `scan_pth_files_for_supply_chain_iocs`  (Cross-platform)
+Scans a Python `site-packages` tree for `.pth` files with known-malicious
+basenames or suspicious content (the litellm 2026-03 pattern and generic
+`.pth`-based persistence). **ATT&CK:** T1195.002, T1547.
+
+### `detect_nodejs_install_hooks`  (Cross-platform)
+Walks a directory tree for `package.json` and extracts `preinstall` /
+`postinstall` / `install` scripts — a primary npm supply-chain vector
+(eslint-scope 2018, ua-parser-js 2021, node-ipc 2022). **ATT&CK:** T1195.002,
+T1059.007.
+
+### `detect_pypi_typosquatting`  (Cross-platform)
+Flags `site-packages` entries whose names are Levenshtein distance 1–2 from
+high-value PyPI packages, indicating possible typosquatting. **ATT&CK:**
+T1195.002.
+
+### `detect_python_backdoor_persistence`  (Cross-platform)
+Checks known backdoor persistence locations across home directories (the
+litellm `sysmon.py` pattern, systemd user services, macOS LaunchAgents, Linux
+cron) abused by supply-chain attacks. **ATT&CK:** T1547, T1053.003, T1543.
