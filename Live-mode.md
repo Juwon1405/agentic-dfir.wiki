@@ -8,7 +8,7 @@
 
 | | Deterministic | Live |
 |---|---|---|
-| LLM | None — scripted policy | Claude (default `claude-sonnet-4`) |
+| LLM | None — scripted policy | Claude (default `claude-haiku-4-5`) |
 | API key required | No | `ANTHROPIC_API_KEY` |
 | Use case | CI, reproducibility, air-gapped runs | Real DFIR work, judgment-heavy cases |
 | Network egress | None | Outbound HTTPS to `api.anthropic.com` |
@@ -63,7 +63,7 @@ The agent:
 
 1. Spawns `dart-mcp` as a subprocess with stdio piped.
 2. Performs the JSON-RPC `initialize` handshake.
-3. Calls `tools/list` — Claude sees exactly **60** typed forensic functions (native + SIFT adapters), nothing more.
+3. Calls `tools/list` — Claude sees exactly **72** typed forensic functions (47 native + 25 SIFT adapters), nothing more.
 4. Loops:
    - Sends the current state + hypothesis to Claude as a `messages.create` request with `tools=[...the 60...]`.
    - Claude returns a `tool_use` block selecting one tool + arguments.
@@ -109,7 +109,7 @@ The four assertions:
 
 ## Cost / performance notes
 
-A single iteration of the live loop consumes ~5K-15K tokens depending on artifact size (mostly tool output sent back to Claude). The bundled IP-KVM case completes in ~5 iterations. A typical real-case run (15-25 iterations) costs roughly $0.50-$1.50 with `claude-sonnet-4` at current pricing. Costs are logged in the audit chain (token count per call).
+A single iteration of the live loop consumes ~5K-15K tokens depending on artifact size (mostly tool output sent back to Claude). The bundled IP-KVM case completes in ~5 iterations. The default `claude-haiku-4-5` runs at zero per-call cost on a Claude Code OAuth subscription; a typical real-case run (15-25 iterations) on `claude-sonnet-4-6` (`--model`, higher fidelity) costs roughly $0.50-$1.50 at current pay-as-you-go pricing. Costs are logged in the audit chain (token count per call).
 
 For air-gapped or cost-sensitive environments, deterministic mode handles the same case classes the playbook covers, with no external dependency.
 

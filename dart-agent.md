@@ -74,7 +74,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 python3 -m dart_agent --case CASE-ID --evidence /mnt/case-evidence --mode live
 ```
 
-Connects an actual Claude model (default: `claude-sonnet-4`) over JSON-RPC stdio MCP. The model picks the next call based on its judgment, but the surface is the same 35-function set, and the read-only / audit-chain guarantees still hold.
+Connects an actual Claude model (default: `claude-haiku-4-5`) over JSON-RPC stdio MCP. The model picks the next call based on its judgment, but the surface is the same 47-native-function set, and the read-only / audit-chain guarantees still hold.
 
 See [Live-mode](Live-mode) for the wire-level details.
 

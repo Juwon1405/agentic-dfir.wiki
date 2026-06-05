@@ -15,7 +15,7 @@ The hackathon's stated goal is to "make Protocol SIFT production-ready." Protoco
 3. **Multi-Agent Frameworks** (AutoGen, CrewAI, LangGraph)
 4. **Alternative Agentic IDEs** (Cursor, Cline, Aider)
 
-Without the adapter layer, agentic-dart was technically a Pattern 2 Custom MCP Server, but with **its own 35 forensic functions** — not wrapping SIFT's tools. That left a structural gap: the implicit hackathon expectation is that submissions extend or wrap the SIFT toolchain. The adapter layer closes that gap without compromising the architectural guarantees that make agentic-dart distinctive.
+Without the adapter layer, agentic-dart was technically a Pattern 2 Custom MCP Server, but with **its own 47 forensic functions** — not wrapping SIFT's tools. That left a structural gap: the implicit hackathon expectation is that submissions extend or wrap the SIFT toolchain. The adapter layer closes that gap without compromising the architectural guarantees that make agentic-dart distinctive.
 
 ---
 
