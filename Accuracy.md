@@ -66,7 +66,7 @@ The headline accuracy run for the hackathon submission. Both variants score:
 | Total MCP calls | 14 |
 | Audit-chain verified | yes (SHA-256 chain unbroken) |
 
-Reproduces in ~14 seconds on a SIFT VM, ~90 seconds in live mode with `claude-sonnet-4`.
+Reproduces in ~14 seconds on a SIFT VM, ~90 seconds in live mode with `claude-sonnet-4-6`.
 
 ### 2. Bundled sample evidence (synthetic, in `examples/sample-evidence/`)
 

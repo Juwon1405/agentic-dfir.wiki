@@ -65,7 +65,7 @@ The agent:
 2. Performs the JSON-RPC `initialize` handshake.
 3. Calls `tools/list` — Claude sees exactly **72** typed forensic functions (47 native + 25 SIFT adapters), nothing more.
 4. Loops:
-   - Sends the current state + hypothesis to Claude as a `messages.create` request with `tools=[...the 60...]`.
+   - Sends the current state + hypothesis to Claude as a `messages.create` request with `tools=[...the 72...]`.
    - Claude returns a `tool_use` block selecting one tool + arguments.
    - The agent forwards the call to `dart-mcp` over stdio.
    - The output goes into the audit chain *and* back to Claude as a `tool_result` message.
