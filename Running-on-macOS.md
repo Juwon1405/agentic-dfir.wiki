@@ -39,7 +39,7 @@ Verify:
 
 ```bash
 python3 -c "from dart_mcp import list_tools; print(len(list_tools()))"
-# → 35
+# -> 72
 ```
 
 ---
@@ -54,15 +54,13 @@ If this prints `chain verified` and `PASS — ToolNotFound`, you're good.
 
 ---
 
-## Step 3 — Run all 75 tests
+## Step 3 — Run the full test suite
 
 ```bash
-export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src"
+export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src:$PWD/dart_corr/src"
 export DART_EVIDENCE_ROOT="$PWD/examples/sample-evidence"
 
-for t in tests/test_audit_chain.py tests/test_mcp_surface.py tests/test_mcp_bypass.py tests/test_agent_self_correction.py tests/test_live_mcp.py; do
-    python3 "$t"
-done
+python3 -m pytest tests/ dart_corr/tests/
 ```
 
 ---
@@ -131,7 +129,7 @@ See the [MCP function catalog](MCP-function-catalog) for full references and exa
 
 ## Apple Silicon notes
 
-- All 75 tests pass on M1/M2/M3 (Python 3.11+).
+- The full pytest suite is expected to pass on M1/M2/M3 (Python 3.11+).
 - DuckDB has native ARM64 wheels — no Rosetta needed.
 - If `pip install duckdb` falls back to building from source, upgrade pip: `pip install --upgrade pip`.
 

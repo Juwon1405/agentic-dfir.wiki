@@ -18,7 +18,8 @@ The hackathon submission is *primarily* validated on SIFT v22.04. Other Linux di
 
 ## Step 1 — Get SIFT
 
-If you don't have it: https://www.sans.org/tools/sift-workstation/ — free, ~10 GB VM image. VMware, VirtualBox, and Parallels images all work.
+If you don't have it, download it from https://www.sans.org/tools/sift-workstation/.
+It is a large VM image; VMware, VirtualBox, and Parallels images all work.
 
 Default user: `sansforensics` (SIFT) — we'll create / use `analyst` for Agentic-DART so the prompt matches the documentation:
 
@@ -41,7 +42,8 @@ cd agentic-dart
 bash scripts/install.sh
 ```
 
-`install.sh` pip-installs the three Python packages in editable mode. No virtualenv is required, but creating one is good hygiene on shared SIFT VMs:
+`install.sh` installs `dart_audit`, `dart_mcp`, `dart_corr`, and `dart_agent`
+in editable mode. Creating a virtualenv is good hygiene on shared SIFT VMs:
 
 ```bash
 python3 -m venv .venv
@@ -53,7 +55,7 @@ Verify:
 
 ```bash
 python3 -c "from dart_mcp import list_tools; print(len(list_tools()))"
-# → 35
+# -> 72
 ```
 
 ---
@@ -69,7 +71,7 @@ Expected output:
 ```
 [dart-agent] iterations: 5
 [dart-agent] findings: 2
-[dart-agent] audit chain: chain verified, tail=1e995b6afc6a6660...
+[dart-agent] audit chain: chain verified, tail=<sha256-prefix>...
 [demo] PASS — "ToolNotFound: 'execute_shell' is not exposed by dart-mcp"
 ```
 
@@ -78,15 +80,11 @@ Expected output:
 ## Step 4 — Run the full test suite
 
 ```bash
-export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src"
+export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src:$PWD/dart_corr/src"
 export DART_EVIDENCE_ROOT="$PWD/examples/sample-evidence"
 
-for t in tests/test_audit_chain.py tests/test_mcp_surface.py tests/test_mcp_bypass.py tests/test_agent_self_correction.py tests/test_live_mcp.py; do
-    python3 "$t"
-done
+python3 -m pytest tests/ dart_corr/tests/
 ```
-
-All 17 assertions should print `OK`.
 
 ---
 
@@ -131,7 +129,7 @@ Verify the audit chain:
 
 ```bash
 python3 -m dart_audit verify audit/<case>.jsonl
-# → chain verified: 47 entries, tail=4f7a9c1b3e8d2046...
+# -> chain verified: <entry-count> entries, tail=<sha256-prefix>...
 ```
 
 Trace a finding back to evidence:

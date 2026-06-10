@@ -20,7 +20,7 @@ This wiki is the long-form companion to the [project README](https://github.com/
 - **[Threat model](Threat-model)** &mdash; what Agentic-DART defends against, and what it does NOT
 
 ### Core components
-- **[dart-mcp — the typed surface](dart-mcp)** &mdash; the the typed forensic function surface, schema, bypass tests
+- **[dart-mcp — the typed surface](dart-mcp)** &mdash; the typed forensic function surface, schema, bypass tests
 - **[SIFT adapter layer](SIFT-adapter-layer)** ⭐ NEW &mdash; *25 typed wrappers around Volatility 3, MFTECmd, EvtxECmd, PECmd, RECmd, AmcacheParser, YARA, Plaso — Custom MCP Server pattern alignment for FIND EVIL!*
 - **[dart-agent — the senior-analyst loop](dart-agent)** &mdash; iteration / hypothesis / confidence
 - **[dart-corr — cross-artifact correlation](dart-corr)** &mdash; DuckDB joins and `UNRESOLVED` flagging
@@ -34,7 +34,10 @@ This wiki is the long-form companion to the [project README](https://github.com/
 - **[Reproducible accuracy measurement](Accuracy)** &mdash; re-run every dataset
 
 ### Case studies
-The repository ships **11 cases / 99 ground-truth findings** across two layers (8 Layer-1 synthetic, 3 Layer-2 external benchmarks). See the [`examples/case-studies/`](https://github.com/Juwon1405/agentic-dart/tree/main/examples/case-studies) directory for the full library; recommended judge walkthroughs:
+The repository ships **11 cases / 99 ground-truth findings** across two layers
+(8 Layer-1 synthetic cases, 3 Layer-2 external case-study slots). See the
+[`examples/case-studies/`](https://github.com/Juwon1405/agentic-dart/tree/main/examples/case-studies)
+directory for the full library; recommended judge walkthroughs:
 
 - **[PtH with timestomp pre-existence](Case-PtH-Timestomp)** &mdash; headline self-correction walkthrough
 - **[IP-KVM remote-hands insider](Case-IP-KVM)** &mdash; the bundled detection example
@@ -59,7 +62,7 @@ The repository ships **11 cases / 99 ground-truth findings** across two layers (
 | What you need | Where to look |
 |---|---|
 | Try it in 30 seconds | [README → Quick start](https://github.com/Juwon1405/agentic-dart#quick-start--prove-it-works-in-30-seconds) |
-| Architecture diagram | [`dart-architecture.png`](https://github.com/Juwon1405/agentic-dart/blob/main/dart-architecture.png) |
+| Architecture diagram | [`docs/dart-architecture.png`](https://github.com/Juwon1405/agentic-dart/blob/main/docs/dart-architecture.png) |
 | Sample run screenshots | [`docs/screenshots/`](https://github.com/Juwon1405/agentic-dart/tree/main/docs/screenshots) |
 | Hackathon submission | [SANS FIND EVIL! 2026 — Devpost](https://findevil.devpost.com/) |
 | Full case-study walkthrough | [`docs/case-pth-timestomp.md`](https://github.com/Juwon1405/agentic-dart/blob/main/docs/case-pth-timestomp.md) |

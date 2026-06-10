@@ -29,7 +29,7 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 
 ### Phase 1 is architecturally complete because
 
-- **The MCP boundary is real, not promised.** the typed forensic function surface on the wire (native + SIFT adapters). Anything outside this surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of what the prompt says. Asserted by a 7-test bypass suite that runs on every commit.
+- **The MCP boundary is real, not promised.** The 72-tool typed forensic function surface on the wire (47 native + 25 SIFT adapters) is the whole available action space. Anything outside this surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of what the prompt says. Asserted by a bypass suite that runs on every commit.
 - **The audit chain is tamper-evident.** Every MCP call logged with SHA-256 chaining. 50 threads × 20 calls = 1000-entry chain verified concurrent-safe via `threading.Lock()` (v0.4.1 fix).
 - **Path safety is fuzz-tested.** `_safe_resolve` rejects `../`, null bytes, absolute escapes, paths >1024 chars. Reuses Linux kernel's `realpath()` semantics.
 - **Contradictions cannot be smoothed over.** `dart-corr` flags `UNRESOLVED` when two artifacts disagree (e.g. MFT $SI < $FN by 11 seconds → timestomp pre-existed alert window). Serializer rejects findings that ignore unresolved contradictions.
@@ -57,8 +57,8 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 - **`senior-analyst-v3.yaml`** ⭐ (2026-05-01) — industrialization release. Adds four mature-SOC framework blocks **as YAML data scaffolds** on top of v2's runtime path: Palantir ADS Framework (9-section detection contract), MaGMa UCF (FI-ISAC NL three-tier traceability with CMMI 5-level maturity), TaHiTI threat hunt cycle (H1/H2/H3 with designed trigger), Bianco HMM (v3 yaml self-declares HMM3 Innovative). extensive reference list — adds awesome-soc, awesome-incident-response, awesome-threat-detection, ThreatHunter-Playbook, Atomic Red Team, Sigma schema, *Crafting the InfoSec Playbook*, plus external Yamato Security references (Hayabusa, EnableWindowsLogSettings) cited as third-party prior art only. **v3 is the default playbook.** Runtime activation of the four scaffolds in `dart_agent` / `dart_corr` is a post-SANS work item ([issue #44](https://github.com/Juwon1405/agentic-dart/issues/44)). See [dart-playbook](dart-playbook).
 
 #### Validation
-- **75 of 75 tests passing** on a fresh clone in <1 minute (CI: Python 3.10 + 3.12)
-- 6 dedicated bypass tests asserting `ToolNotFound` for forbidden ops
+- The full pytest suite passes on a fresh clone with the documented dependencies installed (CI: Python 3.10 + 3.12)
+- Dedicated bypass tests assert `ToolNotFound` for forbidden operations
 - Demo run completes in <1 second on a SIFT v22.04 baseline
 - Two reproducible case-study walkthroughs:
   - [Case: IP-KVM remote-hands compromise](Case-IP-KVM)

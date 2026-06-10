@@ -30,9 +30,9 @@ cd agentic-dart
 bash scripts/install.sh
 ```
 
-`install.sh` installs the five `dart-*` packages in editable mode and
-sets up `PYTHONPATH`. No virtualenv is required, but creating one is
-recommended on shared SIFT VMs:
+`install.sh` installs `dart_audit`, `dart_mcp`, `dart_corr`, and
+`dart_agent` in editable mode inside the active environment. Creating a
+virtualenv is recommended on shared SIFT VMs:
 
 ```bash
 python3 -m venv .venv
@@ -44,15 +44,14 @@ Verify the install:
 
 ```bash
 python3 -c "from dart_mcp import list_tools; print(len(list_tools()))"
-# Should print: 35
+# Should print: 72
 ```
 
 Run the test suite:
 
 ```bash
-export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src"
-for t in tests/test_*.py; do python3 "$t"; done
-# All 75 tests should print 'OK'
+export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src:$PWD/dart_corr/src"
+python3 -m pytest tests/ dart_corr/tests/
 ```
 
 ---
@@ -124,7 +123,7 @@ on the surface.
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
-claude mcp add agentic-dart -s user -- python3 -m dart_mcp.server
+claude mcp add agentic-dart -s user -- python3 -m dart_mcp.server_stdio
 ```
 
 Then in your Claude Code session:

@@ -44,7 +44,10 @@ A reasonable reviewer asks: "Recall=1.0 on a 30-line file is nearly meaningless 
 | **Reference** | `examples/sample-evidence/` | Web log 27 lines, security events 16, unix auth 17 — fully IOC-loaded | Deterministic CI baseline. Stable hashes. Easy to debug. |
 | **Realistic** | `examples/sample-evidence-realistic/` | Hand-curated production volume (security EventLog ~11,530 lines, supply-chain, RDP brute, USB setupapi, etc.); the two IOC-only logs are enriched with benign noise — web access 1027 (1:37), unix auth 517 (1:29) | Demonstrates needle-in-haystack recall at ~1:30. Benign noise on the two IOC-only logs generated deterministically by `scripts/generate_realistic_evidence.py`; all other evidence is committed hand-curated. |
 
-Both variants score **identically** on the ground-truth findings — recall=1.000, FPR=0.000, hallucination=0. This rules out the "small-input over-fit" failure mode (the agent didn't simply match-anything in the toy data).
+Both variants score **identically** on the case-01 ground-truth findings
+(`F-001`, `F-013`) — recall=1.000, FPR=0.000, hallucination=0. This
+rules out the "small-input over-fit" failure mode for the measured bundled
+case (the agent did not simply match anything in the toy data).
 
 External, third-party benchmarking (NIST CFReDS, Ali Hadi, DFRWS, Splunk BOTS) is tracked as Phase 2 work — see [issue #47](https://github.com/Juwon1405/agentic-dart/issues/47) for the methodology and timeline. Phase 1 establishes the measurement methodology; Phase 2 operationalizes it on community-trusted datasets.
 
@@ -61,12 +64,13 @@ The headline accuracy run for the hackathon submission. Both variants score:
 | Recall | **1.000** (2/2 ground-truth findings F-001, F-013) | **1.000** (same) |
 | False positive rate | **0.000** | **0.000** |
 | Hallucination count | **0** | **0** |
-| Evidence integrity | preserved (50 files, all SHA-256 pre/post match) | preserved (50 files) |
+| Evidence integrity | preserved (62 files, all SHA-256 pre/post match) | preserved (67 files, all SHA-256 pre/post match) |
 | Iterations to verdict | 5 | 5 |
 | Total MCP calls | 14 |
 | Audit-chain verified | yes (SHA-256 chain unbroken) |
 
-Reproduces in ~14 seconds on a SIFT VM, ~90 seconds in live mode with `claude-sonnet-4-6`.
+Reproduces in seconds on a local SIFT VM. Live-mode runtime depends on model,
+artifact volume, network latency, and max-iteration settings.
 
 ### 2. Bundled sample evidence (synthetic, in `examples/sample-evidence/`)
 

@@ -16,7 +16,7 @@ For the full roadmap context (Phases 2 / 3 / 4 too), see [Roadmap](Roadmap).
 
 ### The architectural guarantees (cannot be loosened by any future Phase)
 
-- **the typed forensic function surface on the MCP wire (native pure-Python + SIFT adapters)**. Anything outside the surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of prompt content. Asserted by 7-test bypass suite.
+- **The 72-tool typed forensic function surface on the MCP wire (47 native pure-Python + 25 SIFT adapters)**. Anything outside the surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of prompt content. Asserted by the bypass suite.
 - **SHA-256 chained audit log.** Every MCP call hashed and chained. Tamper breaks the chain. 50 threads × 20 calls = 1000-entry audit chain verified concurrent-safe (v0.4.1 fix).
 - **Path sandbox.** `_safe_resolve` rejects `../`, null bytes, absolute escapes, paths >1024 chars.
 - **Contradiction enforcement.** `dart-corr` flags `UNRESOLVED` between artifacts. Serializer rejects findings that ignore unresolved contradictions.
@@ -47,8 +47,8 @@ See [dart-playbook](dart-playbook) for the deep dive.
 
 ### Empirical validation
 
-- **75 of 75 tests passing** on a fresh clone (Python 3.10 + 3.12 CI matrix)
-- 6 dedicated bypass tests asserting `ToolNotFound`
+- The full pytest suite passes on a fresh clone with the documented dependencies installed (Python 3.10 + 3.12 CI matrix)
+- Dedicated bypass tests assert `ToolNotFound`
 - Demo run completes in **<1 second** on SIFT v22.04
 - Two reproducible case-study walkthroughs:
   - [Case: IP-KVM remote-hands compromise](Case-IP-KVM)
@@ -111,7 +111,8 @@ These are intentional omissions, deferred by design — Phase 1 ships a tight, d
 | 2026-05-10 | **v0.6.0** | Supply-chain IOC sweep functions (litellm PyPI 2026-03, npm typosquat, preinstall hook abuse, credential file access) + agentic-dart-collector-adapter |
 | 2026-05-14 | **v0.6.1** | macOS QuarantineV2 (T1204 download provenance) + Linux cron enumeration with attacker-pattern flagging (T1053.003) + DNS tunneling detection (T1071.004/T1568.002/T1572) — opens TA0011 Command and Control |
 | 2026-05-16 | **v0.7.0** ⭐ | **case-11 supply-chain → ADCS ESC8 → DCSync → Golden Ticket** (12 findings) + every sample-evidence-realistic file enriched to native forensic-tool dump fidelity (EvtxECmd / Zeek conn.log / MFTECmd / PECmd / SBECmd / RECmd / Hindsight / systemd-journald / auditd / FSEventsParser / log show). 11 cases / 99 findings total |
-| 2026-05-16 | **v0.7.1** | Linux DFIR triplet (`parse_linux_text_log` + `parse_linux_shell_history`; `parse_linux_cron_jobs` already in v0.6.1). case-09 ground-truth function-name reconciliation. 47 native + 25 SIFT = 72 typed MCP tools, 75 tests passing, 32 of 36 expected functions implemented (89% coverage) |
+| 2026-05-16 | **v0.7.1** | Linux DFIR triplet (`parse_linux_text_log` + `parse_linux_shell_history`; `parse_linux_cron_jobs` already in v0.6.1). case-09 ground-truth function-name reconciliation. 47 native + 25 SIFT = 72 typed MCP tools, then-current suite passing, 32 of 36 expected functions implemented (89% coverage) |
+| 2026-06-10 | **v1.0.x** | Schema-validated MCP calls, Plaso derived-storage isolation via `DART_DERIVED_ROOT`, measured case-01 benchmark rows only, and current full-suite QA. |
 
 ---
 

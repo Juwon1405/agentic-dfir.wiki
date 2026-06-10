@@ -8,7 +8,7 @@
 
 | | Deterministic | Live |
 |---|---|---|
-| LLM | None — scripted policy | Claude (default `claude-haiku-4-5`) |
+| LLM | None — scripted policy | Claude (default `claude-haiku-4-5-20251001`) |
 | API key required | No | `ANTHROPIC_API_KEY` |
 | Use case | CI, reproducibility, air-gapped runs | Real DFIR work, judgment-heavy cases |
 | Network egress | None | Outbound HTTPS to `api.anthropic.com` |
@@ -32,7 +32,7 @@ export DART_EVIDENCE_ROOT=/mnt/case-evidence
 To register `dart-mcp` with Claude Code (so you can run it interactively):
 
 ```bash
-claude mcp add agentic-dart -s user -- python3 -m dart_mcp.server
+claude mcp add agentic-dart -s user -- python3 -m dart_mcp.server_stdio
 ```
 
 Then in your Claude Code session:
@@ -77,7 +77,7 @@ The agent:
 ## What Claude can and cannot do in live mode
 
 **Can:**
-- Choose any of the typed MCP functions on the surface (67 total — native + SIFT adapters)
+- Choose any of the typed MCP functions on the surface (72 total — 47 native + 25 SIFT adapters)
 - Pass any schema-valid arguments
 - Reason about the output and pick the next call
 
@@ -107,11 +107,17 @@ The four assertions:
 
 ---
 
-## Cost / performance notes
+## Performance and usage notes
 
-A single iteration of the live loop consumes ~5K-15K tokens depending on artifact size (mostly tool output sent back to Claude). The bundled IP-KVM case completes in ~5 iterations. The default `claude-haiku-4-5` runs at zero per-call cost on a Claude Code OAuth subscription; a typical real-case run (15-25 iterations) on `claude-sonnet-4-6` (`--model`, higher fidelity) costs roughly $0.50-$1.50 at current pay-as-you-go pricing. Costs are logged in the audit chain (token count per call).
+A single iteration of the live loop consumes tokens depending on artifact size
+and the amount of tool output sent back to Claude. The bundled IP-KVM case
+typically completes in about five iterations. Token counts are recorded in the
+live run outputs so operators can review usage after the run. Check current
+Anthropic pricing and account limits before running live investigations.
 
-For air-gapped or cost-sensitive environments, deterministic mode handles the same case classes the playbook covers, with no external dependency.
+For air-gapped or credential-free reproduction, deterministic mode handles the
+same case classes the playbook covers with no external dependency. `--dry-run`
+also exercises the live MCP plumbing without contacting the API.
 
 ---
 
@@ -120,7 +126,7 @@ For air-gapped or cost-sensitive environments, deterministic mode handles the sa
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | `ANTHROPIC_API_KEY not set` | env var missing | `export ANTHROPIC_API_KEY=...` |
-| `MCP handshake timeout` | `dart-mcp` subprocess crashed at startup | Run `python3 -m dart_mcp.server` directly to see the error |
+| `MCP handshake timeout` | `dart-mcp` subprocess crashed at startup | Run `python3 -m dart_mcp.server_stdio` directly to see the error |
 | `tools/list returns 0 tools` | Wrong PYTHONPATH | `export PYTHONPATH="$PWD/dart_mcp/src:..."` |
 | `Loop hangs` | Claude waiting on tool_result that never arrived | Check `audit.jsonl` for the last call — likely a parser raised silently |
 
