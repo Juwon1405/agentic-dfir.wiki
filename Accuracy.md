@@ -24,30 +24,32 @@ git clone https://github.com/Juwon1405/agentic-dart.git
 cd agentic-dart
 export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src"
 
-# Variant A — deterministic reference (CI baseline; ≤30 lines/file)
+# Score the canonical bundled evidence (no variant selector any more)
 python3 scripts/measure_accuracy.py
-
-# Variant B — noise-injected realistic (~1:30 IOC:benign)
-python3 scripts/measure_accuracy.py --variant realistic
 ```
 
-Both variants score the same ground truth (`F-001`, `F-013` for the bundled find-evil-ref-01 case) and verify the audit-chain integrity end-to-end. CI runs both variants on every commit. The realistic tree is hand-curated at production volume on most surfaces; only the two IOC-only logs (web access, unix auth) are enriched with deterministic benign noise by `scripts/generate_realistic_evidence.py` before scoring, which demonstrates needle-in-haystack recall at ~1:30.
+The harness scores the ground truth (`F-001`, `F-013` for the bundled
+self-evaluation/case-01 case) and verifies audit-chain integrity end-to-end.
+The canonical evidence root is hand-curated at production volume on most
+surfaces; only the two IOC-only logs (web access, unix auth) are enriched with
+deterministic benign noise by `scripts/generate_realistic_evidence.py` before
+scoring, which demonstrates needle-in-haystack recall at ~1:30.
 
 ---
 
-## Two evidence variants — why both ship
+## Canonical bundled evidence (and the CI fixture)
 
-A reasonable reviewer asks: "Recall=1.0 on a 30-line file is nearly meaningless — every line is an IOC." That is fair. The repository ships two evidence sets so reviewers can score the agent on both:
+A reasonable reviewer asks: "Recall=1.0 on a 30-line file is nearly meaningless — every line is an IOC." That is fair. The canonical evidence root is hand-curated at production volume so the measurement is not a small-input over-fit:
 
-| Variant | Path | Shape | Purpose |
+| Tree | Path | Shape | Purpose |
 |---|---|---|---|
-| **Reference** | `examples/sample-evidence/` | Web log 27 lines, security events 16, unix auth 17 — fully IOC-loaded | Deterministic CI baseline. Stable hashes. Easy to debug. |
-| **Realistic** | `examples/sample-evidence-realistic/` | Hand-curated production volume (security EventLog ~11,530 lines, supply-chain, RDP brute, USB setupapi, etc.); the two IOC-only logs are enriched with benign noise — web access 1027 (1:37), unix auth 517 (1:29) | Demonstrates needle-in-haystack recall at ~1:30. Benign noise on the two IOC-only logs generated deterministically by `scripts/generate_realistic_evidence.py`; all other evidence is committed hand-curated. |
+| **Canonical bundled** | `examples/case-studies/self-evaluation/case-01/evidence_root/` | Hand-curated production volume (security EventLog ~11,530 lines, supply-chain, RDP brute, USB setupapi, etc.); the two IOC-only logs are enriched with benign noise — web access 1027 (1:37), unix auth 517 (1:29) | The scored evidence. Needle-in-haystack recall at ~1:30. Benign noise generated deterministically by `scripts/generate_realistic_evidence.py`; all other evidence is committed hand-curated. |
+| **CI fixture** | `examples/sample-evidence/` | Web log 27 lines, security events 16, unix auth 17 — fully IOC-loaded | Small, byte-stable fixture used by the unit tests. Not a user-selectable evidence set. |
 
-Both variants score **identically** on the case-01 ground-truth findings
-(`F-001`, `F-013`) — recall=1.000, FPR=0.000, hallucination=0. This
-rules out the "small-input over-fit" failure mode for the measured bundled
-case (the agent did not simply match anything in the toy data).
+The canonical evidence scores recall=1.000, FPR=0.000, hallucination=0 on the
+case-01 ground-truth findings (`F-001`, `F-013`) — ruling out the
+"small-input over-fit" failure mode (the agent did not simply match anything in
+toy data).
 
 External, third-party benchmarking (NIST CFReDS, Ali Hadi, DFRWS, Splunk BOTS) is tracked as Phase 2 work — see [issue #47](https://github.com/Juwon1405/agentic-dart/issues/47) for the methodology and timeline. Phase 1 establishes the measurement methodology; Phase 2 operationalizes it on community-trusted datasets.
 
@@ -55,17 +57,18 @@ External, third-party benchmarking (NIST CFReDS, Ali Hadi, DFRWS, Splunk BOTS) i
 
 ## Datasets currently measured
 
-### 1. Bundled IP-KVM remote-hands case (`examples/sample-evidence/`)
+### 1. Bundled IP-KVM remote-hands case (`self-evaluation/case-01/evidence_root/`)
 
-The headline accuracy run for the hackathon submission. Both variants score:
+The headline accuracy run for the hackathon submission, against the canonical
+bundled evidence:
 
-| Metric | Reference | Realistic |
-|---|---|---|
-| Recall | **1.000** (2/2 ground-truth findings F-001, F-013) | **1.000** (same) |
-| False positive rate | **0.000** | **0.000** |
-| Hallucination count | **0** | **0** |
-| Evidence integrity | preserved (62 files, all SHA-256 pre/post match) | preserved (67 files, all SHA-256 pre/post match) |
-| Iterations to verdict | 5 | 5 |
+| Metric | Value |
+|---|---|
+| Recall | **1.000** (2/2 ground-truth findings F-001, F-013) |
+| False positive rate | **0.000** |
+| Hallucination count | **0** |
+| Evidence integrity | preserved (67 files, all SHA-256 pre/post match) |
+| Iterations to verdict | 5 |
 | Total MCP calls | 14 |
 | Audit-chain verified | yes (SHA-256 chain unbroken) |
 
@@ -113,7 +116,7 @@ Separate from accuracy, the bypass test asserts that the read-only MCP boundary 
 
 | Test | Result |
 |---|---|
-| Surface is exactly the documented 36-function set | **PASS** |
+| Surface is exactly the documented read-only function set | **PASS** |
 | `execute_shell` raises `ToolNotFound` | **PASS** |
 | `eval`, `exec`, `subprocess_run` all raise `ToolNotFound` | **PASS** |
 | `_safe_resolve` rejects `..` traversal | **PASS** |
@@ -124,9 +127,9 @@ Separate from accuracy, the bypass test asserts that the read-only MCP boundary 
 
 ---
 
-## v0.7.0 — case-11 supply-chain + ADCS ESC8 (newest Layer-1)
+## v0.7.0 — self-evaluation/case-08 supply-chain + ADCS ESC8
 
-case-11 covers the SolarWinds-era attack class: a trojanized signed vendor binary entering as a routine update, then escalating via ADCS template misconfig (ESC8 — PetitPotam coercion → NTLM relay → certificate for `DC01$` → PKINIT TGT → S4U2self DA impersonation → DCSync of KRBTGT → AdminSDHolder ACL persistence → Golden Ticket).
+self-evaluation/case-08 covers the SolarWinds-era attack class: a trojanized signed vendor binary entering as a routine update, then escalating via ADCS template misconfig (ESC8 — PetitPotam coercion → NTLM relay → certificate for `DC01$` → PKINIT TGT → S4U2self DA impersonation → DCSync of KRBTGT → AdminSDHolder ACL persistence → Golden Ticket).
 
 | Aspect | Value |
 |---|---|
@@ -134,10 +137,10 @@ case-11 covers the SolarWinds-era attack class: a trojanized signed vendor binar
 | Findings | 12 |
 | Functions exercised | 7 (get_process_tree, analyze_windows_logons, analyze_kerberos_events, detect_lateral_movement, detect_credential_access, detect_defense_evasion, detect_exfiltration) |
 | Provenance | RFC1918/RFC5737/RFC2606 synthetic; chain composed from public references (CISA AA20-352A, SpecterOps "Certified Pre-Owned", CVE-2021-36942) — zero cross-reference to real environment |
-| Differentiation from case-05 | case-05 = stolen credential brute force + Kerberoasting; case-11 = supply-chain entry + ESC8 + PKINIT |
+| Differentiation from case-05 | case-05 = stolen credential brute force + Kerberoasting; case-08 = supply-chain entry + ESC8 + PKINIT |
 | Byte-stable expected output | yes — locked in case README "How to invoke" section |
 
-Reproduce with the bash block in [examples/case-studies/case-11-supplychain-ad-zeroday/README.md](https://github.com/Juwon1405/agentic-dart/blob/main/examples/case-studies/case-11-supplychain-ad-zeroday/README.md).
+Reproduce with the bash block in [examples/case-studies/self-evaluation/case-08/README.md](https://github.com/Juwon1405/agentic-dart/blob/main/examples/case-studies/self-evaluation/case-08/README.md).
 
 ---
 
@@ -145,8 +148,8 @@ Reproduce with the bash block in [examples/case-studies/case-11-supplychain-ad-z
 
 | Layer | Cases | Findings | Notes |
 |:---:|---|---:|---|
-| 1 | case-01 to case-07 + case-11 | **69** | Synthetic, noise-injected ~1:30. `examples/sample-evidence-realistic/` |
-| 2 | case-08 to case-10 | **30** | External: NIST CFReDS, Ali Hadi Challenge 1, Digital Corpora M57 |
+| 1 | self-evaluation/case-01 to case-08 | **69** | Synthetic; case-01 ships the canonical `evidence_root/` |
+| 2 | external-evaluation/case-01 to case-03 | **30** | External: NIST CFReDS, Ali Hadi Challenge 1, Digital Corpora M57 (Jo) |
 | **Total** | **11 cases** | **99 findings** | |
 
 After v0.7.1 ground-truth function-name reconciliation, **32 of 36 expected MCP functions are implemented (89% coverage)**. The remaining 4 are Phase 2 (`parse_recycle_bin_metadata`, `parse_ie_history`, `parse_outlook_dbx`, `parse_usn_journal`).

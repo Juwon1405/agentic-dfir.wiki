@@ -25,7 +25,7 @@ The challenge for the agent: the contractor's actions look legitimate at every i
 | `process_tree.csv` | Process trees during the suspected sessions |
 | `mft_subset.csv` | Subset of the file servers' MFT |
 | `case-overview.md` | Operator notes (no ground-truth findings — those come at the end) |
-| `ground-truth.json` | The 12 findings the agent must surface |
+| `truth.json` | The 12 findings the agent must surface |
 
 ---
 

@@ -24,7 +24,7 @@ A new case lives at `examples/case-studies/case-NN-<short-name>/`:
 case-NN-<short-name>/
 ├── README.md              # operator-facing case description
 ├── case-overview.md       # background, scope (no findings here)
-├── ground-truth.json      # the N findings the agent must surface
+├── truth.json      # the N findings the agent must surface
 ├── playbook.yaml          # optional — if the standard playbook isn't a fit
 └── evidence/
     ├── <artifact1>.csv
@@ -60,7 +60,7 @@ Two paths:
 
 Either way: **artifacts are read-only**. The agent will assert this. If anything in your evidence directory has the wrong permissions, the run will fail at mount time.
 
-### 3. Write `ground-truth.json`
+### 3. Write `truth.json`
 
 ```json
 {
@@ -92,7 +92,7 @@ export DART_EVIDENCE_ROOT="$PWD/examples/case-studies/case-NN-<name>/evidence"
 python3 -m dart_agent --case <case-id> --out ./out/<case-id> --max-iterations 25
 ```
 
-Compare the agent's output to `ground-truth.json`:
+Compare the agent's output to `truth.json`:
 
 - Recall: how many of the N findings did the agent surface?
 - False positive rate: did the agent claim things not in ground truth?
@@ -148,7 +148,7 @@ Things we will *not* accept:
 
 PRs adding case studies go through:
 
-1. **Schema check** — `ground-truth.json` validates against the schema in `examples/case-studies/SCHEMA.md`.
+1. **Schema check** — `truth.json` validates against the schema in `examples/case-studies/SCHEMA.md`.
 2. **Reproducibility check** — CI re-runs the case, asserts the documented findings count is reached, asserts the audit chain verifies.
 3. **Architecture check** — no new prompt-based guardrails introduced; any new functions go through the standard surface-extension review (see [CONTRIBUTING.md](https://github.com/Juwon1405/agentic-dart/blob/main/CONTRIBUTING.md)).
 4. **Wiki page accompanying** — case-study wiki page must be in the same PR.
