@@ -158,7 +158,7 @@ After v0.7.1 ground-truth function-name reconciliation, **32 of 36 expected MCP 
 
 ## v0.5.4 — External benchmark: NIST CFReDS Hacking Case
 
-The synthetic accuracy measured above is necessary but not sufficient. To answer the fair reviewer question — "what does it score on a dataset *you* didn't author?" — v0.5.4 integrates the [NIST CFReDS Hacking Case](https://cfreds-archive.nist.gov/Hacking_Case.html) (Greg Schardt / "Mr. Evil", image MD5 `AEE4FCD9301C03B3B054623CA261959A`) as `examples/case-studies/case-08-cfreds-hacking-case/`.
+The synthetic accuracy measured above is necessary but not sufficient. To answer the fair reviewer question — "what does it score on a dataset *you* didn't author?" — v0.5.4 integrates the [NIST CFReDS Hacking Case](https://cfreds-archive.nist.gov/Hacking_Case.html) (Greg Schardt / "Mr. Evil", image MD5 `AEE4FCD9301C03B3B054623CA261959A`) as `examples/case-studies/external-evaluation/case-01/`.
 
 ### Honest accuracy disclosure
 
@@ -186,6 +186,6 @@ External benchmarking converted "we should add registry parsing someday" into "r
 
 ## See also
 
-- [`examples/case-studies/case-08-cfreds-hacking-case/README.md`](https://github.com/Juwon1405/agentic-dart/blob/main/examples/case-studies/case-08-cfreds-hacking-case/README.md) — full case study
+- [`examples/case-studies/external-evaluation/case-01/README.md`](https://github.com/Juwon1405/agentic-dart/blob/main/examples/case-studies/external-evaluation/case-01/README.md) — full case study
 - [Issue #52 closed](https://github.com/Juwon1405/agentic-dart/issues/52) — `parse_registry_hive` shipped
 - Issues [#53](https://github.com/Juwon1405/agentic-dart/issues/53) / [#54](https://github.com/Juwon1405/agentic-dart/issues/54) / [#55](https://github.com/Juwon1405/agentic-dart/issues/55) — remaining CFReDS gaps
