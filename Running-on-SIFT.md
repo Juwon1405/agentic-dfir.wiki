@@ -90,15 +90,24 @@ python3 -m pytest tests/ dart_corr/tests/
 
 ---
 
-## Step 6 — Run against your own SIFT case
+## Step 6 — Run against your own case
 
-Convert your evidence into an `evidence_root/` with the collector adapter (a
-Velociraptor collection ZIP, or a raw disk image), then run it:
+The incident host gets **nothing installed** — it runs the Velociraptor
+**offline collector** (one standalone binary, one execution) and produces an
+`evidence.zip` you copy back here. On this analysis server, convert it to an
+`evidence_root/` and analyse it with `run_eval.py --evidence`:
 
 ```bash
-python3 -m dart_collector_adapter --source image --input /path/to/case.E01 \
-    --output examples/case-studies/self-evaluation/case-01/evidence_root --case-id YOUR-CASE
-python3 run_eval.py --case self-evaluation/case-01
+# A) from a Velociraptor collection ZIP shipped from the incident host
+python3 -m dart_collector_adapter --source zip \
+    --input evidence.zip --output ./case-001/evidence_root --case-id case-001
+
+# B) or from a forensic disk image (dead-disk, processed here — not on the host)
+python3 -m dart_collector_adapter --source image \
+    --input /path/to/case.E01 --output ./case-001/evidence_root --case-id case-001
+
+# then analyse (real cases want more iterations than the bundled demos)
+python3 run_eval.py --evidence ./case-001/evidence_root --case-id case-001 --max-iterations 25
 ```
 
 The agent never writes to the evidence tree — that guarantee is architectural
