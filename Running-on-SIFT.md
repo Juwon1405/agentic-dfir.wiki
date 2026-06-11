@@ -35,107 +35,97 @@ su - analyst
 
 ## Step 2 — Install Agentic-DART
 
+The installer is venv-first and also clones + installs the collector adapter.
+On a SANS SIFT Workstation, `--full` additionally stages the SIFT toolchain
+(via `cast`) and the Eric Zimmerman Tools:
+
 ```bash
 cd ~
 git clone https://github.com/Juwon1405/agentic-dart.git
 cd agentic-dart
-bash scripts/install.sh
+bash scripts/install.sh --full      # drop --full for the lightweight install
 ```
 
-`install.sh` installs `dart_audit`, `dart_mcp`, `dart_corr`, and `dart_agent`
-in editable mode. Creating a virtualenv is good hygiene on shared SIFT VMs:
+The installer ends with an API-free health check. You can re-run it anytime:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-bash scripts/install.sh
-```
-
-Verify:
-
-```bash
-python3 -c "from dart_mcp import list_tools; print(len(list_tools()))"
-# -> 72
+python3 scripts/healthcheck.py
 ```
 
 ---
 
-## Step 3 — Run the bundled demo
+## Step 3 — Authenticate (pick one)
 
 ```bash
+export ANTHROPIC_API_KEY='sk-...'    # an Anthropic API key, or
+claude login                         # sign in with Claude Code
+```
+
+---
+
+## Step 4 — Run the bundled demo and a case
+
+```bash
+# Offline demo — no credentials needed (full loop + audit chain + bypass test)
 bash examples/demo-run.sh
+
+# A real evaluation case (needs the auth from Step 3)
+python3 run_eval.py --case self-evaluation/case-01
 ```
 
-Expected output:
+Offline-demo output ends with the architectural bypass proof:
 
 ```
-[dart-agent] iterations: 5
-[dart-agent] findings: 2
 [dart-agent] audit chain: chain verified, tail=<sha256-prefix>...
 [demo] PASS — "ToolNotFound: 'execute_shell' is not exposed by dart-mcp"
 ```
 
 ---
 
-## Step 4 — Run the full test suite
+## Step 5 — Run the full test suite
 
 ```bash
 export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src:$PWD/dart_corr/src"
-export DART_EVIDENCE_ROOT="$PWD/examples/sample-evidence"
-
 python3 -m pytest tests/ dart_corr/tests/
 ```
 
 ---
 
-## Step 5 — Run against your own SIFT case
+## Step 6 — Run against your own SIFT case
 
-Mount your evidence read-only (the operator workflow):
-
-```bash
-sudo mkdir -p /mnt/case-evidence
-sudo mount -o ro,loop /path/to/case.dd /mnt/case-evidence
-
-export DART_EVIDENCE_ROOT=/mnt/case-evidence
-python3 -m dart_agent --case YOUR-CASE-ID --out ./out/your-case --max-iterations 25
-```
-
-Or for an extracted directory:
+Convert your evidence into an `evidence_root/` with the collector adapter (a
+Velociraptor collection ZIP, or a raw disk image), then run it:
 
 ```bash
-sudo mount --bind -o ro /path/to/extracted /mnt/case-evidence
+python3 -m dart_collector_adapter --source image --input /path/to/case.E01 \
+    --output examples/case-studies/self-evaluation/case-01/evidence_root --case-id YOUR-CASE
+python3 run_eval.py --case self-evaluation/case-01
 ```
 
-Verify the read-only:
-
-```bash
-touch /mnt/case-evidence/test 2>&1
-# Should fail with: "Read-only file system"
-```
-
-If the `touch` succeeds, the architectural guarantee does not hold for this run — fix the mount before proceeding.
+The agent never writes to the evidence tree — that guarantee is architectural
+(every path goes through `_safe_resolve`, and there is no `write_file` /
+`mount` / `execute_shell` on the MCP wire), so a read-only mount is belt-and-
+braces rather than the thing the safety depends on.
 
 ---
 
-## Step 6 — Look at what came out
+## Step 7 — Look at what came out
+
+Each run writes a timestamped directory:
 
 ```
-reports/<case>.md           Final hypothesis + MITRE chain + citations
-audit/<case>.jsonl          SHA-256 chained step-by-step trace
-dart-corr/<case>.duckdb     Correlation database for post-hoc queries
+out/<tier>/<case-id>/<timestamp>/
+├── findings.json     typed findings (id, confidence, evidence summary)
+├── report.json       full run report + primary hypothesis
+├── summary.json      run metadata (model, evidence_root, usage)
+└── audit.jsonl       SHA-256-chained step-by-step trace
 ```
 
 Verify the audit chain:
 
 ```bash
-python3 -m dart_audit verify audit/<case>.jsonl
+python3 -m dart_audit verify out/self-evaluation/case-01/<timestamp>/audit.jsonl
 # -> chain verified: <entry-count> entries, tail=<sha256-prefix>...
-```
-
-Trace a finding back to evidence:
-
-```bash
-python3 -m dart_audit trace audit/<case>.jsonl F-013
 ```
 
 ---

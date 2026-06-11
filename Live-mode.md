@@ -9,7 +9,7 @@
 | | Deterministic | Live |
 |---|---|---|
 | LLM | None — scripted policy | Claude (default `claude-haiku-4-5-20251001`) |
-| API key required | No | `ANTHROPIC_API_KEY` |
+| Credentials required | No | `ANTHROPIC_API_KEY` **or** `claude login` |
 | Use case | CI, reproducibility, air-gapped runs | Real DFIR work, judgment-heavy cases |
 | Network egress | None | Outbound HTTPS to `api.anthropic.com` |
 | Architectural guarantees | Same | Same |
@@ -25,9 +25,13 @@ git clone https://github.com/Juwon1405/agentic-dart.git
 cd agentic-dart
 bash scripts/install.sh
 
-export ANTHROPIC_API_KEY="sk-ant-..."
-export DART_EVIDENCE_ROOT=/mnt/case-evidence
+# Authenticate — pick one:
+export ANTHROPIC_API_KEY="sk-ant-..."   # an API key, or
+claude login                            # sign in with Claude Code
 ```
+
+The user-facing runner is `python3 run_eval.py --case <tier>/case-NN` (it
+accepts either credential above and fails fast if neither is present).
 
 To register `dart-mcp` with Claude Code (so you can run it interactively):
 
