@@ -54,11 +54,10 @@ python3 scripts/healthcheck.py
 
 ---
 
-## Step 3 — Authenticate (pick one)
+## Step 3 — Authenticate
 
 ```bash
-export ANTHROPIC_API_KEY='sk-...'    # an Anthropic API key, or
-claude login                         # sign in with Claude Code
+export ANTHROPIC_API_KEY='sk-...'
 ```
 
 ---
