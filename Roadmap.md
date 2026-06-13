@@ -38,7 +38,7 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 ### Phase 1 deliverables (Done)
 
 #### Core architecture
-- the typed forensic function surface (native + SIFT adapters) across **broad MITRE ATT&CK enterprise tactic coverage** — including TA0011 (Command and Control) since v0.6.1 added `detect_dns_tunneling` ([MCP function catalog](MCP-function-catalog))
+- the typed forensic function surface (native + SIFT adapters) across **broad MITRE ATT&CK enterprise tactic coverage** (10 of 12 in-scope tactics; TA0009 Collection and full TA0011 C2 are Phase-2, though `detect_dns_tunneling` already adds DNS-tunneling C2 indicators) ([MCP function catalog](MCP-function-catalog))
 - Read-only MCP boundary, asserted by 7-test bypass suite ([Architecture deep dive](Architecture-deep-dive))
 - SHA-256 chained audit log, replayable, tamper-evident, lock-protected ([dart-audit](dart-audit))
 - Cross-artifact correlation engine with `UNRESOLVED` contradiction surfacing ([dart-corr](dart-corr))
