@@ -14,18 +14,23 @@ The challenge for the agent: the contractor's actions look legitimate at every i
 
 ---
 
-## The artifacts (in `examples/case-studies/case-01-ipkvm-insider/`)
+## The artifacts (bundled in `examples/sample-evidence/`)
 
-| Artifact | Contents |
+The case runs against the bundled, byte-stable sample evidence — a
+categorized, read-only tree in the `evidence_root/` shape the agent
+consumes:
+
+| Category | Contents |
 |---|---|
-| `vpn_logs.csv` | Successful VPN logins from the contractor's account |
-| `ipkvm_audit.csv` | IP-KVM session start/end times, target machines |
-| `windows_security.evtx.csv` | Windows logon events on the touched servers |
-| `usb_history.csv` | USB device insertion records on the IP-KVM-controlled machines |
-| `process_tree.csv` | Process trees during the suspected sessions |
-| `mft_subset.csv` | Subset of the file servers' MFT |
-| `case-overview.md` | Operator notes (no ground-truth findings — those come at the end) |
-| `truth.json` | The 12 findings the agent must surface |
+| `disk/` | Amcache, `$MFT`, process lists, security events |
+| `logs/` | Windows Security event log (`.evtx` + parsed CSV) |
+| `macos/`, `mac/` | UnifiedLog, FSEvents, KnowledgeC (cross-platform reach) |
+| `memory/` | memory-image metadata |
+| `web/`, `linux/` | web-access and Linux artifacts |
+
+Ground truth lives in the case's `truth.json` — **5 findings** (F-001
+through F-005). The measured baseline below traces F-001 (the IP-KVM
+insertion) and F-013 (the USB-vs-logon contradiction).
 
 ---
 
@@ -62,13 +67,12 @@ The challenge for the agent: the contractor's actions look legitimate at every i
 ## Measured accuracy
 
 ```
-Recall:                 1.000   (5 / 5 ground-truth findings)
-False positive rate:    0.000   (0 unsupported claims)
+Recall:                 1.000
+False positive rate:    0.000
 Hallucination count:    0
-Evidence integrity:     preserved (7 evidence paths, all SHA-256 unchanged)
+Evidence integrity:     preserved (67 files, all SHA-256 unchanged)
 Iterations to verdict:  5
-Total MCP calls:        14
-Audit chain verified:   yes
+Audit chain entries:    3 (verified)
 ```
 
 See [Accuracy](Accuracy) for the methodology.
@@ -80,19 +84,20 @@ See [Accuracy](Accuracy) for the methodology.
 ```bash
 git clone https://github.com/Juwon1405/agentic-dart.git
 cd agentic-dart
-export DART_EVIDENCE_ROOT="$PWD/examples/case-studies/case-01-ipkvm-insider"
-export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src"
-python3 -m dart_agent --case ipkvm-01 --out ./out/ipkvm-01 --max-iterations 25
+
+# Full reproduction — deterministic, no API key, under 5 seconds
+bash examples/demo-run.sh
 ```
 
-After the run completes:
+After the run completes (output lands in `examples/out/find-evil-ref-01/`):
 
 ```bash
 # Verify chain integrity
-python3 -m dart_audit verify audit/ipkvm-01.jsonl
+python3 -m dart_audit verify examples/out/find-evil-ref-01/audit.jsonl
 
-# Trace a finding back to evidence
-python3 -m dart_audit trace audit/ipkvm-01.jsonl F-013
+# Trace a finding back to evidence (the "3 clicks" claim)
+python3 -m dart_audit trace examples/out/find-evil-ref-01/audit.jsonl F-013
+python3 -m dart_audit trace examples/out/find-evil-ref-01/audit.jsonl F-001
 ```
 
 ---

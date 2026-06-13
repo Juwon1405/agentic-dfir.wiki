@@ -54,7 +54,7 @@ This avoids redundancy. Some attack patterns are already covered.
 
 Two paths:
 
-**Synthetic** — generate artifacts programmatically. Good for: precise control, reproducibility, no licensing concerns. Used by `examples/sample-evidence/` and `case-01-ipkvm-insider`.
+**Synthetic** — generate artifacts programmatically. Good for: precise control, reproducibility, no licensing concerns. Used by `examples/sample-evidence/` and `self-evaluation/case-01`.
 
 **Real (with permission)** — use a published forensic dataset. Good for: realism, immediate credibility. Reference dataset name + license + DOI / URL in `case-overview.md`.
 
