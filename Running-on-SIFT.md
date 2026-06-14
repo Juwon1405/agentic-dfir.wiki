@@ -35,7 +35,9 @@ su - analyst
 
 ## Step 2 — Install Agentic-DART
 
-The installer is venv-first and also clones + installs the collector adapter.
+The installer installs into whatever Python environment is active (it never
+forces a private venv — activate one first if you want isolation) and also
+clones + installs the collector adapter.
 On a SANS SIFT Workstation, `--full` additionally stages the SIFT toolchain
 (via `cast`) and the Eric Zimmerman Tools:
 
