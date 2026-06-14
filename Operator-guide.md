@@ -31,13 +31,14 @@ bash scripts/install.sh
 ```
 
 `install.sh` installs `dart_audit`, `dart_mcp`, `dart_corr`, and
-`dart_agent` in editable mode inside the active environment. Creating a
-virtualenv is recommended on shared SIFT VMs:
+`dart_agent` in editable mode into the current interpreter — it does not
+create or require a virtualenv. If you want isolation on a shared SIFT VM
+(optional), activate one first and run the installer from it:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-bash scripts/install.sh
+bash scripts/install.sh          # installs into the activated venv
 ```
 
 Verify the install:
