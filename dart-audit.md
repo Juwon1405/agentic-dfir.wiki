@@ -24,7 +24,7 @@ from dart_audit import AuditLogger
 logger = AuditLogger("audit/CASE-001.jsonl", run_id="run-abc")
 logger.log(
     tool_name="get_amcache",
-    inputs={"hive_path": "examples/sample-evidence/AmCache.hve"},
+    inputs={"hive_path": "examples/case-studies/self-evaluation/case-01/evidence_root/disk/Windows/AppCompat/Programs/Amcache.hve"},
     output={"items": [...]},
     iteration=1,
     token_count_in=15,

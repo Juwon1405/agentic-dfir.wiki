@@ -107,7 +107,7 @@ The contribution checklist for adding a new function is in [Contributing](https:
 3. Pydantic / JSON schema declared
 4. Cursor-paginated output
 5. Bypass test added (call an unregistered variant — must `ToolNotFound`)
-6. Sample evidence added under `examples/sample-evidence/`
+6. Test evidence added under each case's `evidence_root/`
 7. README and accuracy-report updated
 
 PRs that miss any of these will be sent back.

@@ -11,7 +11,7 @@ How to add a new bundled case study to Agentic-DART. Case studies are the most u
 | **Mechanically verifiable ground truth** | Every claim the agent makes must be checkable against artifacts. No "the analyst's intuition says X". |
 | **Cross-artifact correlation required** | Single-artifact cases can be solved by string match. Real DFIR is correlation. |
 | **At least one designed contradiction** | This exercises [dart-corr](dart-corr). If everything aligns, the case is too easy. |
-| **Self-contained** | Bundled in the repo, no external downloads, sample evidence under 50MB. |
+| **Self-contained** | Bundled in the repo, no external downloads, bundled evidence under 50MB. |
 | **Reproducible exactly** | Same inputs → same MITRE chain (timestamps will differ; chain structure won't). |
 
 ---
@@ -54,7 +54,7 @@ This avoids redundancy. Some attack patterns are already covered.
 
 Two paths:
 
-**Synthetic** — generate artifacts programmatically. Good for: precise control, reproducibility, no licensing concerns. Used by `examples/sample-evidence/` and `self-evaluation/case-01`.
+**Synthetic** — generate artifacts programmatically. Good for: precise control, reproducibility, no licensing concerns. Used by the bundled `self-evaluation` cases (case-01..08).
 
 **Real (with permission)** — use a published forensic dataset. Good for: realism, immediate credibility. Reference dataset name + license + DOI / URL in `case-overview.md`.
 

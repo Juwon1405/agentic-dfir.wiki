@@ -58,7 +58,7 @@ If this prints `chain verified` and `PASS — ToolNotFound`, you're good.
 
 ```bash
 export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src:$PWD/dart_corr/src"
-export DART_EVIDENCE_ROOT="$PWD/examples/sample-evidence"
+export DART_EVIDENCE_ROOT="$PWD/examples/case-studies/self-evaluation/case-03/evidence_root"
 
 python3 -m pytest tests/ dart_corr/tests/
 ```

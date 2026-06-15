@@ -14,9 +14,9 @@ The challenge for the agent: the contractor's actions look legitimate at every i
 
 ---
 
-## The artifacts (bundled in `examples/sample-evidence/`)
+## The artifacts (bundled in `case-01`'s `evidence_root/`)
 
-The case runs against the bundled, byte-stable sample evidence — a
+The case runs against the bundled, byte-stable case evidence — a
 categorized, read-only tree in the `evidence_root/` shape the agent
 consumes:
 

@@ -93,7 +93,7 @@ The "just give the LLM bash" approach is exactly what `dart-mcp` is designed to 
 Yes. This is a personal/independent submission. The README's Author section makes that explicit.
 
 ### Was AI used in the development?
-Yes, openly. The "Development approach" section of the README discloses Claude as a coding collaborator. Architectural decisions, threat coverage taxonomy, MITRE mapping, and final review are human-driven; implementation, sample-evidence generation, test scaffolding, and documentation drafting were AI-accelerated. Every commit is reviewed before it lands.
+Yes, openly. The "Development approach" section of the README discloses Claude as a coding collaborator. Architectural decisions, threat coverage taxonomy, MITRE mapping, and final review are human-driven; implementation, synthetic evidence generation, test scaffolding, and documentation drafting were AI-accelerated. Every commit is reviewed before it lands.
 
 ### What's the headline metric?
 the full test suite passing on a fresh clone. the typed MCP function surface (native + SIFT adapters). broad MITRE ATT&CK enterprise tactic coverage — **10 of the 12 in-scope tactics** are covered by scoped detection rules. `detect_dns_tunneling` (added in v0.6.1) adds DNS-tunneling C2 indicators (Iodine/dnscat2 signature + Shannon-entropy + per-domain volume heuristics), but full TA0011 (Command and Control) and TA0009 (Collection) are the two tactics deferred to Phase 2. See [docs/accuracy-report.md](https://github.com/Juwon1405/agentic-dart/blob/main/docs/accuracy-report.md) for the full mapping.
