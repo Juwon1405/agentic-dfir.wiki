@@ -9,6 +9,14 @@
 
 This wiki is the long-form companion to the [project README](https://github.com/Juwon1405/agentic-dart). The README is for landing — get a feel for the project in 30 seconds. The wiki is for engineers who want to understand the **why**, the **how**, and the parts that don't fit on a single page.
 
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=20zY7QoTAyU">
+    <img src="https://img.youtube.com/vi/20zY7QoTAyU/maxresdefault.jpg" alt="Agentic-DART demo — click to watch on YouTube" width="70%">
+  </a>
+  <br>
+  ▶ <strong><a href="https://www.youtube.com/watch?v=20zY7QoTAyU">Watch the 4-minute narrated demo</a></strong>
+</p>
+
 ---
 
 ## 📖 Table of contents
