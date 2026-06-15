@@ -38,6 +38,7 @@
 - [Roadmap](Roadmap) ⭐ &nbsp;<sub>Phase 1 ~95% complete</sub>
   - [**Phase 1 — Agentic DFIR**](Phase-1) ⭐ &nbsp;<sub>dedicated page · SANS submission</sub>
   - [Phase 2 — Detection engineering](Roadmap#phase-2--agentic-detection-engineering-q3-2026)
+    - [The self-learning loop](Self-learning-loop) ⭐ &nbsp;<sub>design note</sub>
   - [Phase 3 — Agentic SOC](Roadmap#phase-3--agentic-soc-q1-2027)
   - [Phase 4 — Broader agentic security](Roadmap#phase-4--broader-agentic-security-2027-and-beyond)
 

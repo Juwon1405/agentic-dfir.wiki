@@ -100,6 +100,8 @@ These omissions are intentional — Phase 1 ships a tight, defensible architectu
 Extending the agent from "investigate one case" to "improve the
 detection corpus from many cases".
 
+> 📐 **Detailed design: [The self-learning loop](Self-learning-loop)** — Run → Reflect → Extract → Loop, in-context (not fine-tuned), gated by a recall-regression Git-rollback guard, with an always-on Haiku/OAuth cost model.
+
 ### Goals
 
 - Read a corpus of historical incidents (audit logs from past

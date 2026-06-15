@@ -32,6 +32,21 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 The user-facing runner is `python3 run_eval.py --case <tier>/case-NN` (it
 authenticates via `ANTHROPIC_API_KEY` and fails fast if it is not set).
 
+### Model-aware authentication (v1.2.0)
+
+`dart-agent` resolves credentials **by model**, so you never have to think about which token a given model needs:
+
+- **Haiku** (`claude-haiku-4-5-…`, the default) → an **OAuth subscription token** — for always-on, low-cost iteration.
+- **Sonnet / Opus** (`--model claude-sonnet-4-6`, `claude-opus-…`) → a **metered API key** — for high-fidelity analysis and benchmarks.
+
+The chosen credential source prints next to the model on every run, and the `dart-auth` command reports both at a glance:
+
+```bash
+dart-auth          # shows which token resolves for each model tier
+```
+
+This keeps the always-on agent loop on a flat subscription while reserving metered API spend for the runs that need top-tier reasoning.
+
 To register `dart-mcp` with Claude Code (so you can run it interactively):
 
 ```bash

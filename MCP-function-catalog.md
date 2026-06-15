@@ -383,7 +383,6 @@ To make the boundary explicit, here are functions a general-purpose agent might 
 | `mount` / `umount` | Architectural — modifies host state |
 | `network_egress` / `curl` / `wget` | Out-of-scope — agent does not touch network |
 | `kill_process` / `terminate` | Out-of-scope — Phase 3 (agentic SOC) with human approval gate |
-| `match_sigma_rules` | Phase 2 — scaffolded in `tests/_pending/` |
 | `volatility_summary` | Phase 2 — memory analysis sidecar deferred |
 | `parse_evtx` (raw EVTX) | Phase 2 — requires libevtx; current path is `analyze_event_logs` on pre-extracted JSON |
 | `duckdb_timeline_correlate` (raw SQL) | Replaced by typed `correlate_timeline` for safety |

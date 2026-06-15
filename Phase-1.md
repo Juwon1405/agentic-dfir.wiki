@@ -112,7 +112,10 @@ These are intentional omissions, deferred by design — Phase 1 ships a tight, d
 | 2026-05-14 | **v0.6.1** | macOS QuarantineV2 (T1204 download provenance) + Linux cron enumeration with attacker-pattern flagging (T1053.003) + DNS tunneling detection (T1071.004/T1568.002/T1572) — opens TA0011 Command and Control |
 | 2026-05-16 | **v0.7.0** ⭐ | **case-11 supply-chain → ADCS ESC8 → DCSync → Golden Ticket** (12 findings) + every canonical evidence_root file enriched to native forensic-tool dump fidelity (EvtxECmd / Zeek conn.log / MFTECmd / PECmd / SBECmd / RECmd / Hindsight / systemd-journald / auditd / FSEventsParser / log show). 11 cases / 99 findings total |
 | 2026-05-16 | **v0.7.1** | Linux DFIR triplet (`parse_linux_text_log` + `parse_linux_shell_history`; `parse_linux_cron_jobs` already in v0.6.1). case-09 ground-truth function-name reconciliation. 47 native + 25 SIFT = 72 typed MCP tools, then-current suite passing, 32 of 36 expected functions implemented (89% coverage) |
-| 2026-06-10 | **v1.0.x** | Schema-validated MCP calls, Plaso derived-storage isolation via `DART_DERIVED_ROOT`, measured case-01 benchmark rows only, and current full-suite QA. |
+| 2026-06-05 | **v1.0.0** ⭐ | First stable release for SANS FIND EVIL! 2026 — schema-validated MCP calls, measured case-01 baseline, full-suite QA. |
+| 2026-06-10 | **v1.0.1** | Evidence isolation via `DART_DERIVED_ROOT`, schema-validation hardening, cross-platform overhaul. |
+| 2026-06-15 | **v1.1.0** | External evaluation first-class (self + external in one run), **Sigma detection pack v1**, playbook technique classification (IP-KVM / scheduled-task / Kerberos), whole-disk image support (`tsk_recover` at partition offsets), append-only history ledger. |
+| 2026-06-15 | **v1.2.0** ⭐ | **Final SANS submission.** Sigma pack **v2 (11 rules)** — DCSync, Golden Ticket, ransomware shadow-copy deletion, web-shell creation, local account creation, Kerberoasting, AS-REP roasting, HID insertion, remote exec, event-log clearing — plus **model-aware authentication** (`dart-auth`: Haiku → OAuth subscription, Sonnet/Opus → metered API), persistent install aliases (`dart-pull`, `dart-auth`), unified per-case ledger, case-02 ground-truth fix (Hadi #1 = Windows XAMPP; recall 0% → 60%). **73 typed MCP tools (48 native + 25 SIFT).** |
 
 ---
 
