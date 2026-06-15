@@ -25,7 +25,6 @@
 ### Running it
 - [Operator guide](Operator-guide) — distro-agnostic
 - [Running on SIFT](Running-on-SIFT)
-- [Running on macOS](Running-on-macOS)
 - [Live mode](Live-mode)
 
 ### Case studies

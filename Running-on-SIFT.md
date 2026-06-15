@@ -154,5 +154,4 @@ python3 -m dart_audit verify out/self-evaluation/case-01/<timestamp>/audit.jsonl
 ## See also
 
 - [Operator guide](Operator-guide) — distro-agnostic version of this guide
-- [Running on macOS](Running-on-macOS) — for analysts on M-series Macs
 - [Architecture deep dive](Architecture-deep-dive)

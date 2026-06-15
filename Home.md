@@ -37,7 +37,6 @@ This wiki is the long-form companion to the [project README](https://github.com/
 
 ### Operations
 - **[Running on the SANS SIFT Workstation](Running-on-SIFT)** &mdash; install, mount, run
-- **[Running on macOS](Running-on-macOS)** &mdash; lightweight dev mode
 - **[Live mode (real Claude API + MCP stdio)](Live-mode)** &mdash; from Claude Code
 - **[Reproducible accuracy measurement](Accuracy)** &mdash; re-run every dataset
 

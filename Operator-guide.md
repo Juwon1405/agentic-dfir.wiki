@@ -12,7 +12,7 @@ is faster.
 
 | | Minimum | Recommended |
 |---|---|---|
-| OS | Linux or macOS, Python 3.10+ | SANS SIFT Workstation v22.04 |
+| OS | Linux (Ubuntu/SIFT; RHEL/Fedora via dnf), Python 3.10+ | SANS SIFT Workstation v22.04 |
 | RAM | 4 GB | 16 GB (correlation against multi-million-row MFT timelines) |
 | Disk | 5 GB free for evidence + audit | SSD, 50 GB+ |
 | Network | None for deterministic mode | Outbound HTTPS for live mode (Claude API) |

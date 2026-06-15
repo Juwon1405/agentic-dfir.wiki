@@ -33,8 +33,8 @@ Yes. The deterministic demo path (`bash examples/demo-run.sh`) runs end-to-end w
 ### Why DuckDB and not SQLite?
 DuckDB handles columnar joins on millions of rows orders of magnitude faster than SQLite, which matters for MFT-scale timeline correlation. SQLite is fine for the audit log; DuckDB is right for `dart-corr`.
 
-### Will it work on macOS / Linux outside SIFT?
-Yes. macOS dev mode is documented in [Running on macOS](Running-on-macOS). The SIFT Workstation is the production target because that's the hackathon's target environment, but the code does not depend on SIFT-specific paths.
+### Will it run on other Linux distributions outside SIFT?
+Yes. The host is **Linux only** — the SANS SIFT Workstation (Ubuntu 22.04) is the primary target, and other distributions (RHEL / Rocky / AlmaLinux 8+, Fedora) work via their package manager. macOS and Windows are **not** supported as the host (the Plaso / libyal toolchain doesn't build cleanly on them). This is about *where the agent runs* — macOS and Windows **evidence** are fully supported as analysis targets (dedicated artifact parsers; case-03 is itself a macOS investigation).
 
 ### Why Python and not Rust / Go?
 Three reasons:

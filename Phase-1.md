@@ -125,7 +125,7 @@ If you are reading this Phase 1 page and want to understand:
 
 - **Why this architecture?** → [The Memex Bet](The-Memex-Bet)
 - **What does the agent actually do?** → [Architecture deep dive](Architecture-deep-dive)
-- **How do I run it?** → [Running on SIFT](Running-on-SIFT) or [Running on macOS](Running-on-macOS)
+- **How do I run it?** → [Running on SIFT](Running-on-SIFT)
 - **What case classes does it handle?** → [dart-playbook](dart-playbook)
 - **What does it NOT defend against?** → [Threat model](Threat-model)
 - **What comes after Phase 1?** → [Roadmap](Roadmap) (Phase 2 / 3 / 4)
