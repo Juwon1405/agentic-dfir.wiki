@@ -29,7 +29,7 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 
 ### Phase 1 is architecturally complete because
 
-- **The MCP boundary is real, not promised.** The 72-tool typed forensic function surface on the wire (47 native + 25 SIFT adapters) is the whole available action space. Anything outside this surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of what the prompt says. Asserted by a bypass suite that runs on every commit.
+- **The MCP boundary is real, not promised.** The 73-tool typed forensic function surface on the wire (48 native + 25 SIFT adapters) is the whole available action space. Anything outside this surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of what the prompt says. Asserted by a bypass suite that runs on every commit.
 - **The audit chain is tamper-evident.** Every MCP call logged with SHA-256 chaining. 50 threads × 20 calls = 1000-entry chain verified concurrent-safe via `threading.Lock()` (v0.4.1 fix).
 - **Path safety is fuzz-tested.** `_safe_resolve` rejects `../`, null bytes, absolute escapes, paths >1024 chars. Reuses Linux kernel's `realpath()` semantics.
 - **Contradictions cannot be smoothed over.** `dart-corr` flags `UNRESOLVED` when two artifacts disagree (e.g. MFT $SI < $FN by 11 seconds → timestomp pre-existed alert window). Serializer rejects findings that ignore unresolved contradictions.

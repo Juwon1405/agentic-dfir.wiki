@@ -16,7 +16,7 @@ For the full roadmap context (Phases 2 / 3 / 4 too), see [Roadmap](Roadmap).
 
 ### The architectural guarantees (cannot be loosened by any future Phase)
 
-- **The 72-tool typed forensic function surface on the MCP wire (47 native pure-Python + 25 SIFT adapters)**. Anything outside the surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of prompt content. Asserted by the bypass suite.
+- **The 73-tool typed forensic function surface on the MCP wire (48 native pure-Python + 25 SIFT adapters)**. Anything outside the surface (`execute_shell`, `write_file`, `mount`, `eval`) raises `ToolNotFound` regardless of prompt content. Asserted by the bypass suite.
 - **SHA-256 chained audit log.** Every MCP call hashed and chained. Tamper breaks the chain. 50 threads × 20 calls = 1000-entry audit chain verified concurrent-safe (v0.4.1 fix).
 - **Path sandbox.** `_safe_resolve` rejects `../`, null bytes, absolute escapes, paths >1024 chars.
 - **Contradiction enforcement.** `dart-corr` flags `UNRESOLVED` between artifacts. Serializer rejects findings that ignore unresolved contradictions.

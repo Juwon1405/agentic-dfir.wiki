@@ -66,7 +66,7 @@ The agent:
 
 1. Spawns `dart-mcp` as a subprocess with stdio piped.
 2. Performs the JSON-RPC `initialize` handshake.
-3. Calls `tools/list` — Claude sees exactly **72** typed forensic functions (47 native + 25 SIFT adapters), nothing more.
+3. Calls `tools/list` — Claude sees exactly **73** typed forensic functions (48 native + 25 SIFT adapters), nothing more.
 4. Loops:
    - Sends the current state + hypothesis to Claude as a `messages.create` request with `tools=[...the 72...]`.
    - Claude returns a `tool_use` block selecting one tool + arguments.
@@ -80,7 +80,7 @@ The agent:
 ## What Claude can and cannot do in live mode
 
 **Can:**
-- Choose any of the typed MCP functions on the surface (72 total — 47 native + 25 SIFT adapters)
+- Choose any of the typed MCP functions on the surface (73 total — 48 native + 25 SIFT adapters)
 - Pass any schema-valid arguments
 - Reason about the output and pick the next call
 
