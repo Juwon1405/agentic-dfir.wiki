@@ -1,16 +1,14 @@
 # About the name
 
-## DART = Detection And Response Team
-
-That's the literal expansion. But the codename was chosen with deliberate room to grow.
+The name is literal. **Agentic** says how the system works: an autonomous, iterative, auditable loop rather than a prompt wrapper. **DFIR** says what it works on: digital forensics and incident response. Put together, Agentic-DFIR is an agentic system for digital forensics and incident response — nothing in the name needs decoding.
 
 ## The four-phase plan
 
-Agentic-DART begins as an *agentic DFIR* assistant — that's the focus of the SANS FIND EVIL! 2026 submission. But the name is intentionally generic so it remains accurate as the project's scope expands.
+Agentic-DFIR begins as an *agentic DFIR* assistant. Later phases build on the same read-only, audit-chained core.
 
 ### Phase 1 (current) — Agentic DFIR
 
-Senior-analyst reasoning encoded as architecture across forensic artifacts. The typed `dart-mcp` surface (native pure-Python + SIFT Workstation adapters) covers broad MITRE ATT&CK enterprise tactic coverage. Verified by the bundled test suite (the full test suite passing on a fresh clone) and the bundled IP-KVM and PtH-timestomp case studies.
+Senior-analyst reasoning encoded as architecture across forensic artifacts. The typed `dfir-mcp` surface (native pure-Python + SIFT Workstation adapters) covers broad MITRE ATT&CK enterprise tactic coverage. Verified by the bundled test suite (the full test suite passing on a fresh clone) and the bundled IP-KVM and PtH-timestomp case studies.
 
 ### Phase 2 — Agentic Detection Engineering
 
@@ -28,21 +26,15 @@ Once detection is mature, the project moves into supervised SOC operations:
 - **Enrichment** — given an indicator, what is the agent allowed to look up and how does that integrate with internal threat intelligence?
 - **Response orchestration** — a strict superset of the read-only surface, where *some* response actions become callable, but only through a separate "armed" MCP server with a different audit chain and human-in-the-loop confirmation.
 
-This is where DART becomes literal: detection AND response.
+This is where response actions first become callable — behind a separate armed server with its own audit chain and human confirmation.
 
-### Phase 4 — Beyond DR
+### Phase 4 — Broader agentic security
 
-Once the DR loop works, the same patterns extend to broader agentic security workflows:
+Once the detection-and-response loop works, the same patterns extend to broader agentic security workflows:
 - Vulnerability management (which CVEs in this codebase actually exposed?)
 - Compliance evidence gathering
 - Adversary emulation pre-flight checks
 - Tabletop exercise generation
-
-## Why a generic codename matters
-
-A name like `dart-dfir` or `dart-forensics` would have boxed the project into Phase 1. By the time we got to Phase 2, the name would be wrong, and a rename would lose stars, tear up internal references, and break external links.
-
-`Agentic-DART` is forward-compatible by design.
 
 ## Why "Agentic"?
 
@@ -53,12 +45,6 @@ The "Agentic" prefix is a deliberate signal that this is not a wrapper around an
 - **Auditable** end to end via SHA-256 chains
 
 The word "agentic" is industry shorthand for "the agent is the unit of work, not the prompt." That matches what this project is.
-
-## What the name is NOT
-
-- Not a reference to any specific organization's internal team naming
-- Not an acronym for anything other than what's stated above
-- Not a brand owned by an employer or a sponsor
 
 This project is independent and personal.
 

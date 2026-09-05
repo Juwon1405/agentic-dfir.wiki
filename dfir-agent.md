@@ -1,22 +1,22 @@
-# dart-agent · Senior-analyst loop
+# dfir-agent · Senior-analyst loop
 
-The wrapper loop that orchestrates the agent's reasoning. `dart-agent` is the only Python package in the project that contains *control flow* for the agent. The other four (`dart_mcp`, `dart_corr`, `dart_audit`, `dart_playbook`) are typed surfaces, helpers, or data.
+The wrapper loop that orchestrates the agent's reasoning. `dfir-agent` is the only Python package in the project that contains *control flow* for the agent. The other four (`dfir_mcp`, `dfir_corr`, `dfir_audit`, `dfir_playbook`) are typed surfaces, helpers, or data.
 
 ---
 
 ## What it owns
 
-- The senior-analyst loop (`DeterministicAnalyst.run()` in `dart_agent/src/dart_agent/__init__.py`)
+- The senior-analyst loop (`DeterministicAnalyst.run()` in `dfir_agent/src/dfir_agent/__init__.py`)
 - Two execution modes: `deterministic` and `live`
 - Hypothesis state machine (`v1` → `v2` → ... with confidence scoring)
-- The serializer that refuses to emit a finding without `audit_id` citation
+- The finding serializer, which attaches to each finding the `audit_id`s of the MCP calls that produced it
 
 ## What it does *not* own
 
-- The forensic functions themselves — those live in [dart-mcp](dart-mcp)
-- Cross-artifact joins — those live in `dart-corr`
-- The audit chain — that lives in `dart-audit`
-- Any sequencing rule — those live in `dart-playbook` YAML
+- The forensic functions themselves — those live in [dfir-mcp](dfir-mcp)
+- Cross-artifact joins — those live in `dfir-corr`
+- The audit chain — that lives in `dfir-audit`
+- Any sequencing rule — those live in `dfir-playbook` YAML
 
 The agent is deliberately small. The whole loop is under 800 lines.
 
@@ -34,10 +34,10 @@ for iteration in range(max_iterations):
         break
 
     inputs = next_call.args
-    output = call_tool(next_call.name, inputs)        # via dart-mcp
+    output = call_tool(next_call.name, inputs)        # via dfir-mcp
     audit_id = audit_chain.log(next_call.name, inputs, output, ...)
 
-    contradictions = correlate(output, prior_state)    # via dart-corr
+    contradictions = correlate(output, prior_state)    # via dfir-corr
     if contradictions:
         hypothesis = revise(hypothesis, contradictions)
 
@@ -49,11 +49,11 @@ emit_findings(hypothesis, audit_chain)
 
 Five things to notice:
 
-1. The agent never bypasses `dart-mcp`. It cannot call anything that isn't on the [MCP function catalog](MCP-function-catalog).
+1. The agent never bypasses `dfir-mcp`. It cannot call anything that isn't on the [MCP function catalog](MCP-function-catalog).
 2. Every tool call is logged before the result is consumed. The audit chain is not best-effort — it is load-bearing.
-3. Correlation runs *before* hypothesis revision. The agent does not get to decide whether to look for contradictions; `dart-corr` always runs.
-4. Revision is mandatory if `dart-corr` flags `UNRESOLVED`. The agent cannot "ignore" a contradiction.
-5. Findings cannot be emitted without `audit_id`s. The serializer asserts this.
+3. Correlation runs *before* hypothesis revision. The agent does not get to decide whether to look for contradictions; `dfir-corr` always runs.
+4. Revision is mandatory if `dfir-corr` flags `UNRESOLVED`. The agent cannot "ignore" a contradiction.
+5. Every finding carries the `audit_id`s of the MCP calls that produced it. `python3 -m dfir_audit trace` walks them back to the artifact reads.
 
 ---
 
@@ -62,16 +62,16 @@ Five things to notice:
 ### Deterministic
 
 ```bash
-python3 -m dart_agent --case CASE-ID --evidence /mnt/case-evidence
+python3 -m dfir_agent --case CASE-ID --evidence /mnt/case-evidence
 ```
 
-Uses a scripted decision policy (in `dart_agent/decision.py`) that mimics what a senior analyst would call next given the current state. No external service. Suitable for CI, reproducibility checks, and air-gapped runs.
+Uses a scripted decision policy (in `dfir_agent/decision.py`) that mimics what a senior analyst would call next given the current state. No external service. Suitable for CI, reproducibility checks, and air-gapped runs.
 
 ### Live
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
-python3 -m dart_agent --case CASE-ID --evidence /mnt/case-evidence --mode live
+python3 -m dfir_agent --case CASE-ID --evidence /mnt/case-evidence --mode live
 ```
 
 Connects an actual Claude model (default: `claude-haiku-4-5`) over JSON-RPC stdio MCP. The model picks the next call based on its judgment, but the surface is the same 47-native-function set, and the read-only / audit-chain guarantees still hold.
@@ -83,7 +83,7 @@ See [Live-mode](Live-mode) for the wire-level details.
 ## Files
 
 ```
-dart_agent/src/dart_agent/
+dfir_agent/src/dfir_agent/
 ├── __init__.py        # public entry point + DeterministicAnalyst class
 │                      # (loop, hypothesis state machine, finding serializer
 │                      #  all live here — the agent is small enough to keep

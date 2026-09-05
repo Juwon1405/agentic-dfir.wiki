@@ -1,14 +1,14 @@
 # Case study — Pass-the-Hash with timestomp pre-existence
 
-> *Representative walkthrough of an Agentic-DART run on the SANS SIFT
+> *Representative walkthrough of an Agentic-DFIR run on the SANS SIFT
 > Workstation. The four images referenced below are sample-run stills
-> rendered for documentation; the [demo video](https://www.youtube.com/watch?v=20zY7QoTAyU)
-> is the live screencast.*
+> rendered for documentation (`docs/screenshots/`); `bash examples/demo-run.sh`
+> reproduces the same loop locally.*
 
-This case study walks through a full `dart-agent` invocation (`python3 -m dart_agent --case <case-id> --out <output-dir> --mode deterministic`) against a representative breach scenario. It is intended for two audiences:
+This case study walks through a full `dfir-agent` invocation (`python3 -m dfir_agent --case <case-id> --out <output-dir> --mode deterministic`) against a representative breach scenario. It is intended for two audiences:
 
-1. **Hackathon judges** — to see the full senior-analyst loop end to end, including what happens when artifacts disagree.
-2. **DFIR engineers evaluating the project** — to see exactly which `dart-mcp` functions get called in what order, and how `dart-corr` surfaces a contradiction that forces the agent to revise its hypothesis.
+1. **Reviewers** — to see the full senior-analyst loop end to end, including what happens when artifacts disagree.
+2. **DFIR engineers evaluating the project** — to see exactly which `dfir-mcp` functions get called in what order, and how `dfir-corr` surfaces a contradiction that forces the agent to revise its hypothesis.
 
 ---
 
@@ -19,15 +19,15 @@ A breach is suspected on a small Windows network with two hosts:
 - **DESKTOP-7K2L** &nbsp; (192.168.10.42) &nbsp; — analyst workstation
 - **FILE-SRV-01** &nbsp; (192.168.10.10) &nbsp; — file server holding HR data
 
-The IR analyst hands the case folder to `dart-agent` and walks away. The agent has no prompt about *where* to look or *what* to find — only the senior-analyst playbook (`dart_playbook/senior-analyst-v1.yaml` at the time of this case; `senior-analyst-v3.yaml` is now default and follows the same 10-phase methodology) and the read-only MCP surface (`dart-mcp`, the typed MCP surface — native + SIFT adapters).
+The IR analyst hands the case folder to `dfir-agent` and walks away. The agent has no prompt about *where* to look or *what* to find — only the senior-analyst playbook (`dfir_playbook/senior-analyst-v1.yaml` at the time of this case; `senior-analyst-v3.yaml` is now default and follows the same 10-phase methodology) and the read-only MCP surface (`dfir-mcp`, the typed MCP surface — native + SIFT adapters).
 
 ---
 
 ## Stage 1 — Initialization & first hypothesis
 
-![dart-agent startup and first hypothesis](https://github.com/Juwon1405/agentic-dart/raw/main/docs/screenshots/dart-run-01-init.png)
+![dfir-agent startup and first hypothesis](https://github.com/Juwon1405/agentic-dfir/raw/main/docs/screenshots/dfir-run-01-init.png)
 
-The agent loads the senior-analyst playbook, spawns `dart-mcp` over stdio, verifies the read-only mount, and opens the SHA-256 audit chain. Tool surface is enumerated to **the typed forensic function surface (native + SIFT adapters)** — anything outside that list (e.g. `execute_shell`, `write_file`, `mount`) is not callable by construction.
+The agent loads the senior-analyst playbook, spawns `dfir-mcp` over stdio, verifies the read-only mount, and opens the SHA-256 audit chain. Tool surface is enumerated to **the typed forensic function surface (native + SIFT adapters)** — anything outside that list (e.g. `execute_shell`, `write_file`, `mount`) is not callable by construction.
 
 **hypothesis_v1** is generated from the case metadata alone:
 
@@ -46,7 +46,7 @@ Every call is recorded in the audit chain — inputs, outputs, audit_id, token c
 
 ## Stage 2 — MITRE chain begins to form
 
-![Investigation phase](https://github.com/Juwon1405/agentic-dart/raw/main/docs/screenshots/dart-run-02-investigate.png)
+![Investigation phase](https://github.com/Juwon1405/agentic-dfir/raw/main/docs/screenshots/dfir-run-02-investigate.png)
 
 By iteration 3, evidence has converged on a Pass-the-Hash hypothesis. The agent issues three more calls in quick succession:
 
@@ -62,15 +62,15 @@ The agent now has a coherent partial chain:
 T1059.001 → T1003.001 → T1021.002
 ```
 
-Confidence climbs to **0.78**. A weaker reasoning loop would stop here and produce a confident-sounding report. `dart-agent` doesn't. The senior-analyst playbook requires a contradiction check before the chain can be accepted — that's the next call.
+Confidence climbs to **0.78**. A weaker reasoning loop would stop here and produce a confident-sounding report. `dfir-agent` doesn't. The senior-analyst playbook requires a contradiction check before the chain can be accepted — that's the next call.
 
 ---
 
 ## Stage 3 — Contradiction detected, hypothesis revised ⚡
 
-![Contradiction handling](https://github.com/Juwon1405/agentic-dart/raw/main/docs/screenshots/dart-run-03-contradiction.png)
+![Contradiction handling](https://github.com/Juwon1405/agentic-dfir/raw/main/docs/screenshots/dfir-run-03-contradiction.png)
 
-`correlate_events(hypothesis_id=h_002)` invokes `dart-corr` (the DuckDB-backed cross-artifact correlator) and it surfaces a problem:
+`correlate_events(hypothesis_id=h_002)` invokes `dfir-corr` (the DuckDB-backed cross-artifact correlator) and it surfaces a problem:
 
 | Source | Claim |
 |---|---|
@@ -79,7 +79,7 @@ Confidence climbs to **0.78**. A weaker reasoning loop would stop here and produ
 
 The contradiction is mechanical: the timestomp happened **before** the credential was supposedly used. That can only mean the attacker **already had access to FILE-SRV before the PtH event**. The PtH wasn't the lateral movement; it was a re-entry.
 
-`dart-corr` flags this as `UNRESOLVED` rather than letting the LLM decide which artifact "wins". This is the architectural guarantee: when artifacts disagree, the agent is forced to revise.
+`dfir-corr` flags this as `UNRESOLVED` rather than letting the LLM decide which artifact "wins". This is the architectural guarantee: when artifacts disagree, the agent is forced to revise.
 
 **hypothesis_v3** rewrites the story:
 
@@ -99,7 +99,7 @@ The initial vector is now **5 days earlier** than the auth log suggested. Confid
 
 ## Stage 4 — Final verdict & audit verification
 
-![Final verdict](https://github.com/Juwon1405/agentic-dart/raw/main/docs/screenshots/dart-run-04-final.png)
+![Final verdict](https://github.com/Juwon1405/agentic-dfir/raw/main/docs/screenshots/dfir-run-04-final.png)
 
 The agent's final hypothesis (confidence **0.94**):
 
@@ -130,13 +130,13 @@ A human reviewer can replay the entire reasoning trace from the audit log alone 
 
 ## What this case study demonstrates
 
-**1. Architecture beats prompts.** The agent never had a prompt instruction to "look for timestomp activity". The contradiction surfaced because `dart-corr` mechanically joined MFT timestamps against authentication events. The agent then *had* to revise.
+**1. Architecture beats prompts.** The agent never had a prompt instruction to "look for timestomp activity". The contradiction surfaced because `dfir-corr` mechanically joined MFT timestamps against authentication events. The agent then *had* to revise.
 
 **2. Read-only by construction.** At no point did the agent attempt to modify evidence. Not because it was told not to — because the MCP surface does not expose any function that could.
 
 **3. Tamper-evident reasoning.** The 47-entry SHA-256 chain means a reviewer can verify, after the fact, that the agent saw exactly what it claims to have seen.
 
-**4. Honest uncertainty.** The agent didn't lock onto its first hypothesis. The system isn't "confidence inflation by repetition" — contradictions get a fair hearing because [dart-corr](dart-corr) is structurally required to flag them.
+**4. Honest uncertainty.** The agent didn't lock onto its first hypothesis. The system isn't "confidence inflation by repetition" — contradictions get a fair hearing because [dfir-corr](dfir-corr) is structurally required to flag them.
 
 ---
 
@@ -145,8 +145,8 @@ A human reviewer can replay the entire reasoning trace from the audit log alone 
 The bundled evidence and playbook live in the repo. The simplest reproduction is the deterministic demo (no API key):
 
 ```bash
-git clone https://github.com/Juwon1405/agentic-dart.git
-cd agentic-dart
+git clone https://github.com/Juwon1405/agentic-dfir.git
+cd agentic-dfir
 bash examples/demo-run.sh
 ```
 
@@ -158,5 +158,5 @@ The deterministic demo lands on the same MITRE chain on every run. The audit cha
 
 - [Case-IP-KVM](Case-IP-KVM) — the second bundled case study
 - [Architecture deep dive](Architecture-deep-dive)
-- [dart-corr](dart-corr) — the engine that found the contradiction
+- [dfir-corr](dfir-corr) — the engine that found the contradiction
 - [Accuracy](Accuracy) — measured metrics

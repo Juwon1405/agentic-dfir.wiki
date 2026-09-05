@@ -1,10 +1,10 @@
 # MCP function catalog · native forensic functions
 
-> **Note on scope.** This page documents the **native pure-Python forensic functions** that ship with the dart_mcp package. Agentic-DART v0.5 adds a second layer — **25 SIFT Workstation tool adapters** (Volatility 3, MFTECmd, EvtxECmd, PECmd, RECmd, AmcacheParser, YARA, Plaso) — bringing the typed MCP surface to a single read-only boundary covering both layers. The SIFT adapters are documented in detail on [[SIFT-adapter-layer]]; this page covers the native layer only.
+> **Note on scope.** This page documents the **native pure-Python forensic functions** that ship with the dfir_mcp package. Agentic-DFIR v0.5 adds a second layer — **25 SIFT Workstation tool adapters** (Volatility 3, MFTECmd, EvtxECmd, PECmd, RECmd, AmcacheParser, YARA, Plaso) — bringing the typed MCP surface to a single read-only boundary covering both layers. The SIFT adapters are documented in detail on [[SIFT-adapter-layer]]; this page covers the native layer only.
 
 The full surface that the agent can call. Every function is **read-only**, schema-validated, and grounded in a published reference. Anything not in this catalog cannot be called by the agent — that's the architectural guarantee.
 
-> **Why this catalog exists.** A common reviewer question for any AI-assisted DFIR tool is "where does the detection logic come from? Did you make this up?" The honest answer for Agentic-DART is no — every function follows a specific published reference, listed inline below. If you find a discrepancy between a reference and the implementation, open an issue tagged `accuracy`.
+> **Why this catalog exists.** A common reviewer question for any AI-assisted DFIR tool is "where does the detection logic come from? Did you make this up?" The honest answer for Agentic-DFIR is no — every function follows a specific published reference, listed inline below. If you find a discrepancy between a reference and the implementation, open an issue tagged `accuracy`.
 
 ---
 
@@ -363,17 +363,17 @@ The full surface that the agent can call. Every function is **read-only**, schem
 
 ### `correlate_events`
 **Purpose:** Hypothesis-tied cross-source proximity join (USB insertion ↔ logon ↔ process spawn). Surfaces contradictions as `UNRESOLVED` rather than smoothing them over.
-**Reference:** dart-corr design doc (`dart_corr/README.md`) + Architecture deep dive
+**Reference:** dfir-corr design doc (`dfir_corr/README.md`) + Architecture deep dive
 
 ### `correlate_timeline`
 **Purpose:** Multi-source time-proximity correlation engine. Joins N artifact streams within a configurable window.
-**Reference:** DuckDB for in-process analytics + correlation rule pack (`dart_corr/correlation-rules.yaml`)
+**Reference:** DuckDB for in-process analytics + correlation rule pack (`dfir_corr/correlation-rules.yaml`)
 
 ---
 
 ## What is **not** on the surface
 
-To make the boundary explicit, here are functions a general-purpose agent might want, that **do not exist** on the Agentic-DART surface:
+To make the boundary explicit, here are functions a general-purpose agent might want, that **do not exist** on the Agentic-DFIR surface:
 
 | Forbidden function | Why excluded |
 |---|---|
@@ -393,12 +393,12 @@ The forbidden set is asserted as a test (`tests/test_mcp_bypass.py::test_destruc
 
 ## Operator notes
 
-- All functions accept paths **relative to** `DART_EVIDENCE_ROOT`. Absolute paths or `..` traversal are rejected by `_safe_resolve`.
+- All functions accept paths **relative to** `DFIR_EVIDENCE_ROOT`. Absolute paths or `..` traversal are rejected by `_safe_resolve`.
 - Output is JSON-serializable. Cursors / pagination via `cursor` + `limit` arguments where the underlying artifact can be huge.
 - Every successful call appends an entry to `audit/<case>.jsonl` with SHA-256 chaining (see [Architecture deep dive](Architecture-deep-dive)).
 - Functions that hit a missing artifact return `{"error": "file_not_found", "hint": "..."}` instead of raising — this lets the agent revise its hypothesis rather than crash.
 
-For extending the surface, see [`CONTRIBUTING.md`](https://github.com/Juwon1405/agentic-dart/blob/main/CONTRIBUTING.md). New functions must be (1) typed (Pydantic / JSON schema), (2) read-only (`_safe_resolve` for any path arg), (3) covered by a bypass test, and (4) referenced to a published source.
+For extending the surface, see [`CONTRIBUTING.md`](https://github.com/Juwon1405/agentic-dfir/blob/main/CONTRIBUTING.md). New functions must be (1) typed (Pydantic / JSON schema), (2) read-only (`_safe_resolve` for any path arg), (3) covered by a bypass test, and (4) referenced to a published source.
 
 ---
 

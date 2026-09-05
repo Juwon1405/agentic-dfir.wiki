@@ -1,4 +1,4 @@
-# The Memex Bet — why Agentic-DART encodes reasoning, not transcripts
+# The Memex Bet — why Agentic-DFIR encodes reasoning, not transcripts
 
 > *"There may be millions of fine thoughts, and the records of experience on which they are based, all encased within stone walls of acceptable architectural form; but if the scholar can get at only one a week by diligent search, his syntheses are not likely to keep up with the current scene."*
 >
@@ -46,21 +46,21 @@ The DFIR profession has been carrying this exact Memex problem for thirty years.
 
 ---
 
-## Agentic-DART is the same bet, applied to DFIR
+## Agentic-DFIR is the same bet, applied to DFIR
 
 We took Karpathy's framing and asked: *what if the durable, compounding artifact for DFIR is the senior-analyst loop itself?*
 
-| Karpathy's LLM Wiki | Agentic-DART |
+| Karpathy's LLM Wiki | Agentic-DFIR |
 |---|---|
 | Raw sources (immutable) | Forensic evidence (read-only mount) |
-| Wiki (LLM-maintained markdown) | [Playbook v3](dart-playbook) (multi-section YAML methodology — default; v2 retained as baseline) |
-| Schema (CLAUDE.md / AGENTS.md) | [MCP surface](dart-mcp) (the typed forensic function surface) + [audit chain](dart-audit) |
+| Wiki (LLM-maintained markdown) | [Playbook v3](dfir-playbook) (multi-section YAML methodology — default; v2 retained as baseline) |
+| Schema (CLAUDE.md / AGENTS.md) | [MCP surface](dfir-mcp) (the typed forensic function surface) + [audit chain](dfir-audit) |
 | LLM does maintenance | Agent runs every case, audit-traced |
 | Every claim cites a source | Every finding cites an `audit_id` |
-| Contradictions flagged | `dart-corr` — `UNRESOLVED` blocks emission |
+| Contradictions flagged | `dfir-corr` — `UNRESOLVED` blocks emission |
 | Wiki compounds over time | Each case adds to the playbook's case classes |
 
-The architectural-first principle goes one step further than Karpathy's pattern: in DFIR, *we cannot trust the maintainer*. An LLM acting as a wiki editor in a research vault has limited blast radius. An LLM acting as a forensic analyst with shell access has unlimited blast radius. So we removed the shell. The the typed MCP surface (native pure-Python + SIFT Workstation adapters) are not a guideline — they are the entire universe the agent inhabits.
+The architectural-first principle goes one step further than Karpathy's pattern: in DFIR, *we cannot trust the maintainer*. An LLM acting as a wiki editor in a research vault has limited blast radius. An LLM acting as a forensic analyst with shell access has unlimited blast radius. So we removed the shell. The typed MCP surface (native pure-Python + SIFT Workstation adapters) is not a guideline — it is the entire universe the agent inhabits.
 
 ---
 
@@ -70,7 +70,7 @@ The architectural-first principle goes one step further than Karpathy's pattern:
 >
 > Encode it once, as architecture. Let it run on every case. Let it self-correct against contradictions. Let every claim cite the audit ID of the call that produced it.
 
-If we are right, this is not just a SANS hackathon submission. This is what every DFIR team will look like in five years — a small number of senior analysts curating the playbook, a fleet of audit-chained agents running it, and a maintenance loop that compounds rather than decays.
+If we are right, this is what every DFIR team will look like in five years — a small number of senior analysts curating the playbook, a fleet of audit-chained agents running it, and a maintenance loop that compounds rather than decays.
 
 If we are wrong, the architecture is still safer than the alternative. The agent cannot run `rm -rf` on evidence. That alone is worth shipping.
 
@@ -93,4 +93,4 @@ If we are wrong, the architecture is still safer than the alternative. The agent
 - [Architecture deep dive](Architecture-deep-dive)
 - [Architecture: first vs prompt-first](Architecture-first-vs-prompt-first)
 - [Threat model](Threat-model)
-- [dart-playbook](dart-playbook) — the senior-analyst methodology in YAML
+- [dfir-playbook](dfir-playbook) — the senior-analyst methodology in YAML

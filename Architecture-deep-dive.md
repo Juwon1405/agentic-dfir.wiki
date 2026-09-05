@@ -1,6 +1,6 @@
 # Architecture deep dive
 
-The README explains *what* Agentic-DART does. This page explains *why*
+The README explains *what* Agentic-DFIR does. This page explains *why*
 the architecture is shaped the way it is, and what was deliberately
 **not** built.
 
@@ -26,7 +26,7 @@ artifact" — has to be re-asserted in language. Language is leaky.
 A jailbreak, an unusual context, or a long enough conversation can
 erode every prompt-based guardrail.
 
-Agentic-DART inverts this:
+Agentic-DFIR inverts this:
 
 ```
 (prompt + context) → typed_tool_call(args) → typed_result
@@ -68,22 +68,22 @@ matter how smart the loop is if the surface leaks.
 └────────────────────────────┬────────────────────────────────────┘
                              │
 ┌────────────────────────────▼────────────────────────────────────┐
-│           dart-agent     (senior-analyst loop wrapper)          │
-│           dart-playbook  (YAML sequencing rules)                │
+│           dfir-agent     (senior-analyst loop wrapper)          │
+│           dfir-playbook  (YAML sequencing rules)                │
 └────────────────────────────┬────────────────────────────────────┘
                              │  (typed MCP calls only)
 ┌────────────────────────────▼────────────────────────────────────┐
 │           ▼  READ-ONLY BOUNDARY (architectural)  ▼              │
 │                                                                 │
-│           dart-mcp     the typed forensic function surface (native + SIFT adapters)             │
+│           dfir-mcp     the typed forensic function surface (native + SIFT adapters)             │
 │                         · schema-validated input                │
 │                         · cursor-paginated output               │
 │                         · no destructive verb exists            │
 │                                                                 │
-│           dart-corr     DuckDB cross-artifact correlation       │
+│           dfir-corr     DuckDB cross-artifact correlation       │
 │                         · flags contradictions as UNRESOLVED    │
 │                                                                 │
-│           dart-audit    SHA-256 chained JSONL                   │
+│           dfir-audit    SHA-256 chained JSONL                   │
 │                         · side-tapped from every MCP call       │
 │                         · replayable, tamper-evident            │
 │                                                                 │
@@ -95,22 +95,22 @@ Each package owns exactly one responsibility:
 
 | Package | Owns | Forbidden |
 |---|---|---|
-| `dart_audit` | Append-only, chained log of every tool call | Reading evidence directly |
-| `dart_mcp` | The set of tools the agent can call | Side-effects outside the evidence tree |
-| `dart_agent` | The reasoning loop | Calling tools that aren't on the MCP surface |
-| `dart_corr` | Cross-artifact correlation, contradiction detection | Making claims (only surfaces them) |
-| `dart_playbook` | Sequencing rules, analyst heuristics | Imperative code |
+| `dfir_audit` | Append-only, chained log of every tool call | Reading evidence directly |
+| `dfir_mcp` | The set of tools the agent can call | Side-effects outside the evidence tree |
+| `dfir_agent` | The reasoning loop | Calling tools that aren't on the MCP surface |
+| `dfir_corr` | Cross-artifact correlation, contradiction detection | Making claims (only surfaces them) |
+| `dfir_playbook` | Sequencing rules, analyst heuristics | Imperative code |
 
 ---
 
 ## Why DuckDB
 
-`dart-corr` is the boring part of the project, and it is the part that
+`dfir-corr` is the boring part of the project, and it is the part that
 makes the rest work.
 
 LLMs are excellent at narrative reasoning and bad at *set algebra at
 scale*. Joining a 5-million-row MFT timeline against a 200-thousand-row
-process list under deadline pressure is set algebra. We push that work
+process list under time pressure is set algebra. We push that work
 to DuckDB and let the agent do what it's good at: interpreting the
 join result.
 
@@ -122,7 +122,7 @@ Specifically:
 - Joins of millions of rows finish in seconds on a SIFT VM
 - Window functions for time-proximity joins are first-class
 
-The agent never writes SQL. `dart-corr` exposes a small typed surface
+The agent never writes SQL. `dfir-corr` exposes a small typed surface
 (`correlate_events`, `correlate_timeline`) and the agent calls those.
 
 ---
@@ -144,7 +144,7 @@ entry's hash includes the previous entry's hash — gives you (2) and
 (3) for free. Tampering with any entry breaks the chain at that point
 and every subsequent point.
 
-Implementation: `dart_audit/src/dart_audit/__init__.py`. ~150 lines.
+Implementation: `dfir_audit/src/dfir_audit/__init__.py`. ~150 lines.
 The simplicity is the feature; this is not the place to be clever.
 
 ---
@@ -173,7 +173,7 @@ tree even if asked. Evidence is fixture, not workspace.
 The agent does not quarantine, terminate, or block anything. It
 *reports*. Phase 3 of the roadmap (agentic SOC) will introduce
 *supervised* response, but it will be a separate package
-(`dart_responder`) with its own boundary, not a flag on `dart-agent`.
+(`dfir_responder`) with its own boundary, not a flag on `dfir-agent`.
 
 ### No memory across cases
 
@@ -186,9 +186,11 @@ single audit log alone.
 
 The system prompt does say things like "always cite the audit_id of
 the supporting MCP call". But none of those instructions are *load-
-bearing*. If the model ignores them, the serializer in `dart_agent`
-refuses to emit a finding without an audit_id. Every prompt-level
-"rule" has an architectural enforcer downstream.
+bearing*. Whatever the model writes, every finding `dfir_agent` emits
+carries the audit_ids of the MCP calls that produced it, and
+`python3 -m dfir_audit trace` walks each one back to the underlying
+artifact read. Every prompt-level "rule" has a mechanical counterpart
+downstream.
 
 ---
 
@@ -197,10 +199,10 @@ refuses to emit a finding without an audit_id. Every prompt-level
 If you want to add something:
 
 - **A new typed forensic function**: yes, this is the easy path.
-  Read [`CONTRIBUTING.md`](https://github.com/Juwon1405/agentic-dart/blob/main/CONTRIBUTING.md)
+  Read [`CONTRIBUTING.md`](https://github.com/Juwon1405/agentic-dfir/blob/main/CONTRIBUTING.md)
   and add a Pydantic schema, a `_safe_resolve` call, and a bypass test.
 - **A new playbook YAML**: yes, no Python change required.
-- **A new correlation pattern in `dart-corr`**: yes, but the new
+- **A new correlation pattern in `dfir-corr`**: yes, but the new
   pattern must surface contradictions as `UNRESOLVED`, not "decide".
 - **A way for the agent to write back to evidence**: no, ever.
 - **A general-purpose tool ("query_anything")**: no. If you find
@@ -211,6 +213,6 @@ If you want to add something:
 
 ## Further reading
 
-- [`docs/architecture.md`](https://github.com/Juwon1405/agentic-dart/blob/main/docs/architecture.md) — the same content in repo form, with the architecture diagram inline
-- [`docs/case-pth-timestomp.md`](https://github.com/Juwon1405/agentic-dart/blob/main/docs/case-pth-timestomp.md) — a worked example showing the loop and the contradiction handling
+- [`docs/architecture.md`](https://github.com/Juwon1405/agentic-dfir/blob/main/docs/architecture.md) — the same content in repo form, with the architecture diagram inline
+- [`docs/case-pth-timestomp.md`](https://github.com/Juwon1405/agentic-dfir/blob/main/docs/case-pth-timestomp.md) — a worked example showing the loop and the contradiction handling
 - [Threat model](Threat-model) — what the architecture defends against, and what it does not

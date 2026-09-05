@@ -1,6 +1,6 @@
 # Writing case studies
 
-How to add a new bundled case study to Agentic-DART. Case studies are the most useful contribution after typed forensic functions — they extend coverage to new attack patterns and validate the architecture against new ground truth.
+How to add a new bundled case study to Agentic-DFIR. Case studies are the most useful contribution after typed forensic functions — they extend coverage to new attack patterns and validate the architecture against new ground truth.
 
 ---
 
@@ -10,7 +10,7 @@ How to add a new bundled case study to Agentic-DART. Case studies are the most u
 |---|---|
 | **Mechanically verifiable ground truth** | Every claim the agent makes must be checkable against artifacts. No "the analyst's intuition says X". |
 | **Cross-artifact correlation required** | Single-artifact cases can be solved by string match. Real DFIR is correlation. |
-| **At least one designed contradiction** | This exercises [dart-corr](dart-corr). If everything aligns, the case is too easy. |
+| **At least one designed contradiction** | This exercises [dfir-corr](dfir-corr). If everything aligns, the case is too easy. |
 | **Self-contained** | Bundled in the repo, no external downloads, bundled evidence under 50MB. |
 | **Reproducible exactly** | Same inputs → same MITRE chain (timestamps will differ; chain structure won't). |
 
@@ -88,8 +88,8 @@ Each finding **must** be supported by an artifact in your `evidence/` directory.
 ### 4. Run the agent
 
 ```bash
-export DART_EVIDENCE_ROOT="$PWD/examples/case-studies/case-NN-<name>/evidence"
-python3 -m dart_agent --case <case-id> --out ./out/<case-id> --max-iterations 25
+export DFIR_EVIDENCE_ROOT="$PWD/examples/case-studies/case-NN-<name>/evidence"
+python3 -m dfir_agent --case <case-id> --out ./out/<case-id> --max-iterations 25
 ```
 
 Compare the agent's output to `truth.json`:
@@ -137,7 +137,7 @@ Things we will *not* accept:
 |---|---|
 | Findings that require subjective judgment | Ground truth must be mechanical |
 | Cases solvable by single function call | No architectural value |
-| Cases with no contradictions | Doesn't exercise [dart-corr](dart-corr) |
+| Cases with no contradictions | Doesn't exercise [dfir-corr](dfir-corr) |
 | Evidence pulled from a customer / production env | Even with anonymization, risk is too high. Synthetic only, or public-corpus only. |
 | Cases that require new destructive verbs to solve | The architecture says no. Ever. |
 | Cases that rely on prompt instructions | Use playbook YAML or new typed functions. Not prompts. |
@@ -150,7 +150,7 @@ PRs adding case studies go through:
 
 1. **Schema check** — `truth.json` validates against the schema in `examples/case-studies/SCHEMA.md`.
 2. **Reproducibility check** — CI re-runs the case, asserts the documented findings count is reached, asserts the audit chain verifies.
-3. **Architecture check** — no new prompt-based guardrails introduced; any new functions go through the standard surface-extension review (see [CONTRIBUTING.md](https://github.com/Juwon1405/agentic-dart/blob/main/CONTRIBUTING.md)).
+3. **Architecture check** — no new prompt-based guardrails introduced; any new functions go through the standard surface-extension review (see [CONTRIBUTING.md](https://github.com/Juwon1405/agentic-dfir/blob/main/CONTRIBUTING.md)).
 4. **Wiki page accompanying** — case-study wiki page must be in the same PR.
 
 Typical review turnaround: 3-7 days.
@@ -161,4 +161,4 @@ Typical review turnaround: 3-7 days.
 
 - [Architecture deep dive](Architecture-deep-dive)
 - [Accuracy](Accuracy) — how case-study accuracy gets measured
-- [`CONTRIBUTING.md`](https://github.com/Juwon1405/agentic-dart/blob/main/CONTRIBUTING.md)
+- [`CONTRIBUTING.md`](https://github.com/Juwon1405/agentic-dfir/blob/main/CONTRIBUTING.md)

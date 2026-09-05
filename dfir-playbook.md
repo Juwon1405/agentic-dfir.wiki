@@ -1,4 +1,4 @@
-# dart-playbook · Sequencing rules in YAML
+# dfir-playbook · Sequencing rules in YAML
 
 The agent's playbook. A YAML file that encodes "what should a senior analyst look at next, given the current state of the case?" — without writing imperative Python.
 
@@ -28,7 +28,7 @@ A Python playbook would couple the rules to the agent's release cycle. A YAML pl
 
 v3 is the **industrialization release**. v2 encoded a senior analyst's *reasoning*. v3 encodes a *mature SOC's operating model* around that reasoning **as YAML data** so it's inspectable, forkable, and citable.
 
-> **Honest framing.** The four framework blocks below ship in v3 as **structured YAML data**. They define the contract a mature-SOC implementation should satisfy. The **runtime activation** of these contracts in `dart_agent` and `dart_corr` is intentionally a post-SANS work item (tracked in [issue #44](https://github.com/Juwon1405/agentic-dart/issues/44)) — activating any of them at runtime would shift the baseline measured by `scripts/measure_accuracy.py` mid-window. v2's runtime path (10-phase sequence + next_call_decisions + contradiction_triggers + stop_conditions) is what the agent actually executes today, and it remains intact in v3.
+> **Honest framing.** The four framework blocks below ship in v3 as **structured YAML data**. They define the contract a mature-SOC implementation should satisfy. The **runtime activation** of these contracts in `dfir_agent` and `dfir_corr` is deferred (tracked in [issue #44](https://github.com/Juwon1405/agentic-dfir/issues/44)) — activating any of them at runtime would shift the baseline measured by `scripts/measure_accuracy.py`. v2's runtime path (10-phase sequence + next_call_decisions + contradiction_triggers + stop_conditions) is what the agent actually executes today, and it remains intact in v3.
 
 ### Four new framework blocks layered on top of v2
 
@@ -37,7 +37,7 @@ v3 is the **industrialization release**. v2 encoded a senior analyst's *reasonin
 
 Encoded as `ads_template` in the v3 YAML. Defines a 9-section documentation contract for every detection: **goal**, **categorization** (MITRE ATT&CK), **strategy abstract**, **technical context**, **blind spots & assumptions**, **false positives**, **validation** (Atomic Red Team test ID), **priority**, **response** (SOAR runbook ref).
 
-Lint modes documented: `permissive` → `warn` → `strict`. The lint pass that enforces the contract on each finding is post-SANS.
+Lint modes documented: `permissive` → `warn` → `strict`. The lint pass that enforces the contract on each finding is deferred.
 
 #### 2. MaGMa Use Case Framework
 FI-ISAC NL · [Rob van Os (SOC-CMM author)](https://www.soc-cmm.com/) · [full paper](https://www.betaalvereniging.nl/wp-content/uploads/FI-ISAC-Use-Case-Framework-Full-Documentation.pdf)
@@ -50,7 +50,7 @@ Encoded as `magma_ucf` in the v3 YAML. Three-tier traceability:
 **CMMI 5-level maturity scale** documented:
 1. Initial (ad-hoc) → 2. Managed (documented) → 3. Defined (ADS-templated) → 4. Quantitatively Managed (FP/TP measured) → 5. Optimizing (TI feedback loop active)
 
-v3 yaml self-declares **L3 Defined** as the current state. Per-run runtime CMMI scoring is post-SANS work.
+v3 yaml self-declares **L3 Defined** as the current state. Per-run runtime CMMI scoring is deferred.
 
 #### 3. TaHiTI Threat Hunt Cycle
 [Rob van Os et al.](https://www.first.org/events/colloquia/amsterdam2019/program)
@@ -60,7 +60,7 @@ Encoded as `hunt_cycle` in the v3 YAML, with the designed trigger condition `con
 - **H2 Hunt** — execute targeted MCP calls, pivot through Pyramid of Pain
 - **H3 Finalize** — emit findings + new ADS, OR document negative result, OR hand off
 
-Runtime entry into hunt mode from the agent loop on plateau detection is post-SANS work — the data scaffold is what defines what a TaHiTI-aware run *would* look like.
+Runtime entry into hunt mode from the agent loop on plateau detection is deferred — the data scaffold is what defines what a TaHiTI-aware run *would* look like.
 
 #### 4. Bianco Hunting Maturity Model
 [David Bianco · sans.org](https://www.sans.org/tools/hunting-maturity-model)
@@ -72,7 +72,7 @@ Encoded as `hunting_maturity_model` in the v3 YAML. Five levels documented with 
 - **HMM3** Innovative — analyst-formed hypotheses ⭐ **v3 yaml self-declares**
 - **HMM4** Leading — automated hypothesis generation (Phase 2 target)
 
-Per-run runtime self-classification by the agent is post-SANS work. The v3 yaml's `agentic_dart_self_classification: HMM3_innovative` declares the framework's intended target level.
+Per-run runtime self-classification by the agent is deferred. The v3 yaml's `agentic_dfir_self_classification: HMM3_innovative` declares the framework's intended target level.
 
 ### Reference corpus
 
@@ -85,7 +85,7 @@ Per-run runtime self-classification by the agent is post-SANS work. The v3 yaml'
 - **vendor_research** (10, +2 vs v2: Roberto Rodriguez OTRF, Zach Mathis Yamato Security Tokyo*)
 - **standards** (5, carried from v2) — NIST SP 800-61/86/150, ISO 27035, ENISA IH
 
-> *Yamato Security is an independent Tokyo-based DFIR group; Agentic-DART has no affiliation or partnership with them. Their tools are cited as external community references and field-calibration prior art only — no code or rules are imported.*
+> *Yamato Security is an independent Tokyo-based DFIR group; Agentic-DFIR has no affiliation or partnership with them. Their tools are cited as external community references and field-calibration prior art only — no code or rules are imported.*
 
 ---
 
@@ -138,14 +138,14 @@ P5  Kill-chain assembly              >=3 tactics, monotonic timestamps, audit_id
 P6  Contradiction handling           UNRESOLVED -> revise (architecturally enforced)
 P7  Attribution / Diamond Model      adversary / capability / infrastructure / victim
 P8  Recovery-denial check            identity / virtualization / backup
-P9  Finding emission                 audit_id citation enforced by serializer
+P9  Finding emission                 every finding cites its audit_ids
 ```
 
 Each phase has:
 
 - **`rationale`** — why this order. Cited to source.
 - **`pyramid_layer`** — where it sits in Bianco's Pyramid (foundation / middle / top / orientation / deliverable)
-- **`mcp_calls`** — which `dart-mcp` functions to invoke
+- **`mcp_calls`** — which `dfir-mcp` functions to invoke
 - **`anti_patterns`** — what naive analysts do wrong
 - **`senior_analyst_heuristic`** — what experienced analysts actually do
 - **`exit_criteria`** — when the phase is closed
@@ -189,7 +189,7 @@ magma_ucf:                         # FI-ISAC NL three-tier UCF
   l1_business_drivers: [...]
   l2_attack_patterns: [...]
   l3_detection_coverage: [...]
-  uc_id_format: "UC-DART-NNNN"
+  uc_id_format: "UC-DFIR-NNNN"
   cmmi_levels: 5
 
 hunt_cycle:                        # TaHiTI H1 / H2 / H3
@@ -199,7 +199,7 @@ hunt_cycle:                        # TaHiTI H1 / H2 / H3
 hunting_maturity_model:            # Bianco HMM 0-4, operationalized
   levels: [HMM0_initial, HMM1_minimal, HMM2_procedural,
            HMM3_innovative, HMM4_leading]
-  agentic_dart_self_classification: HMM3_innovative
+  agentic_dfir_self_classification: HMM3_innovative
 
 # === v2 carry-over (unchanged) ===
 
@@ -269,13 +269,13 @@ The agent reads the playbook at startup. Each iteration, it:
 
 1. Determines the current phase based on what's been done
 2. Reads `next_call_decisions` to pick the next MCP call
-3. Invokes the call through `dart-mcp` (which is bounded by the architectural-first surface)
-4. Logs result to the audit chain (`dart-audit`)
-5. Runs `dart-corr` to surface contradictions
+3. Invokes the call through `dfir-mcp` (which is bounded by the architectural-first surface)
+4. Logs result to the audit chain (`dfir-audit`)
+5. Runs `dfir-corr` to surface contradictions
 6. If a contradiction matches a `contradiction_trigger`, the hypothesis is mandatorily revised
 7. Checks `stop_conditions` to decide whether to emit findings
 
-In **deterministic mode** the agent follows this YAML literally. In **live mode** Claude can deviate, but every call still goes through the typed `dart-mcp` surface, and the contradiction triggers + stop conditions still apply.
+In **deterministic mode** the agent follows this YAML literally. In **live mode** Claude can deviate, but every call still goes through the typed `dfir-mcp` surface, and the contradiction triggers + stop conditions still apply.
 
 ---
 
@@ -295,7 +295,7 @@ The agent will follow your sequencing while the architectural guarantees (read-o
 ## Files
 
 ```
-dart_playbook/
+dfir_playbook/
 ├── README.md
 ├── senior-analyst-v1.yaml      # 133 lines, 4 phases (legacy; v0.5.2 fixed memory-fn refs)
 ├── senior-analyst-v2.yaml      # 845 lines, 10 phases (methodology baseline; retained for reproducibility)
@@ -313,14 +313,14 @@ dart_playbook/
 3. **Contradictions are gold.** When two artifacts disagree, that's the most valuable signal in the case. Smoothing it over is malpractice.
 4. **Recovery-denial check is mandatory** for any modern ransomware case (M-Trends 2026 #1 trend). Endpoint encryption is the diversion, not the impact.
 5. **Attribution is multi-vector.** Diamond Model with 4 corners or no attribution claim. Single-IOC attribution is what gets analysts fired.
-6. **Findings cite audit_ids.** Always. The serializer refuses anything else — that's not a guideline, that's architecture.
+6. **Findings cite audit_ids.** Always. Every finding carries the audit_ids of the MCP calls that produced it, and `dfir-audit trace` walks them back to the evidence — that's not a guideline, that's architecture.
 
 ---
 
 ## See also
 
-- [dart-agent](dart-agent) — how the playbook gets executed
+- [dfir-agent](dfir-agent) — how the playbook gets executed
 - [Architecture deep dive](Architecture-deep-dive)
 - [Case-PtH-Timestomp](Case-PtH-Timestomp) — worked example showing the 10 phases in action
-- [`dart_playbook/senior-analyst-v3.yaml`](https://github.com/Juwon1405/agentic-dart/blob/main/dart_playbook/senior-analyst-v3.yaml) — the actual file (default)
-- [`dart_playbook/senior-analyst-v2.yaml`](https://github.com/Juwon1405/agentic-dart/blob/main/dart_playbook/senior-analyst-v2.yaml) — methodology baseline (retained)
+- [`dfir_playbook/senior-analyst-v3.yaml`](https://github.com/Juwon1405/agentic-dfir/blob/main/dfir_playbook/senior-analyst-v3.yaml) — the actual file (default)
+- [`dfir_playbook/senior-analyst-v2.yaml`](https://github.com/Juwon1405/agentic-dfir/blob/main/dfir_playbook/senior-analyst-v2.yaml) — methodology baseline (retained)

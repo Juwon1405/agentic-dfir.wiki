@@ -1,4 +1,4 @@
-# dart-audit · SHA-256 chained audit log
+# dfir-audit · SHA-256 chained audit log
 
 Append-only, tamper-evident JSONL log. Records every MCP call (inputs, outputs, audit_id, timestamp, hash chain) so a human reviewer can replay the agent's reasoning end-to-end.
 
@@ -19,7 +19,7 @@ A simple append-only log gives you (1). A SHA-256 chain — where each entry's h
 ## API
 
 ```python
-from dart_audit import AuditLogger
+from dfir_audit import AuditLogger
 
 logger = AuditLogger("audit/CASE-001.jsonl", run_id="run-abc")
 logger.log(
@@ -55,7 +55,7 @@ Output is referenced by SHA-256 digest only (the `output_digest` field) — the 
 ## Verifying the chain
 
 ```bash
-python3 -m dart_audit verify audit/CASE-001.jsonl
+python3 -m dfir_audit verify audit/CASE-001.jsonl
 ```
 
 Output (clean chain):
@@ -78,7 +78,7 @@ The verifier walks the chain forward, re-hashes each entry from raw fields, and 
 When the agent emits a finding like `F-013`, the report cites the audit_id of the supporting MCP call. To trace:
 
 ```bash
-python3 -m dart_audit trace audit/CASE-001.jsonl F-013
+python3 -m dfir_audit trace audit/CASE-001.jsonl F-013
 ```
 
 Walks the chain, finds the entry where `F-013` was produced, and prints the chain of MCP calls that led to it (input → call → output digest → previous related call → ...). Up to the original artifact read.
@@ -98,7 +98,7 @@ The audit chain is a *transcript integrity* tool, not a *reasoning correctness* 
 ## Files
 
 ```
-dart_audit/src/dart_audit/
+dfir_audit/src/dfir_audit/
 ├── __init__.py        # AuditLogger, AuditEntry classes (~150 lines)
 └── __main__.py        # CLI: verify, trace
 ```
@@ -109,4 +109,4 @@ dart_audit/src/dart_audit/
 
 - [Architecture deep dive](Architecture-deep-dive#why-sha-256-chained-audit) — why chained, why SHA-256
 - [Threat model](Threat-model)
-- [`tests/test_audit_chain.py`](https://github.com/Juwon1405/agentic-dart/blob/main/tests/test_audit_chain.py) — integrity tests
+- [`tests/test_audit_chain.py`](https://github.com/Juwon1405/agentic-dfir/blob/main/tests/test_audit_chain.py) — integrity tests

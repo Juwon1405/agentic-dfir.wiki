@@ -1,4 +1,4 @@
-### Agentic-DART
+### Agentic-DFIR
 
 - [**Home**](Home)
 
@@ -11,11 +11,11 @@
 - [Glossary](Glossary)
 
 ### The 5 packages
-- [dart-mcp](dart-mcp) — typed surface (native + SIFT adapters)
-- [dart-agent](dart-agent) — senior-analyst loop
-- [dart-corr](dart-corr) — cross-artifact correlation
-- [dart-audit](dart-audit) — SHA-256 chained log
-- [dart-playbook](dart-playbook) — senior-analyst sequencing rules (v3 default)
+- [dfir-mcp](dfir-mcp) — typed surface (native + SIFT adapters)
+- [dfir-agent](dfir-agent) — senior-analyst loop
+- [dfir-corr](dfir-corr) — cross-artifact correlation
+- [dfir-audit](dfir-audit) — SHA-256 chained log
+- [dfir-playbook](dfir-playbook) — senior-analyst sequencing rules (v3 default)
 
 ### Reference
 - [**MCP function catalog**](MCP-function-catalog) &nbsp;<sub>(native + SIFT adapters)</sub>
@@ -34,8 +34,8 @@
 
 ### Project
 - [Accuracy report](Accuracy)
-- [Roadmap](Roadmap) ⭐ &nbsp;<sub>Phase 1 ~95% complete</sub>
-  - [**Phase 1 — Agentic DFIR**](Phase-1) ⭐ &nbsp;<sub>dedicated page · SANS submission</sub>
+- [Roadmap](Roadmap) ⭐
+  - [**Phase 1 — Agentic DFIR**](Phase-1) ⭐ &nbsp;<sub>dedicated page</sub>
   - [Phase 2 — Detection engineering](Roadmap#phase-2--agentic-detection-engineering-q3-2026)
     - [The self-learning loop](Self-learning-loop) ⭐ &nbsp;<sub>design note</sub>
   - [Phase 3 — Agentic SOC](Roadmap#phase-3--agentic-soc-q1-2027)
@@ -45,6 +45,5 @@
 
 ### Project links
 
-- [Repository](https://github.com/Juwon1405/agentic-dart)
-- [Issues](https://github.com/Juwon1405/agentic-dart/issues)
-- [Devpost submission](https://findevil.devpost.com/)
+- [Repository](https://github.com/Juwon1405/agentic-dfir)
+- [Issues](https://github.com/Juwon1405/agentic-dfir/issues)

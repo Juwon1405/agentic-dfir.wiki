@@ -1,9 +1,9 @@
 # Operator guide
 
-This page is for the DFIR engineer who wants to run dart-agent on a
-real case folder, not the hackathon demo. If you just want to see the
+This page is for the DFIR engineer who wants to run dfir-agent on a
+real case folder, not the bundled demo. If you just want to see the
 agent work, the README's
-[Quick start](https://github.com/Juwon1405/agentic-dart#quick-start--prove-it-works-in-30-seconds)
+[Quick start](https://github.com/Juwon1405/agentic-dfir#quick-start)
 is faster.
 
 ---
@@ -25,13 +25,13 @@ demo path. Live mode requires `ANTHROPIC_API_KEY` environment variable.
 ## One-time setup
 
 ```bash
-git clone https://github.com/Juwon1405/agentic-dart.git
-cd agentic-dart
+git clone https://github.com/Juwon1405/agentic-dfir.git
+cd agentic-dfir
 bash scripts/install.sh
 ```
 
-`install.sh` installs `dart_audit`, `dart_mcp`, `dart_corr`, and
-`dart_agent` in editable mode into the current interpreter — it does not
+`install.sh` installs `dfir_audit`, `dfir_mcp`, `dfir_corr`, and
+`dfir_agent` in editable mode into the current interpreter — it does not
 create or require a virtualenv. If you want isolation on a shared SIFT VM
 (optional), activate one first and run the installer from it:
 
@@ -44,15 +44,15 @@ bash scripts/install.sh          # installs into the activated venv
 Verify the install:
 
 ```bash
-python3 -c "from dart_mcp import list_tools; print(len(list_tools()))"
+python3 -c "from dfir_mcp import list_tools; print(len(list_tools()))"
 # Should print: 72
 ```
 
 Run the test suite:
 
 ```bash
-export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src:$PWD/dart_corr/src"
-python3 -m pytest tests/ dart_corr/tests/
+export PYTHONPATH="$PWD/dfir_audit/src:$PWD/dfir_mcp/src:$PWD/dfir_agent/src:$PWD/dfir_corr/src"
+python3 -m pytest tests/ dfir_corr/tests/
 ```
 
 ---
@@ -67,7 +67,7 @@ trusts the OS-level mount to enforce read-only.
 ```bash
 sudo mkdir -p /mnt/case-evidence
 sudo mount -o ro,loop /path/to/case.dd /mnt/case-evidence
-export DART_EVIDENCE_ROOT=/mnt/case-evidence
+export DFIR_EVIDENCE_ROOT=/mnt/case-evidence
 ```
 
 ### From an extracted directory
@@ -75,7 +75,7 @@ export DART_EVIDENCE_ROOT=/mnt/case-evidence
 ```bash
 sudo mkdir -p /mnt/case-evidence
 sudo mount --bind -o ro /path/to/extracted /mnt/case-evidence
-export DART_EVIDENCE_ROOT=/mnt/case-evidence
+export DFIR_EVIDENCE_ROOT=/mnt/case-evidence
 ```
 
 ### From an artifact-collector ZIP
@@ -104,9 +104,9 @@ architectural guarantee does not hold for this run.
 
 ```bash
 # Evidence root is set via env var (not a CLI flag)
-export DART_EVIDENCE_ROOT=/mnt/case-evidence
+export DFIR_EVIDENCE_ROOT=/mnt/case-evidence
 
-python3 -m dart_agent --case CASE-2026-001 \
+python3 -m dfir_agent --case CASE-2026-001 \
                      --out ./out/case-2026-001 \
                      --max-iterations 25
 ```
@@ -124,17 +124,17 @@ on the surface.
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
-claude mcp add agentic-dart -s user -- python3 -m dart_mcp.server_stdio
+claude mcp add agentic-dfir -s user -- python3 -m dfir_mcp.server_stdio
 ```
 
 Then in your Claude Code session:
 
 ```
-/mcp call agentic-dart get_amcache
-/mcp call agentic-dart parse_prefetch --target chrome.exe
+/mcp call agentic-dfir get_amcache
+/mcp call agentic-dfir parse_prefetch --target chrome.exe
 ```
 
-See [`docs/live-mode.md`](https://github.com/Juwon1405/agentic-dart/blob/main/docs/live-mode.md)
+See [`docs/live-mode.md`](https://github.com/Juwon1405/agentic-dfir/blob/main/docs/live-mode.md)
 for the full integration including how to run the agent loop on top
 of live MCP rather than the deterministic stub.
 
@@ -147,13 +147,13 @@ A completed run produces three artifacts:
 ```
 reports/<case>.md           Final hypothesis, MITRE chain, citations
 audit/<case>.jsonl          SHA-256 chained step-by-step trace
-dart-corr/<case>.duckdb     Correlation database for post-hoc queries
+dfir-corr/<case>.duckdb     Correlation database for post-hoc queries
 ```
 
 ### Verifying the audit chain
 
 ```bash
-python3 -m dart_audit verify audit/<case>.jsonl
+python3 -m dfir_audit verify audit/<case>.jsonl
 ```
 
 This re-hashes every entry and checks the chain. Tampering with any
@@ -163,7 +163,7 @@ verification.
 ### Tracing a finding back to evidence
 
 ```bash
-python3 -m dart_audit trace audit/<case>.jsonl F-013
+python3 -m dfir_audit trace audit/<case>.jsonl F-013
 ```
 
 `F-013` is the finding ID from `reports/<case>.md`. The trace command
@@ -175,7 +175,7 @@ artifact.
 
 ```python
 import duckdb
-con = duckdb.connect("dart-corr/<case>.duckdb")
+con = duckdb.connect("dfir-corr/<case>.duckdb")
 con.execute("SELECT * FROM unresolved_contradictions").fetchall()
 ```
 
@@ -189,11 +189,11 @@ verdict is sound.
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `ToolNotFound: 'parse_X'` | Function not registered (typo or `__init__` bug) | `python3 -c "from dart_mcp import list_tools; print([t['name'] for t in list_tools()])"` |
+| `ToolNotFound: 'parse_X'` | Function not registered (typo or `__init__` bug) | `python3 -c "from dfir_mcp import list_tools; print([t['name'] for t in list_tools()])"` |
 | `EvidenceRootEscape` exception | Path arg tried to leave the evidence tree | Check the offending tool call's input — likely a `..` or absolute path |
-| Audit chain verify fails | The audit log was edited (or written by a non-`dart_audit` writer) | Re-run; do not edit `audit.jsonl` by hand |
+| Audit chain verify fails | The audit log was edited (or written by a non-`dfir_audit` writer) | Re-run; do not edit `audit.jsonl` by hand |
 | Agent loops at max-iterations without convergence | Hypothesis is too underspecified for the typed tools | Increase `--max-iterations`, or add a more specific case header in the playbook |
-| `dart-corr` returns no contradictions on a known dirty case | Time-proximity threshold too tight | Tune `dart_corr/correlation-rules.yaml` |
+| `dfir-corr` returns no contradictions on a known dirty case | Time-proximity threshold too tight | Tune `dfir_corr/correlation-rules.yaml` |
 
 ---
 
@@ -205,7 +205,7 @@ verdict is sound.
 - Large MFT correlations (5M+ rows) finish in 3-6 seconds with DuckDB
   if the host has SSD. On HDD, count on 10x.
 - Memory overhead is dominated by parsed MFT in DataFrame form; ~600
-  MB for a 5M-row MFT. Free that immediately after `dart-corr` ingests
+  MB for a 5M-row MFT. Free that immediately after `dfir-corr` ingests
   it (`del df; gc.collect()`).
 
 ---
@@ -229,4 +229,4 @@ verdict is sound.
 
 - [Threat model](Threat-model)
 - [Architecture deep dive](Architecture-deep-dive)
-- [`docs/troubleshooting.md`](https://github.com/Juwon1405/agentic-dart/blob/main/docs/troubleshooting.md) — issues we've already seen and how we resolved them
+- [`docs/troubleshooting.md`](https://github.com/Juwon1405/agentic-dfir/blob/main/docs/troubleshooting.md) — issues we've already seen and how we resolved them

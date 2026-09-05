@@ -1,6 +1,6 @@
-# Running on the SANS SIFT Workstation
+# Running on the SIFT Workstation
 
-5-minute setup guide for getting `dart-agent` running on a SIFT VM.
+5-minute setup guide for getting `dfir-agent` running on a SIFT VM.
 
 ---
 
@@ -8,11 +8,11 @@
 
 SANS SIFT Workstation v22.04 is the de-facto open-source DFIR distribution, used by every SANS FOR-class student and most working analysts. It ships with:
 
-- The forensic toolchain Agentic-DART expects (Volatility, Plaso, Eric Zimmerman tools, hindsight)
+- The forensic toolchain Agentic-DFIR expects (Volatility, Plaso, Eric Zimmerman tools, hindsight)
 - Mounted-evidence conventions (`/mnt/case-evidence`, read-only by default)
 - Python 3.10+
 
-The hackathon submission is *primarily* validated on SIFT v22.04. Other Linux distros work; this is just the most reproducible path.
+The project is primarily validated on SIFT v22.04. Other Linux distros work; this is just the most reproducible path.
 
 ---
 
@@ -21,7 +21,7 @@ The hackathon submission is *primarily* validated on SIFT v22.04. Other Linux di
 If you don't have it, download it from https://www.sans.org/tools/sift-workstation/.
 It is a large VM image; VMware, VirtualBox, and Parallels images all work.
 
-Default user: `sansforensics` (SIFT) — we'll create / use `analyst` for Agentic-DART so the prompt matches the documentation:
+Default user: `sansforensics` (SIFT) — we'll create / use `analyst` for Agentic-DFIR so the prompt matches the documentation:
 
 ```bash
 sudo adduser analyst
@@ -33,7 +33,7 @@ su - analyst
 
 ---
 
-## Step 2 — Install Agentic-DART
+## Step 2 — Install Agentic-DFIR
 
 The installer installs into whatever Python environment is active (it never
 forces a private venv — activate one first if you want isolation) and also
@@ -43,8 +43,8 @@ On a SANS SIFT Workstation, `--full` additionally stages the SIFT toolchain
 
 ```bash
 cd ~
-git clone https://github.com/Juwon1405/agentic-dart.git
-cd agentic-dart
+git clone https://github.com/Juwon1405/agentic-dfir.git
+cd agentic-dfir
 bash scripts/install.sh --full      # drop --full for the lightweight install
 ```
 
@@ -77,8 +77,8 @@ python3 run_eval.py --case self-evaluation/case-01
 Offline-demo output ends with the architectural bypass proof:
 
 ```
-[dart-agent] audit chain: chain verified, tail=<sha256-prefix>...
-[demo] PASS — "ToolNotFound: 'execute_shell' is not exposed by dart-mcp"
+[dfir-agent] audit chain: chain verified, tail=<sha256-prefix>...
+[demo] PASS — "ToolNotFound: 'execute_shell' is not exposed by dfir-mcp"
 ```
 
 ---
@@ -86,8 +86,8 @@ Offline-demo output ends with the architectural bypass proof:
 ## Step 5 — Run the full test suite
 
 ```bash
-export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src:$PWD/dart_corr/src"
-python3 -m pytest tests/ dart_corr/tests/
+export PYTHONPATH="$PWD/dfir_audit/src:$PWD/dfir_mcp/src:$PWD/dfir_agent/src:$PWD/dfir_corr/src"
+python3 -m pytest tests/ dfir_corr/tests/
 ```
 
 ---
@@ -101,11 +101,11 @@ The incident host gets **nothing installed** — it runs the Velociraptor
 
 ```bash
 # A) from a Velociraptor collection ZIP shipped from the incident host
-python3 -m dart_collector_adapter --source zip \
+python3 -m dfir_collector_adapter --source zip \
     --input evidence.zip --output ./case-001/evidence_root --case-id case-001
 
 # B) or from a forensic disk image (dead-disk, processed here — not on the host)
-python3 -m dart_collector_adapter --source image \
+python3 -m dfir_collector_adapter --source image \
     --input /path/to/case.E01 --output ./case-001/evidence_root --case-id case-001
 
 # then analyse (real cases want more iterations than the bundled demos)
@@ -134,7 +134,7 @@ out/<tier>/<case-id>/<timestamp>/
 Verify the audit chain:
 
 ```bash
-python3 -m dart_audit verify out/self-evaluation/case-01/<timestamp>/audit.jsonl
+python3 -m dfir_audit verify out/self-evaluation/case-01/<timestamp>/audit.jsonl
 # -> chain verified: <entry-count> entries, tail=<sha256-prefix>...
 ```
 
@@ -144,7 +144,7 @@ python3 -m dart_audit verify out/self-evaluation/case-01/<timestamp>/audit.jsonl
 
 | Symptom | Fix |
 |---|---|
-| `ImportError: dart_mcp` | `export PYTHONPATH="$PWD/dart_audit/src:$PWD/dart_mcp/src:$PWD/dart_agent/src"` |
+| `ImportError: dfir_mcp` | `export PYTHONPATH="$PWD/dfir_audit/src:$PWD/dfir_mcp/src:$PWD/dfir_agent/src"` |
 | Slow MFT correlation | SIFT VMs default to 4 GB RAM. Bump to 8 GB for >2M-row MFTs. |
 | `EvidenceRootEscape` error | One of your tool args has a `..` or absolute path. Check the call inputs. |
 | Verify says `mismatch` | Audit log was edited. Re-run; never edit `audit.jsonl` by hand. |

@@ -1,6 +1,6 @@
-# dart-mcp — the typed surface
+# dfir-mcp — the typed surface
 
-`dart-mcp` is the security boundary of the project. Everything else is convenience.
+`dfir-mcp` is the security boundary of the project. Everything else is convenience.
 
 ## What it is
 
@@ -10,7 +10,7 @@ A custom MCP (Model Context Protocol) server, implemented in Python, that expose
 
 It is *not* a wrapper that translates LLM intent into shell commands. There is no `execute_shell`. There is no `query_evidence(sql)`. There is no escape hatch.
 
-## The the typed MCP surface
+## The typed MCP surface
 
 Grouped by category:
 
@@ -60,12 +60,12 @@ Grouped by category:
 - `detect_discovery()` — T1033/T1057/T1082/T1016/T1018/T1049/T1069/T1087/T1482
 
 ### Cross-artifact (2)
-- `correlate_events(hypothesis_id)` — delegate to dart-corr
+- `correlate_events(hypothesis_id)` — delegate to dfir-corr
 - `correlate_timeline(events)` — DuckDB join
 
 ## The schema
 
-Every function has a JSON schema declared in `dart_mcp/src/dart_mcp/__init__.py`. The schema is enforced at the MCP layer:
+Every function has a JSON schema declared in `dfir_mcp/src/dfir_mcp/__init__.py`. The schema is enforced at the MCP layer:
 
 - Required arguments are required. Missing them raises `InvalidArguments`.
 - Argument types are validated. Passing a string where the schema requires an integer raises before the handler is called.
@@ -96,11 +96,11 @@ Every function returns cursor-paginated JSON. There is no "return everything" mo
 
 ## Audit side-tap
 
-Every call into `dart-mcp` is side-tapped into [dart-audit](dart-audit). There is no path to call the MCP layer that does not produce an audit entry. This is enforced by the dispatch table itself, not by convention.
+Every call into `dfir-mcp` is side-tapped into [dfir-audit](dfir-audit). There is no path to call the MCP layer that does not produce an audit entry. This is enforced by the dispatch table itself, not by convention.
 
 ## Adding a function
 
-The contribution checklist for adding a new function is in [Contributing](https://github.com/Juwon1405/agentic-dart/blob/main/CONTRIBUTING.md). The short version:
+The contribution checklist for adding a new function is in [Contributing](https://github.com/Juwon1405/agentic-dfir/blob/main/CONTRIBUTING.md). The short version:
 
 1. Read-only by construction (no write paths in the implementation)
 2. Use `_safe_resolve` for any path argument

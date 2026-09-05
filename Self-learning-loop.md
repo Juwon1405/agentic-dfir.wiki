@@ -1,6 +1,6 @@
 # The self-learning loop (Phase 2 design)
 
-> *How Agentic-DART improves its own analysis quality from its own execution traces — without fine-tuning, and without ever loosening the read-only guarantee.*
+> *How Agentic-DFIR improves its own analysis quality from its own execution traces — without fine-tuning, and without ever loosening the read-only guarantee.*
 
 This is a **Phase 2 design note**, not shipped code. It documents the next architectural bet: that an agent which already records a perfect, structured trace of everything it did can be made to *compound* — to get measurably better at the cases it just got wrong.
 
@@ -18,7 +18,7 @@ The bet here is that the compounding can be mechanized as **in-context learning 
 
 1. **Run** — the agent works a case (or the whole benchmark) and writes its audit chain, progress log, and findings.
 2. **Reflect** — score the findings against ground truth (self-eval cases ship `truth.json`; real cases use the analyst's verdict): recall, precision, hallucination, per case. Then locate *where* it missed or went down a wrong path, and which tool sequence would have caught it.
-3. **Extract** — turn those reflections into **durable, human-readable heuristics**: new `dart-playbook` entries, refined `dart-corr` thresholds, case-class hints. Not weights — text. The artifact is a reviewable diff.
+3. **Extract** — turn those reflections into **durable, human-readable heuristics**: new `dfir-playbook` entries, refined `dfir-corr` thresholds, case-class hints. Not weights — text. The artifact is a reviewable diff.
 4. **Loop** — re-run the benchmark with the updated heuristics. Keep the change *only* if it improves the aggregate without regressing any case.
 
 ---
@@ -51,7 +51,7 @@ The loop is meant to run continuously (overnight, or on every push), which would
 | The always-on learning loop | **Haiku** | **OAuth subscription token** — flat cost, runs as long as you let it |
 | Real-evidence analysis + headline benchmark numbers | **Sonnet / Opus** | **Metered API key** — reserved for top-tier reasoning |
 
-`dart-auth` (v1.2.0) already resolves the right credential per model, so the loop and the benchmark coexist without manual token juggling.
+`dfir-auth` (v1.2.0) already resolves the right credential per model, so the loop and the benchmark coexist without manual token juggling.
 
 ---
 
@@ -75,9 +75,9 @@ The loop changes *how the agent reasons* (playbooks, thresholds), never *what it
 
 ## How it ties together
 
-- **[dart-audit](dart-audit)** — the structured record the loop reflects on.
-- **[dart-playbook](dart-playbook)** — where extracted heuristics land.
-- **[dart-corr](dart-corr)** — where refined correlation thresholds land.
+- **[dfir-audit](dfir-audit)** — the structured record the loop reflects on.
+- **[dfir-playbook](dfir-playbook)** — where extracted heuristics land.
+- **[dfir-corr](dfir-corr)** — where refined correlation thresholds land.
 - **The benchmark** (`scripts/eval/`) — the test that gates every lesson.
 
 ---
