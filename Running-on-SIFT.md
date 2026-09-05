@@ -71,7 +71,7 @@ export ANTHROPIC_API_KEY='sk-...'
 bash examples/demo-run.sh
 
 # A real evaluation case (needs the auth from Step 3)
-python3 run_eval.py --case self-evaluation/case-01
+python3 analyze.py --case self-evaluation/case-01
 ```
 
 Offline-demo output ends with the architectural bypass proof:
@@ -97,7 +97,7 @@ python3 -m pytest tests/ dfir_corr/tests/
 The incident host gets **nothing installed** — it runs the Velociraptor
 **offline collector** (one standalone binary, one execution) and produces an
 `evidence.zip` you copy back here. On this analysis server, convert it to an
-`evidence_root/` and analyse it with `run_eval.py --evidence`:
+`evidence_root/` and analyse it with `analyze.py --evidence`:
 
 ```bash
 # A) from a Velociraptor collection ZIP shipped from the incident host
@@ -109,7 +109,7 @@ python3 -m dfir_collector_adapter --source image \
     --input /path/to/case.E01 --output ./case-001/evidence_root --case-id case-001
 
 # then analyse (real cases want more iterations than the bundled demos)
-python3 run_eval.py --evidence ./case-001/evidence_root --case-id case-001 --max-iterations 25
+python3 analyze.py --evidence ./case-001/evidence_root --case-id case-001 --max-iterations 25
 ```
 
 The agent never writes to the evidence tree — that guarantee is architectural

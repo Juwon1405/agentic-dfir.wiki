@@ -1,6 +1,6 @@
 # Phase 1 — Agentic DFIR ⭐
 
-This page is the operator's-eye summary of Phase 1 — what shipped in the v1.x line.
+This page is the operator's-eye summary of Phase 1 — what shipped in the v1.x and v2.x lines.
 
 For the full roadmap context (Phases 2 / 3 / 4 too), see [Roadmap](Roadmap).
 
@@ -47,7 +47,7 @@ See [dfir-playbook](dfir-playbook) for the deep dive.
 
 ### Empirical validation
 
-- The full pytest suite passes on a fresh clone with the documented dependencies installed (Python 3.10 + 3.12 CI matrix)
+- The full pytest suite passes on a fresh clone with the documented dependencies installed (Python 3.10 – 3.13 CI matrix)
 - Dedicated bypass tests assert `ToolNotFound`
 - Demo run completes in **<1 second** on SIFT v22.04
 - Two reproducible case-study walkthroughs:
@@ -68,9 +68,8 @@ See [dfir-playbook](dfir-playbook) for the deep dive.
 
 | Item | Status | Issue |
 |---|---|:---:|
-| Ali Hadi Memory Forensic Challenge #1 accuracy | 🟡 In progress | [#16](https://github.com/Juwon1405/agentic-dfir/issues/16) |
-| NIST CFReDS Hacking Case re-measure (post T1070.006 tightening) | ⏰ TODO | [#1](https://github.com/Juwon1405/agentic-dfir/issues/1), [#17](https://github.com/Juwon1405/agentic-dfir/issues/17) |
-| Digital Corpora M57 Patents accuracy | ⏰ TODO | [#18](https://github.com/Juwon1405/agentic-dfir/issues/18) |
+| Accuracy measured on NIST CFReDS, Ali Hadi #1 and Digital Corpora M57 (three models, 2026-06-15) | ✅ Done | [`SUMMARY.md`](https://github.com/Juwon1405/agentic-dfir/blob/main/docs/benchmarks/SUMMARY.md) |
+| Remaining NIST CFReDS parser gaps | ⏰ Phase 2 | [#53](https://github.com/Juwon1405/agentic-dfir/issues/53) [#54](https://github.com/Juwon1405/agentic-dfir/issues/54) [#55](https://github.com/Juwon1405/agentic-dfir/issues/55) |
 
 ---
 
@@ -83,7 +82,7 @@ These are intentional omissions, deferred by design — Phase 1 ships a tight, d
 | Live response (kill / quarantine / block) | **Phase 3** | Read-only Phase 1 cannot grow response without breaking the architectural guarantee. Response gets a *separate* armed MCP server with a *different* audit chain and human-in-the-loop confirmation. |
 | Sigma rule synthesis from observed evidence | **Phase 2** | The `dfir-synth` package is scoped but unimplemented. Tracked in [#10](https://github.com/Juwon1405/agentic-dfir/issues/10). |
 | Cloud DFIR (CloudTrail / GuardDuty) | **Phase 2** | `analyze_aws_cloudtrail` is scoped. Tracked in [#11](https://github.com/Juwon1405/agentic-dfir/issues/11). |
-| Volatility-style memory plugin coverage | **Phase 2** | Memory currently used for process-tree + sockets only. Full memory forensics is a separate engineering project. |
+| Native memory forensics beyond process tree + sockets | **Phase 2** | Plugin-level coverage today comes from the 12 `sift_vol3_*` adapters and needs Volatility 3 on the host; a native implementation is a separate engineering project. |
 | Auto-execute YAML playbooks (no Python phase scaffold) | **Phase 2** | YAML is *read* by the agent today; execution still goes through hardcoded Python phases. Auto-execution tracked in [#34](https://github.com/Juwon1405/agentic-dfir/issues/34). |
 | Enterprise multi-host orchestration | **Phase 3** | Phase 1 is single-host offline. Multi-host is a Phase 3 dfir-responder concern. |
 

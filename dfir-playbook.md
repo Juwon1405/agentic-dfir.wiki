@@ -28,7 +28,7 @@ A Python playbook would couple the rules to the agent's release cycle. A YAML pl
 
 v3 is the **industrialization release**. v2 encoded a senior analyst's *reasoning*. v3 encodes a *mature SOC's operating model* around that reasoning **as YAML data** so it's inspectable, forkable, and citable.
 
-> **Honest framing.** The four framework blocks below ship in v3 as **structured YAML data**. They define the contract a mature-SOC implementation should satisfy. The **runtime activation** of these contracts in `dfir_agent` and `dfir_corr` is deferred (tracked in [issue #44](https://github.com/Juwon1405/agentic-dfir/issues/44)) — activating any of them at runtime would shift the baseline measured by `scripts/measure_accuracy.py`. v2's runtime path (10-phase sequence + next_call_decisions + contradiction_triggers + stop_conditions) is what the agent actually executes today, and it remains intact in v3.
+> **Honest framing.** The four framework blocks below ship in v3 as **structured YAML data**. They define the contract a mature-SOC implementation should satisfy. The **runtime activation** of these contracts in `dfir_agent` and `dfir_corr` is deferred (tracked in [issue #44](https://github.com/Juwon1405/agentic-dfir/issues/44)) — activating any of them at runtime would shift the baseline measured by `scripts/eval/self.py` and `scripts/eval/external.py`. v2's runtime path (10-phase sequence + next_call_decisions + contradiction_triggers + stop_conditions) is what the agent actually executes today, and it remains intact in v3.
 
 ### Four new framework blocks layered on top of v2
 

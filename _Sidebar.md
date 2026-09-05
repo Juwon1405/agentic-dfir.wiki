@@ -10,12 +10,13 @@
 - [Threat model](Threat-model)
 - [Glossary](Glossary)
 
-### The 5 packages
+### The packages
 - [dfir-mcp](dfir-mcp) — typed surface (native + SIFT adapters)
 - [dfir-agent](dfir-agent) — senior-analyst loop
 - [dfir-corr](dfir-corr) — cross-artifact correlation
 - [dfir-audit](dfir-audit) — SHA-256 chained log
 - [dfir-playbook](dfir-playbook) — senior-analyst sequencing rules (v3 default)
+- [dfir-sigma](MCP-function-catalog#match_sigma_rules--cross-platform) — Sigma rule pack (11 rules)
 
 ### Reference
 - [**MCP function catalog**](MCP-function-catalog) &nbsp;<sub>(native + SIFT adapters)</sub>

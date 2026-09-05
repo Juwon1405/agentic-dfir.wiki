@@ -16,10 +16,10 @@ The full surface that the agent can call. Every function is **read-only**, schem
 | macOS | 5 | [macOS](#macos) |
 | Linux | 6 | [Linux](#linux) |
 | Linux + macOS | 2 | [Linux--macos-shared](#linux--macos-shared) |
-| Cross-platform | 21 | [Cross-platform](#cross-platform) |
-| **Native total** | **47** | |
+| Cross-platform | 22 | [Cross-platform](#cross-platform) |
+| **Native total** | **48** | |
 | SIFT Workstation adapters | 25 | see [[SIFT-adapter-layer]] |
-| **Grand total MCP surface** | **72** | |
+| **Grand total MCP surface** | **73** | |
 
 ---
 
@@ -402,11 +402,11 @@ For extending the surface, see [`CONTRIBUTING.md`](https://github.com/Juwon1405/
 
 ---
 
-## Additional native functions (v0.6.1–v0.7.1)
+## Additional native functions (v0.6.1–v1.1.0)
 
 Added after the original catalog above. All are in the live registry
 (`test_mcp_surface.py::test_registered_tools_are_exact_set` asserts the exact
-set), bringing the native total to **47**.
+set), bringing the native total to **48**.
 
 ### `parse_registry_hive`  (Windows)
 Read-only registry hive value extraction. Opens a hive (SOFTWARE, SYSTEM, SAM,
@@ -443,3 +443,13 @@ T1195.002.
 Checks known backdoor persistence locations across home directories (the
 litellm `sysmon.py` pattern, systemd user services, macOS LaunchAgents, Linux
 cron) abused by supply-chain attacks. **ATT&CK:** T1547, T1053.003, T1543.
+
+### `match_sigma_rules`  (Cross-platform)
+Scan a parsed JSONL event log (one JSON event per line, under `evidence_root`)
+against the consolidated Sigma detection pack in `dfir_sigma/` and return the
+signature matches with their MITRE ATT&CK tags. Use it to corroborate a
+finding with a known detection pattern — an HID/keyboard USB insertion
+(T1200) or a suspicious scheduled task (T1053.005). Rules are general
+patterns, not case answers. Input: `event_log_path`, optional `limit`
+(default 200, max 2000). Shipped in v1.1.0 with the Sigma pack v1; pack v2
+(11 rules) in v1.2.0.

@@ -30,8 +30,10 @@ Recall varies by case difficulty and by model — that variation is the honest s
 ```bash
 git clone https://github.com/Juwon1405/agentic-dfir.git
 cd agentic-dfir
-export PYTHONPATH="$PWD/dfir_audit/src:$PWD/dfir_mcp/src:$PWD/dfir_agent/src"
-python3 scripts/measure_accuracy.py
+export PYTHONPATH="$PWD/dfir_audit/src:$PWD/dfir_mcp/src:$PWD/dfir_agent/src:$PWD/dfir_corr/src"
+python3 -m scripts.eval.demo       # deterministic baseline, no API key
+python3 -m scripts.eval.self       # live measurement, needs ANTHROPIC_API_KEY
+python3 -m scripts.eval.external   # public datasets (downloads them first)
 ```
 
 ---
@@ -59,7 +61,7 @@ A random fuzz against destructive function names is blocked on every attempt —
 
 ## Needle-in-a-haystack, not toy data
 
-A fair reviewer asks: "recall on a 30-line file is meaningless — every line is an IOC." Correct. The canonical bundled evidence root (`examples/case-studies/self-evaluation/case-01/evidence_root/`) is hand-curated at production volume — a security EventLog of roughly eleven thousand lines, supply-chain artifacts, RDP brute-force, USB setupapi — and the two IOC-only logs are enriched with deterministic benign noise (`scripts/generate_realistic_evidence.py`) to a heavy signal-to-noise ratio. The measurement is not a small-input over-fit; the agent finds the needle in production-scale hay.
+A fair reviewer asks: "recall on a 30-line file is meaningless — every line is an IOC." Correct. The canonical bundled evidence root (`examples/case-studies/self-evaluation/case-01/evidence_root/`) is hand-curated at production volume — a security EventLog of roughly eleven thousand lines, supply-chain artifacts, RDP brute-force, USB setupapi — and the two IOC-only logs are enriched with deterministic benign noise (deterministic, committed as-is) to a heavy signal-to-noise ratio. The measurement is not a small-input over-fit; the agent finds the needle in production-scale hay.
 
 ---
 

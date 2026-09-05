@@ -62,19 +62,21 @@ Five things to notice:
 ### Deterministic
 
 ```bash
-python3 -m dfir_agent --case CASE-ID --evidence /mnt/case-evidence
+export DFIR_EVIDENCE_ROOT=/mnt/case-evidence
+python3 -m dfir_agent --case CASE-ID --out ./out/CASE-ID --mode deterministic
 ```
 
-Uses a scripted decision policy (in `dfir_agent/decision.py`) that mimics what a senior analyst would call next given the current state. No external service. Suitable for CI, reproducibility checks, and air-gapped runs.
+Uses a scripted decision policy (in `dfir_agent/src/dfir_agent/__init__.py`) that mimics what a senior analyst would call next given the current state. No external service. Suitable for CI, reproducibility checks, and air-gapped runs.
 
 ### Live
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
-python3 -m dfir_agent --case CASE-ID --evidence /mnt/case-evidence --mode live
+export DFIR_EVIDENCE_ROOT=/mnt/case-evidence
+python3 -m dfir_agent --case CASE-ID --out ./out/CASE-ID --mode live
 ```
 
-Connects an actual Claude model (default: `claude-haiku-4-5`) over JSON-RPC stdio MCP. The model picks the next call based on its judgment, but the surface is the same 47-native-function set, and the read-only / audit-chain guarantees still hold.
+Connects an actual Claude model (default: `claude-haiku-4-5`) over JSON-RPC stdio MCP. The model picks the next call based on its judgment, but the surface is the same 48-native-function set, and the read-only / audit-chain guarantees still hold.
 
 See [Live-mode](Live-mode) for the wire-level details.
 

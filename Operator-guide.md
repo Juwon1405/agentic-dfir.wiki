@@ -142,18 +142,18 @@ of live MCP rather than the deterministic stub.
 
 ## Reading the output
 
-A completed run produces three artifacts:
+A completed run writes three files into the `--out` directory:
 
 ```
-reports/<case>.md           Final hypothesis, MITRE chain, citations
-audit/<case>.jsonl          SHA-256 chained step-by-step trace
-dfir-corr/<case>.duckdb     Correlation database for post-hoc queries
+<out>/report.json      Final hypothesis, findings with audit_id citations, MITRE chain
+<out>/audit.jsonl      SHA-256 chained step-by-step trace (one entry per MCP call)
+<out>/progress.jsonl   Iteration-by-iteration hypothesis, confidence and open gaps
 ```
 
 ### Verifying the audit chain
 
 ```bash
-python3 -m dfir_audit verify audit/<case>.jsonl
+python3 -m dfir_audit verify <out>/audit.jsonl
 ```
 
 This re-hashes every entry and checks the chain. Tampering with any
@@ -163,10 +163,10 @@ verification.
 ### Tracing a finding back to evidence
 
 ```bash
-python3 -m dfir_audit trace audit/<case>.jsonl F-013
+python3 -m dfir_audit trace <out>/audit.jsonl F-013
 ```
 
-`F-013` is the finding ID from `reports/<case>.md`. The trace command
+`F-013` is the finding ID from `<out>/report.json`. The trace command
 walks the audit chain backward from the finding to the underlying MCP
 calls, which include the file path and byte offset of the source
 artifact.

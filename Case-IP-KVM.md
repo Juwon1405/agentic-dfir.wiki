@@ -89,15 +89,15 @@ cd agentic-dfir
 bash examples/demo-run.sh
 ```
 
-After the run completes (output lands in `examples/out/ref-01/`):
+After the run completes (output lands in `examples/out/demo/`):
 
 ```bash
 # Verify chain integrity
-python3 -m dfir_audit verify examples/out/ref-01/audit.jsonl
+python3 -m dfir_audit verify examples/out/demo/audit.jsonl
 
 # Trace a finding back to evidence (the "3 clicks" claim)
-python3 -m dfir_audit trace examples/out/ref-01/audit.jsonl F-013
-python3 -m dfir_audit trace examples/out/ref-01/audit.jsonl F-001
+python3 -m dfir_audit trace examples/out/demo/audit.jsonl F-013
+python3 -m dfir_audit trace examples/out/demo/audit.jsonl F-001
 ```
 
 ---

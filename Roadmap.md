@@ -57,7 +57,7 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 - **`senior-analyst-v3.yaml`** ⭐ (2026-05-01) — industrialization release. Adds four mature-SOC framework blocks **as YAML data scaffolds** on top of v2's runtime path: Palantir ADS Framework (9-section detection contract), MaGMa UCF (FI-ISAC NL three-tier traceability with CMMI 5-level maturity), TaHiTI threat hunt cycle (H1/H2/H3 with designed trigger), Bianco HMM (v3 yaml self-declares HMM3 Innovative). extensive reference list — adds awesome-soc, awesome-incident-response, awesome-threat-detection, ThreatHunter-Playbook, Atomic Red Team, Sigma schema, *Crafting the InfoSec Playbook*, plus external Yamato Security references (Hayabusa, EnableWindowsLogSettings) cited as third-party prior art only. **v3 is the default playbook.** Runtime activation of the four scaffolds in `dfir_agent` / `dfir_corr` is a planned work item ([issue #44](https://github.com/Juwon1405/agentic-dfir/issues/44)). See [dfir-playbook](dfir-playbook).
 
 #### Validation
-- The full pytest suite passes on a fresh clone with the documented dependencies installed (CI: Python 3.10 + 3.12)
+- The full pytest suite passes on a fresh clone with the documented dependencies installed (CI matrix: Python 3.10 – 3.13)
 - Dedicated bypass tests assert `ToolNotFound` for forbidden operations
 - Demo run completes in <1 second on a SIFT v22.04 baseline
 - Two reproducible case-study walkthroughs:
@@ -73,17 +73,16 @@ Phase 1 is *offline-first*. The agent runs on mounted evidence, not live hosts. 
 
 | Item | Status | Reference |
 |---|---|---|
-| Accuracy measurement on Ali Hadi Memory Forensic Challenge #1 | 🟡 In progress | [#16](https://github.com/Juwon1405/agentic-dfir/issues/16) |
-| Accuracy measurement on NIST CFReDS Hacking Case (re-measure post T1070.006 tightening) | ⏰ TODO | [#1](https://github.com/Juwon1405/agentic-dfir/issues/1), [#17](https://github.com/Juwon1405/agentic-dfir/issues/17) |
-| Accuracy measurement on Digital Corpora M57 Patents | ⏰ TODO | [#18](https://github.com/Juwon1405/agentic-dfir/issues/18) |
-| Final accuracy report committed to `docs/accuracy-report.md` with reference audit-tail hash | ⏰ TODO | — |
+| Accuracy measured on the three external datasets — NIST CFReDS, Ali Hadi #1, Digital Corpora M57 (three models) | ✅ Done 2026-06-15 | [`docs/benchmarks/SUMMARY.md`](https://github.com/Juwon1405/agentic-dfir/blob/main/docs/benchmarks/SUMMARY.md) |
+| Accuracy report committed | ✅ Done | [`docs/accuracy-report.md`](https://github.com/Juwon1405/agentic-dfir/blob/main/docs/accuracy-report.md) |
+| Remaining NIST CFReDS parser gaps (index.dat, Recycle Bin INFO2, YARA library) | ⏰ Phase 2 | [#53](https://github.com/Juwon1405/agentic-dfir/issues/53), [#54](https://github.com/Juwon1405/agentic-dfir/issues/54), [#55](https://github.com/Juwon1405/agentic-dfir/issues/55) |
 
 ### What Phase 1 explicitly does NOT do (deferred by design)
 
 - ❌ **Live response.** No `kill_process`, no `quarantine`, no `block`. The agent reads evidence, never modifies it. Response is Phase 3.
 - ❌ **Sigma rule synthesis.** v3 cites Sigma schema and hayabusa-rules as prior art, but Agentic-DFIR does not yet *generate* Sigma rules from observed evidence. That is Phase 2 (`dfir-synth`, [#10](https://github.com/Juwon1405/agentic-dfir/issues/10)).
 - ❌ **Cloud DFIR.** No CloudTrail, GuardDuty, or cloud-native log analysis. Phase 2 (`analyze_aws_cloudtrail`, [#11](https://github.com/Juwon1405/agentic-dfir/issues/11)).
-- ❌ **Memory forensics with Volatility.** Memory is read for process tree + sockets only. Volatility-style plugin coverage is deferred to Phase 2.
+- ⚠️ **Native memory forensics beyond process tree + sockets.** Plugin-level coverage comes from the 12 `sift_vol3_*` adapters and needs Volatility 3 on the host; a native implementation is Phase 2.
 - ❌ **Auto-execute YAML playbooks.** The v2/v3 YAML is *read* by the agent but execution still goes through hardcoded Python phase scaffolds. Auto-execution is Phase 2 ([#34](https://github.com/Juwon1405/agentic-dfir/issues/34)).
 
 These omissions are intentional — Phase 1 ships a tight, defensible architecture rather than a sprawling feature surface.

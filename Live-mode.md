@@ -29,7 +29,7 @@ bash scripts/install.sh
 export ANTHROPIC_API_KEY="sk-ant-..."
 ```
 
-The user-facing runner is `python3 run_eval.py --case <tier>/case-NN` (it
+The user-facing runner is `python3 analyze.py --case <tier>/case-NN` (it
 authenticates via `ANTHROPIC_API_KEY` and fails fast if it is not set).
 
 ### Model-aware authentication (v1.2.0)

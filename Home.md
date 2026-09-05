@@ -23,7 +23,7 @@ To see the agent run, use the bundled demo (`bash examples/demo-run.sh`, no API 
 
 ### Core components
 - **[dfir-mcp — the typed surface](dfir-mcp)** &mdash; the typed forensic function surface, schema, bypass tests
-- **[SIFT adapter layer](SIFT-adapter-layer)** ⭐ NEW &mdash; *25 typed wrappers around Volatility 3, MFTECmd, EvtxECmd, PECmd, RECmd, AmcacheParser, YARA, Plaso*
+- **[SIFT adapter layer](SIFT-adapter-layer)** &mdash; *25 typed wrappers around Volatility 3, MFTECmd, EvtxECmd, PECmd, RECmd, AmcacheParser, YARA, Plaso*
 - **[dfir-agent — the senior-analyst loop](dfir-agent)** &mdash; iteration / hypothesis / confidence
 - **[dfir-corr — cross-artifact correlation](dfir-corr)** &mdash; DuckDB joins and `UNRESOLVED` flagging
 - **[dfir-audit — SHA-256 chained log](dfir-audit)** &mdash; tamper-evident audit trail
@@ -35,14 +35,14 @@ To see the agent run, use the bundled demo (`bash examples/demo-run.sh`, no API 
 - **[Reproducible accuracy measurement](Accuracy)** &mdash; re-run every dataset
 
 ### Case studies
-The repository ships **11 cases / 99 ground-truth findings** across two layers
+The repository ships **11 cases / 94 ground-truth findings** across two layers
 (8 Layer-1 synthetic cases, 3 Layer-2 external case-study slots). See the
 [`examples/case-studies/`](https://github.com/Juwon1405/agentic-dfir/tree/main/examples/case-studies)
 directory for the full library; recommended walkthroughs:
 
 - **[PtH with timestomp pre-existence](Case-PtH-Timestomp)** &mdash; headline self-correction walkthrough
 - **[IP-KVM remote-hands insider](Case-IP-KVM)** &mdash; the bundled detection example
-- **[supply-chain → ADCS ESC8 → DCSync → Golden Ticket](https://github.com/Juwon1405/agentic-dfir/blob/main/examples/case-studies/self-evaluation/case-08/README.md)** ⭐ NEW (v0.7.0) &mdash; 12 findings reproduced deterministically by 7 MCP functions on bundled evidence; byte-stable expected output locked in the case README
+- **[supply-chain → ADCS ESC8 → DCSync → Golden Ticket](https://github.com/Juwon1405/agentic-dfir/blob/main/examples/case-studies/self-evaluation/case-08/README.md)** &mdash; 12 findings reproduced deterministically by 7 MCP functions on bundled evidence; byte-stable expected output locked in the case README
 - **[How to write a new case study](Writing-case-studies)**
 
 ### Roadmap
@@ -62,7 +62,7 @@ directory for the full library; recommended walkthroughs:
 
 | What you need | Where to look |
 |---|---|
-| Try it in 30 seconds | [README → Quick start](https://github.com/Juwon1405/agentic-dfir#quick-start--prove-it-works-in-30-seconds) |
+| Try it in 30 seconds | [README → Quick start](https://github.com/Juwon1405/agentic-dfir#quick-start) |
 | Architecture diagram | [`docs/dfir-architecture.png`](https://github.com/Juwon1405/agentic-dfir/blob/main/docs/dfir-architecture.png) |
 | Sample run screenshots | [`docs/screenshots/`](https://github.com/Juwon1405/agentic-dfir/tree/main/docs/screenshots) |
 | Full case-study walkthrough | [`docs/case-pth-timestomp.md`](https://github.com/Juwon1405/agentic-dfir/blob/main/docs/case-pth-timestomp.md) |

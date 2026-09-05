@@ -148,7 +148,7 @@ Things we will *not* accept:
 
 PRs adding case studies go through:
 
-1. **Schema check** — `truth.json` validates against the schema in `examples/case-studies/SCHEMA.md`.
+1. **Schema check** — `truth.json` passes `python3 scripts/eval/validate_ground_truth.py`, the same gate CI and the pre-commit hook run.
 2. **Reproducibility check** — CI re-runs the case, asserts the documented findings count is reached, asserts the audit chain verifies.
 3. **Architecture check** — no new prompt-based guardrails introduced; any new functions go through the standard surface-extension review (see [CONTRIBUTING.md](https://github.com/Juwon1405/agentic-dfir/blob/main/CONTRIBUTING.md)).
 4. **Wiki page accompanying** — case-study wiki page must be in the same PR.
